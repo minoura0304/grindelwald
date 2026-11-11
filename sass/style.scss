@@ -1,29 +1,61 @@
 @use "sass:math";
+@use "sass:map";
+
+// --- Variables ---
+
+// Colors
 $color-text: #044A3B;
 $color-base: #FFF8E8;
 $color-accent: #BA0E27;
-$font-family-main: a-otf-ud-shin-go-pr6n,
-    sans-serif;
-$font-family-title: kiwi-maru,
-    sans-serif;
+$color-top: #dba351;
+
+// Typography
 $font-size-base: 16;
+$font-family-main: a-otf-ud-shin-go-pr6n, sans-serif;
+$font-family-title: "Kiwi Maru", serif;
 
-@function rem($px-value) {
-    @return #{math.div($px-value,$font-size-base)}rem;
-}
+// Breakpoints
+$breakpoints: (
+    "sm": 640px,
+    "md": 768px,
+    "lg": 1024px,
+    "xl": 1280px
+);
 
+// --- Functions ---
+
+// pxをemに変換
 @function em($px-value, $font-size-self: 16) {
-    @return #{math.div($px-value,$font-size-self)}em;
+    @return #{math.div($px-value, $font-size-self)}em;
 }
 
+// pxをremに変換
+@function rem($px-value) {
+    @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+// XD/Figma de トラッキング値をemに変換
 @function ls($xd-value) {
-    @return#{math.div($xd-value,1000)}em;
+    @return #{math.div($xd-value, 1000)}em;
 }
 
+// 親要素の幅に対する「%」を自動計算
 @function pct($target-px, $parent-px) {
     @return math.percentage(math.div($target-px, $parent-px));
 }
 
+// --- Mixins ---
+
+// メディアクエリ（モバイルファースト）
+@mixin mq($breakpoint: md) {
+    $width: map.get($breakpoints, $breakpoint);
+
+    @media (width >=$width) {
+        @content;
+    }
+}
+
+// インナーコンテナ幅の指定（モバイル版・PC版）
 @mixin inner__mobile($mw: 390px, $w: percentage(math.div(330, 390))) {
     max-width: $mw;
     width: $w;
@@ -42,12 +74,14 @@ $font-size-base: 16;
     background-color: $c;
 }
 
+// --- Base Styles ---
+
 body {
     color: $color-text;
     font-family: $font-family-main;
     font-size: $font-size-base;
     line-height: math.div(25, 16);
-    letter-spacing: #{math.div(5,1000)}em;
+    letter-spacing: #{math.div(5, 1000)}em;
 }
 
 img {
@@ -71,10 +105,18 @@ img {
         justify-content: space-between;
         align-items: center;
         position: relative;
+
+        @include mq(md) {
+            @include inner__pc();
+        }
     }
 
     &__logo {
         width: percentage(math.div(150, 330));
+
+        @include mq(md) {
+            width: clamp(rem(150), 16vw, rem(216));
+        }
     }
 
     &.hide {
@@ -91,40 +133,91 @@ img {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
+
+        @include mq(md) {
+            @include inner__pc();
+        }
+    }
+
+    &__menu {
+        width: 100%;
+
+        @include mq(md) {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+    }
+
+    &__left {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        @include mq(md) {
+            width: auto;
+        }
+    }
+
+    &__lead {
+        padding-bottom: rem(30);
+        font-size: rem(24);
+        font-family: $font-family-title;
     }
 
     &__logo {
         padding-bottom: rem(15);
         width: percentage(math.div(250, 330));
+
+        @include mq(md) {
+            padding-bottom: 0;
+            width: rem(216);
+        }
     }
 
     &__link {
         margin: rem(25) 0 rem(35) 0;
         display: inline-block;
         width: percentage(math.div(40, 330));
-    }
 
-    &__lead {
-        padding-bottom: rem(30);
-        font-size: rem(24);
+        @include mq(md) {
+            margin-top: rem(40);
+            margin-bottom: 0;
+            width: rem(40);
+        }
     }
 
     &__copyright {
         font-size: rem(14);
-        text-align: center;
+        text-align: left;
         width: 100%;
+        margin-top: rem(40);
     }
-
 }
 
 .footer-nav {
     padding-bottom: rem(40);
     width: 100%;
+    list-style-type: none;
+    margin: 0;
+
+    @include mq(md) {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(15);
+        width: auto;
+        padding-bottom: 0;
+    }
 
     &__item {
         padding: rem(15) 0;
         border-bottom: 1px solid $color-text;
         text-align: left;
+
+        @include mq(md) {
+            padding: 0 0 rem(5) 0;
+        }
 
         a {
             text-decoration: none;
@@ -137,6 +230,51 @@ img {
 // モジュール
 .nav-pc {
     display: none;
+
+    @include mq(md) {
+        display: block;
+    }
+
+    &__list {
+        display: flex;
+        align-items: center;
+        column-gap: rem(35);
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    &__item {
+        display: block;
+        color: $color-text;
+        padding-bottom: 5px;
+        position: relative;
+
+        a {
+            text-decoration: none;
+            display: block;
+            color: $color-text;
+        }
+
+        &::before {
+            background: $color-text;
+            content: '';
+            width: 100%;
+            height: 2px;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            transform-origin: center top;
+            transform: scale(0, 1);
+            transition: transform 0.3s;
+        }
+
+        &:hover::before {
+            transform-origin: center top;
+            transform: scale(1, 1);
+        }
+    }
 }
 
 .nav-hamburger {
@@ -147,6 +285,10 @@ img {
     width: rem(30);
     cursor: pointer;
     z-index: 120;
+
+    @include mq(md) {
+        display: none;
+    }
 
     span {
         display: block;
@@ -183,6 +325,10 @@ img {
     padding: rem(20);
     box-sizing: border-box;
     z-index: 110;
+
+    @include mq(md) {
+        display: none;
+    }
 
     &.open {
         right: 0;
@@ -221,7 +367,7 @@ img {
     opacity: 0;
     visibility: hidden;
     border: 0;
-    background: #dba351;
+    background: $color-top;
     transition: .2s;
     letter-spacing: #{math.div(3, 1000)}em;
     font-weight: bold;
@@ -247,113 +393,137 @@ img {
     }
 }
 
-// index.html
 .mainvisual {
-    padding: rem(120) 0 rem(32);
+    padding: rem(120) 0 0;
     background-color: $color-base;
+    position: relative;
+    z-index: 1;
+
+    @include mq() {
+        padding: rem(120) 0 rem(240);
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: rem(-10);
+        bottom: rem(20);
+        width: percentage(math.div(360, 696));
+        height: percentage(math.div(360, 696));
+        background: url("../image/fruits/peach.PNG") no-repeat left bottom / contain;
+        opacity: 0.25;
+        z-index: -1;
+    }
 
     &__inner {
         @include inner__mobile();
-    }
-}
+        position: relative;
+        height: rem(420);
 
-@media (696px < width) {
-    .header {
-        &__inner {
+        @include mq(md) {
             @include inner__pc();
         }
+    }
 
-        &__logo {
-            width: clamp(rem(150), 16vw, rem(216));
+    &__slider {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: percentage(math.div(250, 330));
+        height: rem(320);
+        overflow: hidden;
+        border-radius: rem(20);
+        z-index: 1;
+
+        @include mq() {
+            width: percentage(math.div(700, 1366));
+            height: rem(560);
         }
     }
 
-    .nav-hamburger {
-        display: none;
+    &__slider-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        position: relative;
+        width: 100%;
+        height: 100%;
     }
 
-    .nav-mobile {
-        display: none;
-    }
+    &__slider-item {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        animation: fadeSlider 15s infinite;
 
-    .nav-pc {
-        display: block;
-
-        &__list {
-            display: flex;
-            align-items: center;
-            column-gap: rem(35);
-        }
-
-        &__item {
-            display: block;
-            color: $color-text;
-            padding-bottom: 5px;
-            position: relative;
-        }
-
-        &__item::before {
-            background: $color-text;
-            content: '';
+        img {
             width: 100%;
-            height: 2px;
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            transform-origin: center top;
-            transform: scale(0, 1);
-            transition: transform .3s;
+            height: 100%;
+            object-fit: cover;
+            vertical-align: bottom;
         }
 
-        &__item:hover::before {
-            transform-origin: center top;
-            transform: scale(1, 1);
+        &:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        &:nth-child(2) {
+            animation-delay: 5s;
+        }
+
+        &:nth-child(3) {
+            animation-delay: 10s;
         }
     }
 
-    .footer {
-        &__inner {
-            @include inner__pc();
-        }
+    &__lead {
+        position: absolute;
+        top: 60%;
+        transform: translateY(-50%);
+        left: 0;
+        color: #fff;
+        font-family: $font-family-title;
+        font-size: rem(24);
+        white-space: nowrap;
+        z-index: 99;
+        text-shadow:
+            1px 1px 0 #000, -1px -1px 0 #000,
+            -1px 1px 0 #000, 1px -1px 0 #000,
+            0px 1px 0 #000, 0px -1px 0 #000,
+            1px 0px 0 #000, -1px 0px 0 #000,
+            2px 2px 5px #000;
 
-        &__menu {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            column-gap: rem(40);
-            width: 100%;
-        }
-
-        &__left {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            width: 100%;
-        }
-
-
-        &__logo {
-            display: block;
-            width: percentage(math.div(660, 869));
-        }
-
-        &__link {
-            width: rem(40);
-            margin-top: rem(40);
-        }
-
-        &-nav {
-            display: grid;
-            column-gap: rem(30);
-        }
-
-        &__item {
-            border-bottom: 1px solid $color-text;
+        @include mq() {
+            font-size: rem(40);
         }
     }
 }
 
+@keyframes fadeSlider {
+    0% {
+        opacity: 0;
+        animation-timing-function: ease-in;
+    }
 
+    8% {
+        opacity: 1;
+    }
+
+    33% {
+        opacity: 1;
+    }
+
+    41% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .js-scroll-trigger {
