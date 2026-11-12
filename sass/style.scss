@@ -16,7 +16,7 @@ $font-family-title: "Kiwi Maru", serif;
 
 // Breakpoints
 $breakpoints: (
-    "sm": 640px,
+    "sm": 696px,
     "md": 768px,
     "lg": 1024px,
     "xl": 1280px
@@ -393,6 +393,17 @@ img {
     }
 }
 
+.c-human-img {
+    display: none;
+
+    @include mq() {
+        display: block;
+        width: percentage(math.div(550, 1288));
+    }
+}
+
+// index.html
+
 .mainvisual {
     padding: rem(120) 0 0;
     background-color: $color-base;
@@ -481,7 +492,7 @@ img {
 
     &__lead {
         position: absolute;
-        top: 60%;
+        top: 30%;
         transform: translateY(-50%);
         left: 0;
         color: #fff;
@@ -497,6 +508,7 @@ img {
             2px 2px 5px #000;
 
         @include mq() {
+            top: 50%;
             font-size: rem(40);
         }
     }
@@ -523,6 +535,55 @@ img {
     100% {
         opacity: 0;
     }
+}
+
+.about {
+    padding: rem(60) 0 rem(120);
+    background-color: $color-base;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 80%;
+        height: rem(280);
+        background: url("../image/cake/shortcake.jpg") no-repeat center 20% / cover;
+        border-radius: rem(20) 0 0 rem(20);
+        opacity: 0.25;
+
+        z-index: 0;
+
+        @include mq(md) {
+            width: percentage(math.div(700, 1288));
+            height: rem(400);
+        }
+    }
+
+    &__inner {
+        position: relative;
+        @include inner__mobile();
+
+        @include mq(md) {
+            @include inner__pc();
+        }
+    }
+
+    &__lead {
+        font-family: $font-family-title;
+        font-size: rem(24);
+        font-weight: bold;
+        margin-bottom: rem(20);
+
+        @include mq() {
+            font-size: rem(36);
+            margin-bottom: rem(30);
+        }
+    }
+
 }
 
 @media (prefers-reduced-motion: reduce) {

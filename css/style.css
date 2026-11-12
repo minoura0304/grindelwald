@@ -309,6 +309,16 @@ img {
   bottom: -0.0625rem;
 }
 
+.c-human-img {
+  display: none;
+}
+@media (width >= 768px) {
+  .c-human-img {
+    display: block;
+    width: 42.701863354%;
+  }
+}
+
 .mainvisual {
   padding: 7.5rem 0 0;
   background-color: #FFF8E8;
@@ -398,7 +408,7 @@ img {
 }
 .mainvisual__lead {
   position: absolute;
-  top: 60%;
+  top: 30%;
   transform: translateY(-50%);
   left: 0;
   color: #fff;
@@ -410,6 +420,7 @@ img {
 }
 @media (width >= 768px) {
   .mainvisual__lead {
+    top: 50%;
     font-size: 2.5rem;
   }
 }
@@ -432,6 +443,59 @@ img {
     opacity: 0;
   }
 }
+.about {
+  padding: 3.75rem 0 7.5rem;
+  background-color: #FFF8E8;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.about::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 80%;
+  height: 17.5rem;
+  background: url("../image/cake/shortcake.jpg") no-repeat center 20%/cover;
+  border-radius: 1.25rem 0 0 1.25rem;
+  opacity: 0.25;
+  z-index: 0;
+}
+@media (width >= 768px) {
+  .about::after {
+    width: 54.347826087%;
+    height: 25rem;
+  }
+}
+.about__inner {
+  position: relative;
+  max-width: 390px;
+  width: 84.6153846154%;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (width >= 768px) {
+  .about__inner {
+    max-width: 1366px;
+    width: 63.616398243%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+.about__lead {
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1.25rem;
+}
+@media (width >= 768px) {
+  .about__lead {
+    font-size: 2.25rem;
+    margin-bottom: 1.875rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js-scroll-trigger {
     transition: none !important;
