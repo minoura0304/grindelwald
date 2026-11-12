@@ -2,7 +2,7 @@ body {
   color: #044A3B;
   font-family: a-otf-ud-shin-go-pr6n, sans-serif;
   font-size: 16;
-  line-height: 1.5625;
+  line-height: 1.375;
   letter-spacing: 0.005em;
 }
 
@@ -315,7 +315,8 @@ img {
 @media (width >= 768px) {
   .c-human-img {
     display: block;
-    width: 42.701863354%;
+    width: 25rem;
+    height: auto;
   }
 }
 
@@ -447,8 +448,13 @@ img {
   padding: 3.75rem 0 7.5rem;
   background-color: #FFF8E8;
   position: relative;
-  z-index: 1;
+  isolation: isolate;
   overflow: hidden;
+}
+@media (width >= 768px) {
+  .about {
+    padding-bottom: 0;
+  }
 }
 .about::after {
   content: "";
@@ -469,6 +475,7 @@ img {
   }
 }
 .about__inner {
+  z-index: 0;
   position: relative;
   max-width: 390px;
   width: 84.6153846154%;
@@ -483,19 +490,126 @@ img {
     margin-right: auto;
   }
 }
+.about__body {
+  position: relative;
+  z-index: 1;
+}
 .about__lead {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1.25rem;
   font-family: "Kiwi Maru", serif;
   font-size: 1.5rem;
   font-weight: bold;
-  margin-bottom: 1.25rem;
 }
 @media (width >= 768px) {
   .about__lead {
-    font-size: 2.25rem;
     margin-bottom: 1.875rem;
+    font-size: 2.25rem;
   }
 }
 
+.birthday {
+  padding-bottom: 2.5rem;
+  background-color: #FFF8E8;
+  position: relative;
+  overflow: hidden;
+}
+.birthday__inner {
+  max-width: 390px;
+  width: 84.6153846154%;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 1;
+}
+@media (width >= 768px) {
+  .birthday__inner {
+    max-width: 1366px;
+    width: 63.616398243%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+.birthday__deco {
+  position: absolute;
+  top: 10%;
+  left: -35%;
+  width: 29.375rem;
+  height: auto;
+  opacity: 0.3;
+  animation: rotateCake 60s linear infinite;
+  z-index: 0;
+}
+@media (width >= 768px) {
+  .birthday__deco {
+    width: 43.75rem;
+    left: -15%;
+    opacity: 0.3;
+  }
+}
+.birthday__body {
+  padding: 5rem 0 1.875rem;
+}
+.birthday__lead {
+  width: min(100%, 16.5625rem);
+  margin: 0 0 1.25rem auto;
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1.5;
+}
+@media (width >= 768px) {
+  .birthday__lead {
+    width: 25rem;
+    margin-bottom: 1.875rem;
+    font-size: 2.25rem;
+  }
+}
+.birthday__text-group {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.25rem;
+}
+.birthday__text {
+  width: min(100%, 15.9375rem);
+  margin-left: auto;
+  line-height: 1.7;
+}
+.birthday__text span {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+@media (width >= 768px) {
+  .birthday__text {
+    width: 25rem;
+  }
+}
+.birthday .c-btn {
+  display: block;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2.5rem 0 0 auto;
+  padding: 1.125rem 1.875rem;
+  color: #fff;
+  background-color: #044A3B;
+  border-radius: 1.875rem;
+}
+@media (width >= 768px) {
+  .birthday .c-human-img {
+    margin: 0 auto 0;
+  }
+}
+
+@keyframes rotateCake {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .js-scroll-trigger {
     transition: none !important;

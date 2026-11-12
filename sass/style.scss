@@ -80,7 +80,7 @@ body {
     color: $color-text;
     font-family: $font-family-main;
     font-size: $font-size-base;
-    line-height: math.div(25, 16);
+    line-height: math.div(22, 16);
     letter-spacing: #{math.div(5, 1000)}em;
 }
 
@@ -396,9 +396,10 @@ img {
 .c-human-img {
     display: none;
 
-    @include mq() {
+    @include mq(md) {
         display: block;
-        width: percentage(math.div(550, 1288));
+        width: rem(400);
+        height: auto;
     }
 }
 
@@ -541,8 +542,12 @@ img {
     padding: rem(60) 0 rem(120);
     background-color: $color-base;
     position: relative;
-    z-index: 1;
+    isolation: isolate;
     overflow: hidden;
+
+    @include mq(md) {
+        padding-bottom: 0;
+    }
 
     &::after {
         content: '';
@@ -564,6 +569,7 @@ img {
     }
 
     &__inner {
+        z-index: 0;
         position: relative;
         @include inner__mobile();
 
@@ -572,18 +578,126 @@ img {
         }
     }
 
+    &__body {
+        position: relative;
+        z-index: 1;
+    }
+
     &__lead {
+        position: relative;
+        z-index: 1;
+        margin-bottom: rem(20);
         font-family: $font-family-title;
         font-size: rem(24);
         font-weight: bold;
-        margin-bottom: rem(20);
 
         @include mq() {
-            font-size: rem(36);
             margin-bottom: rem(30);
+            font-size: rem(36);
         }
     }
 
+}
+
+.birthday {
+    padding-bottom: rem(40);
+    background-color: $color-base;
+    position: relative;
+    overflow: hidden;
+
+    &__inner {
+        @include inner__mobile();
+        position: relative;
+        z-index: 1;
+
+        @include mq(md) {
+            @include inner__pc();
+        }
+    }
+
+    &__deco {
+        position: absolute;
+        top: 10%;
+        left: -35%;
+        width: rem(470);
+        height: auto;
+        opacity: 0.3;
+        animation: rotateCake 60s linear infinite;
+        z-index: 0;
+
+        @include mq(md) {
+            width: rem(700);
+            left: -15%;
+            opacity: 0.3;
+        }
+    }
+
+    &__body {
+        padding: rem(80) 0 rem(30);
+    }
+
+    &__lead {
+        width: min(100%, rem(265));
+        margin: 0 0 rem(20) auto;
+        font-family: $font-family-title;
+        font-size: rem(24);
+        font-weight: bold;
+        line-height: 1.5;
+
+        @include mq(md) {
+            width: rem(400);
+            margin-bottom: rem(30);
+            font-size: rem(36);
+        }
+    }
+
+    &__text-group {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(20);
+    }
+
+    &__text {
+        width: min(100%, rem(255));
+        margin-left: auto;
+        line-height: 1.7;
+
+        span {
+            font-size: rem(20);
+            font-weight: bold;
+        }
+
+        @include mq(md) {
+            width: rem(400);
+        }
+    }
+
+    .c-btn {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: rem(40) 0 0 auto;
+        padding: rem(18) rem(30);
+        color: #fff;
+        background-color: $color-text;
+        border-radius: rem(30);
+    }
+
+    .c-human-img {
+        @include mq(md) {
+            margin: 0 auto 0;
+        }
+    }
+}
+
+@keyframes rotateCake {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
