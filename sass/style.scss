@@ -8,6 +8,7 @@ $color-text: #044A3B;
 $color-base: #FFF8E8;
 $color-accent: #BA0E27;
 $color-top: #dba351;
+$color-sub: #734622;
 
 // Typography
 $font-size-base: 16;
@@ -76,7 +77,18 @@ $breakpoints: (
 
 // --- Base Styles ---
 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: clip;
+}
+
 body {
+    margin: 0;
     color: $color-text;
     font-family: $font-family-main;
     font-size: $font-size-base;
@@ -352,6 +364,130 @@ img {
     }
 }
 
+.c-btn {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: rem(40) 0 0 auto;
+    padding: rem(18) rem(30);
+    color: #fff;
+    background-color: $color-text;
+    border-radius: rem(30);
+}
+
+.c-card {
+    position: relative;
+    width: 100%;
+    padding: rem(20);
+    border: 1px solid #ddd;
+    background-color: #fff;
+
+    @include mq(md) {
+        padding: rem(50);
+    }
+
+    &::before,
+    &::after {
+        content: "";
+        display: block;
+        position: absolute;
+        border: 50px solid transparent;
+        pointer-events: none;
+    }
+
+    &::before {
+        top: -60px;
+        left: -65px;
+        border-top-color: $color-base;
+        box-shadow: 0 -7px 6px -9px black;
+        transform: rotate(135deg);
+    }
+
+    &::after {
+        right: -65px;
+        bottom: -60px;
+        border-bottom-color: $color-base;
+        box-shadow: 0 7px 6px -9px black;
+        transform: rotate(135deg);
+    }
+
+    &__title {
+        padding: rem(50)0 rem(35);
+        font-family: $font-family-title;
+        font-size: rem(28);
+        text-align: center;
+
+    }
+
+    &__slider {
+        width: 100%;
+        margin: 0 auto;
+        overflow: hidden;
+        padding: rem(25) 0;
+        background:
+            linear-gradient($color-sub, $color-sub) top center / 100% 3px no-repeat,
+            linear-gradient($color-sub, $color-sub) bottom center / 100% 3px no-repeat;
+
+        &:hover {
+            .c-card__slide {
+                animation-play-state: paused;
+            }
+        }
+    }
+
+    &__slide {
+        display: flex;
+        width: 400%;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        animation: card-slide 19.5s infinite;
+    }
+
+    &__item {
+        flex: 0 0 25%;
+        min-width: 0;
+    }
+
+    &__link {
+        display: block;
+    }
+
+    &__img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: rem(10);
+    }
+
+    &__name {
+        padding-top: rem(20);
+        text-align: center;
+    }
+}
+
+@keyframes card-slide {
+
+    0%,
+    25.64% {
+        transform: translateX(0);
+    }
+
+    33.33%,
+    58.97% {
+        transform: translateX(-25%);
+    }
+
+    66.67%,
+    92.31% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(-75%);
+    }
+}
+
 .top {
     position: fixed;
     display: flex;
@@ -600,7 +736,7 @@ img {
 }
 
 .birthday {
-    padding-bottom: rem(40);
+    padding-bottom: rem(60);
     background-color: $color-base;
     position: relative;
     overflow: hidden;
@@ -672,17 +808,6 @@ img {
         }
     }
 
-    .c-btn {
-        display: block;
-        width: fit-content;
-        max-width: 100%;
-        margin: rem(40) 0 0 auto;
-        padding: rem(18) rem(30);
-        color: #fff;
-        background-color: $color-text;
-        border-radius: rem(30);
-    }
-
     .c-human-img {
         @include mq(md) {
             margin: 0 auto 0;
@@ -697,6 +822,83 @@ img {
 
     100% {
         transform: rotate(360deg);
+    }
+}
+
+.menu {
+    padding-bottom: rem(90);
+    background-color: $color-base;
+    position: relative;
+    z-index: 1;
+    overflow-x: clip;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: rem(50);
+        top: rem(-600);
+        width: percentage(math.div(360, 696));
+        height: percentage(math.div(360, 696));
+        background: url("../image/fruits/muscat.PNG") no-repeat left bottom / contain;
+        opacity: 0.25;
+        z-index: -1;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        right: rem(150);
+        bottom: rem(630);
+        transform: rotate(-30deg);
+        width: percentage(math.div(360, 696));
+        height: percentage(math.div(360, 696));
+        background: url("../image/fruits/strawberry.PNG") no-repeat left bottom / contain;
+        opacity: 0.25;
+        z-index: -1;
+    }
+
+    &__inner {
+        @include inner__mobile();
+        position: relative;
+        height: auto;
+
+        @include mq(md) {
+            @include inner__pc();
+        }
+    }
+
+    &__title {
+        margin-bottom: rem(50);
+        color: $color-accent;
+        font-family: $font-family-title;
+        font-size: rem(30);
+        font-weight: bold;
+        text-align: center;
+
+        &::after {
+            content: "";
+            display: block;
+            width: rem(84);
+            margin: 10px auto 0;
+            border-top: 3px solid $color-accent;
+        }
+    }
+
+
+    &__cards {
+        padding-bottom: rem(30);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: rem(70);
+
+        @include mq(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: rem(40);
+        }
+    }
+
+    .c-btn {
+        margin: rem(40) auto;
     }
 }
 

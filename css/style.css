@@ -1,4 +1,15 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+}
+
 body {
+  margin: 0;
   color: #044A3B;
   font-family: a-otf-ud-shin-go-pr6n, sans-serif;
   font-size: 16;
@@ -271,6 +282,107 @@ img {
   color: #044A3B;
 }
 
+.c-btn {
+  display: block;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2.5rem 0 0 auto;
+  padding: 1.125rem 1.875rem;
+  color: #fff;
+  background-color: #044A3B;
+  border-radius: 1.875rem;
+}
+
+.c-card {
+  position: relative;
+  width: 100%;
+  padding: 1.25rem;
+  border: 1px solid #ddd;
+  background-color: #fff;
+}
+@media (width >= 768px) {
+  .c-card {
+    padding: 3.125rem;
+  }
+}
+.c-card::before, .c-card::after {
+  content: "";
+  display: block;
+  position: absolute;
+  border: 50px solid transparent;
+  pointer-events: none;
+}
+.c-card::before {
+  top: -60px;
+  left: -65px;
+  border-top-color: #FFF8E8;
+  box-shadow: 0 -7px 6px -9px black;
+  transform: rotate(135deg);
+}
+.c-card::after {
+  right: -65px;
+  bottom: -60px;
+  border-bottom-color: #FFF8E8;
+  box-shadow: 0 7px 6px -9px black;
+  transform: rotate(135deg);
+}
+.c-card__title {
+  padding: 3.125rem 0 2.1875rem;
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.75rem;
+  text-align: center;
+}
+.c-card__slider {
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 1.5625rem 0;
+  background: linear-gradient(#734622, #734622) top center/100% 3px no-repeat, linear-gradient(#734622, #734622) bottom center/100% 3px no-repeat;
+}
+.c-card__slider:hover .c-card__slide {
+  animation-play-state: paused;
+}
+.c-card__slide {
+  display: flex;
+  width: 400%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  animation: card-slide 19.5s infinite;
+}
+.c-card__item {
+  flex: 0 0 25%;
+  min-width: 0;
+}
+.c-card__link {
+  display: block;
+}
+.c-card__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.625rem;
+}
+.c-card__name {
+  padding-top: 1.25rem;
+  text-align: center;
+}
+
+@keyframes card-slide {
+  0%, 25.64% {
+    transform: translateX(0);
+  }
+  33.33%, 58.97% {
+    transform: translateX(-25%);
+  }
+  66.67%, 92.31% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(-75%);
+  }
+}
 .top {
   position: fixed;
   display: flex;
@@ -510,7 +622,7 @@ img {
 }
 
 .birthday {
-  padding-bottom: 2.5rem;
+  padding-bottom: 3.75rem;
   background-color: #FFF8E8;
   position: relative;
   overflow: hidden;
@@ -585,17 +697,6 @@ img {
     width: 25rem;
   }
 }
-.birthday .c-btn {
-  display: block;
-  width: -moz-fit-content;
-  width: fit-content;
-  max-width: 100%;
-  margin: 2.5rem 0 0 auto;
-  padding: 1.125rem 1.875rem;
-  color: #fff;
-  background-color: #044A3B;
-  border-radius: 1.875rem;
-}
 @media (width >= 768px) {
   .birthday .c-human-img {
     margin: 0 auto 0;
@@ -610,6 +711,83 @@ img {
     transform: rotate(360deg);
   }
 }
+.menu {
+  padding-bottom: 5.625rem;
+  background-color: #FFF8E8;
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+.menu::before {
+  content: "";
+  position: absolute;
+  left: 3.125rem;
+  top: -37.5rem;
+  width: 51.724137931%;
+  height: 51.724137931%;
+  background: url("../image/fruits/muscat.PNG") no-repeat left bottom/contain;
+  opacity: 0.25;
+  z-index: -1;
+}
+.menu::after {
+  content: "";
+  position: absolute;
+  right: 9.375rem;
+  bottom: 39.375rem;
+  transform: rotate(-30deg);
+  width: 51.724137931%;
+  height: 51.724137931%;
+  background: url("../image/fruits/strawberry.PNG") no-repeat left bottom/contain;
+  opacity: 0.25;
+  z-index: -1;
+}
+.menu__inner {
+  max-width: 390px;
+  width: 84.6153846154%;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  height: auto;
+}
+@media (width >= 768px) {
+  .menu__inner {
+    max-width: 1366px;
+    width: 63.616398243%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+.menu__title {
+  margin-bottom: 3.125rem;
+  color: #BA0E27;
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.875rem;
+  font-weight: bold;
+  text-align: center;
+}
+.menu__title::after {
+  content: "";
+  display: block;
+  width: 5.25rem;
+  margin: 10px auto 0;
+  border-top: 3px solid #BA0E27;
+}
+.menu__cards {
+  padding-bottom: 1.875rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4.375rem;
+}
+@media (width >= 768px) {
+  .menu__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+.menu .c-btn {
+  margin: 2.5rem auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js-scroll-trigger {
     transition: none !important;
