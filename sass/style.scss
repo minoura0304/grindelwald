@@ -9,6 +9,9 @@ $color-base: #FFF8E8;
 $color-accent: #BA0E27;
 $color-top: #dba351;
 $color-sub: #734622;
+$color-footer: #ffd54f;
+$color-white: #fff;
+$color-border: #ddd;
 
 // Typography
 $font-size-base: 16;
@@ -57,18 +60,18 @@ $breakpoints: (
 }
 
 // インナーコンテナ幅の指定（モバイル版・PC版）
-@mixin inner__mobile($mw: 390px, $w: percentage(math.div(330, 390))) {
-    max-width: $mw;
-    width: $w;
-    margin-left: auto;
-    margin-right: auto;
+@mixin inner($max-width, $width) {
+    max-width: $max-width;
+    width: $width;
+    margin-inline: auto;
 }
 
-@mixin inner__pc($mw: 1366px, $w: percentage(math.div(869, 1366))) {
-    max-width: $mw;
-    width: $w;
-    margin-left: auto;
-    margin-right: auto;
+@mixin responsive-inner {
+    @include inner(390px, percentage(math.div(330, 390)));
+
+    @include mq(md) {
+        @include inner(1366px, percentage(math.div(869, 1366)));
+    }
 }
 
 @mixin bg-color($c: $color-base) {
@@ -112,22 +115,19 @@ img {
     transition: transform 0.3s ease;
 
     &__inner {
-        @include inner__mobile();
+        @include responsive-inner;
         display: flex;
         justify-content: space-between;
         align-items: center;
         position: relative;
 
-        @include mq(md) {
-            @include inner__pc();
-        }
     }
 
     &__logo {
-        width: percentage(math.div(150, 330));
+        width: percentage(math.div(180, 330));
 
         @include mq(md) {
-            width: clamp(rem(150), 16vw, rem(216));
+            width: clamp(rem(216), 18vw, rem(400));
         }
     }
 
@@ -138,17 +138,14 @@ img {
 
 .footer {
     padding: rem(45) 0;
-    background-color: #FFD54F;
+    background-color: $color-footer;
 
     &__inner {
-        @include inner__mobile();
+        @include responsive-inner;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
 
-        @include mq(md) {
-            @include inner__pc();
-        }
     }
 
     &__menu {
@@ -332,7 +329,7 @@ img {
     right: -100%;
     width: rem(300);
     height: 100%;
-    background-color: rgba(255, 255, 255, 0.8);
+    background-color: rgba($color-white, 0.8);
     transition: right 0.3s ease;
     padding: rem(20);
     box-sizing: border-box;
@@ -370,7 +367,7 @@ img {
     max-width: 100%;
     margin: rem(40) 0 0 auto;
     padding: rem(18) rem(30);
-    color: #fff;
+    color: $color-white;
     background-color: $color-text;
     border-radius: rem(30);
 }
@@ -382,8 +379,8 @@ img {
     aspect-ratio: 4/5;
     box-sizing: border-box;
     padding: rem(20);
-    border: 1px solid #ddd;
-    background-color: #fff;
+    border: 1px solid $color-border;
+    background-color: $color-white;
 
     @include mq(md) {
         padding: rem(50);
@@ -502,7 +499,7 @@ img {
     height: rem(80);
     right: rem(20);
     bottom: rem(-160);
-    color: #fff;
+    color: $color-white;
     opacity: 0;
     visibility: hidden;
     border: 0;
@@ -535,9 +532,10 @@ img {
 .c-human-img {
     display: none;
 
-    @include mq(md) {
+    @include mq(lg) {
         display: block;
-        width: rem(400);
+        width: 50%;
+        max-width: rem(400);
         height: auto;
     }
 }
@@ -567,13 +565,10 @@ img {
     }
 
     &__inner {
-        @include inner__mobile();
+        @include responsive-inner;
         position: relative;
         height: rem(420);
 
-        @include mq(md) {
-            @include inner__pc();
-        }
     }
 
     &__slider {
@@ -635,7 +630,7 @@ img {
         top: 30%;
         transform: translateY(-50%);
         left: 0;
-        color: #fff;
+        color: $color-white;
         font-family: $font-family-title;
         font-size: rem(24);
         white-space: nowrap;
@@ -710,11 +705,8 @@ img {
     &__inner {
         z-index: 0;
         position: relative;
-        @include inner__mobile();
+        @include responsive-inner;
 
-        @include mq(md) {
-            @include inner__pc();
-        }
     }
 
     &__body {
@@ -745,13 +737,10 @@ img {
     overflow: hidden;
 
     &__inner {
-        @include inner__mobile();
+        @include responsive-inner;
         position: relative;
         z-index: 1;
 
-        @include mq(md) {
-            @include inner__pc();
-        }
     }
 
     &__deco {
@@ -829,7 +818,6 @@ img {
 }
 
 .menu {
-    padding-bottom: rem(90);
     background-color: $color-base;
     position: relative;
     z-index: 1;
@@ -876,13 +864,10 @@ img {
 
 
     &__inner {
-        @include inner__mobile();
+        @include responsive-inner;
         position: relative;
         height: auto;
 
-        @include mq(md) {
-            @include inner__pc();
-        }
     }
 
     &__title {
@@ -917,13 +902,14 @@ img {
 
     .c-btn {
         margin: rem(40) auto;
+        white-space: nowrap;
     }
 
     &__inside {
         position: relative;
         isolation: isolate;
-        min-height: rem(400);
-        padding: rem(100) 0;
+        min-height: rem(500);
+        padding: rem(100) 0 0;
         overflow: hidden;
         background-color: $color-base;
 
@@ -934,24 +920,27 @@ img {
             top: 0;
             right: 0;
             bottom: 0;
-            width: 90%;
-            background: url("../image/inside_store3.png") no-repeat center 10% / contain;
-            border-radius: rem(20) 0 0 rem(20);
-            opacity: 0.25;
+            width: 100%;
+            background: url("../image/inside_store3.png") no-repeat right center / contain;
+            opacity: 0.35;
         }
 
-        @include mq(md) {
-            min-height: rem(400);
-            padding: rem(100) 0 0;
-
+        @media (min-width: 768px) and (max-width: 1023px) {
             &::after {
-                top: 0;
-                bottom: auto;
-                width: percentage(math.div(700, 1288));
-                height: rem(400);
+                width: 100%;
+                max-width: rem(400);
             }
         }
 
+        @include mq(lg) {
+            margin-top: rem(80);
+
+            &::after {
+                bottom: auto;
+                height: rem(450);
+                opacity: 0.75;
+            }
+        }
     }
 
     &__inside-lead {
@@ -963,6 +952,13 @@ img {
     &__inside-body {
         position: relative;
         z-index: 1;
+    }
+
+    .c-human-img {
+        margin: 0 auto;
+        position: absolute;
+        top: 30%;
+        left: 20%;
     }
 }
 

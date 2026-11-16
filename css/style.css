@@ -35,27 +35,27 @@ img {
 .header__inner {
   max-width: 390px;
   width: 84.6153846154%;
-  margin-left: auto;
-  margin-right: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
+  margin-inline: auto;
 }
 @media (width >= 768px) {
   .header__inner {
     max-width: 1366px;
     width: 63.616398243%;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
 }
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
 .header__logo {
-  width: 45.4545454545%;
+  width: 54.5454545455%;
 }
 @media (width >= 768px) {
   .header__logo {
-    width: clamp(9.375rem, 16vw, 13.5rem);
+    width: clamp(13.5rem, 18vw, 25rem);
   }
 }
 .header.hide {
@@ -64,24 +64,24 @@ img {
 
 .footer {
   padding: 2.8125rem 0;
-  background-color: #FFD54F;
+  background-color: #ffd54f;
 }
 .footer__inner {
   max-width: 390px;
   width: 84.6153846154%;
-  margin-left: auto;
-  margin-right: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  margin-inline: auto;
 }
 @media (width >= 768px) {
   .footer__inner {
     max-width: 1366px;
     width: 63.616398243%;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
+}
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .footer__menu {
   width: 100%;
@@ -428,10 +428,11 @@ img {
 .c-human-img {
   display: none;
 }
-@media (width >= 768px) {
+@media (width >= 1024px) {
   .c-human-img {
     display: block;
-    width: 25rem;
+    width: 50%;
+    max-width: 25rem;
     height: auto;
   }
 }
@@ -461,18 +462,18 @@ img {
 .mainvisual__inner {
   max-width: 390px;
   width: 84.6153846154%;
-  margin-left: auto;
-  margin-right: auto;
-  position: relative;
-  height: 26.25rem;
+  margin-inline: auto;
 }
 @media (width >= 768px) {
   .mainvisual__inner {
     max-width: 1366px;
     width: 63.616398243%;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
+}
+.mainvisual__inner {
+  position: relative;
+  height: 26.25rem;
 }
 .mainvisual__slider {
   position: absolute;
@@ -595,15 +596,13 @@ img {
   position: relative;
   max-width: 390px;
   width: 84.6153846154%;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
 }
 @media (width >= 768px) {
   .about__inner {
     max-width: 1366px;
     width: 63.616398243%;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
 }
 .about__body {
@@ -634,18 +633,18 @@ img {
 .birthday__inner {
   max-width: 390px;
   width: 84.6153846154%;
-  margin-left: auto;
-  margin-right: auto;
-  position: relative;
-  z-index: 1;
+  margin-inline: auto;
 }
 @media (width >= 768px) {
   .birthday__inner {
     max-width: 1366px;
     width: 63.616398243%;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
+}
+.birthday__inner {
+  position: relative;
+  z-index: 1;
 }
 .birthday__deco {
   position: absolute;
@@ -716,7 +715,6 @@ img {
   }
 }
 .menu {
-  padding-bottom: 5.625rem;
   background-color: #FFF8E8;
   position: relative;
   z-index: 1;
@@ -764,18 +762,18 @@ img {
 .menu__inner {
   max-width: 390px;
   width: 84.6153846154%;
-  margin-left: auto;
-  margin-right: auto;
-  position: relative;
-  height: auto;
+  margin-inline: auto;
 }
 @media (width >= 768px) {
   .menu__inner {
     max-width: 1366px;
     width: 63.616398243%;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
+}
+.menu__inner {
+  position: relative;
+  height: auto;
 }
 .menu__title {
   margin-bottom: 3.125rem;
@@ -806,12 +804,13 @@ img {
 }
 .menu .c-btn {
   margin: 2.5rem auto;
+  white-space: nowrap;
 }
 .menu__inside {
   position: relative;
   isolation: isolate;
-  min-height: 25rem;
-  padding: 6.25rem 0;
+  min-height: 31.25rem;
+  padding: 6.25rem 0 0;
   overflow: hidden;
   background-color: #FFF8E8;
 }
@@ -822,21 +821,24 @@ img {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 90%;
-  background: url("../image/inside_store3.png") no-repeat center 10%/contain;
-  border-radius: 1.25rem 0 0 1.25rem;
-  opacity: 0.25;
+  width: 100%;
+  background: url("../image/inside_store3.png") no-repeat right center/contain;
+  opacity: 0.35;
 }
-@media (width >= 768px) {
+@media (min-width: 768px) and (max-width: 1023px) {
+  .menu__inside::after {
+    width: 100%;
+    max-width: 25rem;
+  }
+}
+@media (width >= 1024px) {
   .menu__inside {
-    min-height: 25rem;
-    padding: 6.25rem 0 0;
+    margin-top: 5rem;
   }
   .menu__inside::after {
-    top: 0;
     bottom: auto;
-    width: 54.347826087%;
-    height: 25rem;
+    height: 28.125rem;
+    opacity: 0.75;
   }
 }
 .menu__inside-lead {
@@ -847,6 +849,12 @@ img {
 .menu__inside-body {
   position: relative;
   z-index: 1;
+}
+.menu .c-human-img {
+  margin: 0 auto;
+  position: absolute;
+  top: 30%;
+  left: 20%;
 }
 
 @media (prefers-reduced-motion: reduce) {
