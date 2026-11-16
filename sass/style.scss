@@ -377,7 +377,10 @@ img {
 
 .c-card {
     position: relative;
+    min-width: 0;
     width: 100%;
+    aspect-ratio: 4/5;
+    box-sizing: border-box;
     padding: rem(20);
     border: 1px solid #ddd;
     background-color: #fff;
@@ -412,11 +415,10 @@ img {
     }
 
     &__title {
-        padding: rem(50)0 rem(35);
-        font-family: $font-family-title;
-        font-size: rem(28);
+        padding: rem(50) 0 rem(35);
         text-align: center;
-
+        font-family: $font-family-title;
+        font-size: clamp(rem(20), 5vw, rem(28));
     }
 
     &__slider {
@@ -463,6 +465,7 @@ img {
     &__name {
         padding-top: rem(20);
         text-align: center;
+        font-size: clamp(rem(16), 4vw, rem(20));
     }
 }
 
@@ -835,27 +838,42 @@ img {
     &::before {
         content: '';
         position: absolute;
-        left: rem(50);
-        top: rem(-600);
+        left: rem(35);
+        top: rem(-830);
         width: percentage(math.div(360, 696));
         height: percentage(math.div(360, 696));
         background: url("../image/fruits/muscat.PNG") no-repeat left bottom / contain;
         opacity: 0.25;
         z-index: -1;
+
+        @include mq() {
+            left: 0;
+            top: rem(150);
+            width: percentage(math.div(350, 1366));
+            height: percentage(math.div(350, 1366));
+        }
     }
 
     &::after {
         content: '';
         position: absolute;
-        right: rem(150);
-        bottom: rem(630);
+        right: rem(200);
+        bottom: rem(930);
         transform: rotate(-30deg);
         width: percentage(math.div(360, 696));
         height: percentage(math.div(360, 696));
         background: url("../image/fruits/strawberry.PNG") no-repeat left bottom / contain;
         opacity: 0.25;
         z-index: -1;
+
+        @include mq() {
+            right: 0;
+            top: rem(150);
+            width: percentage(math.div(350, 1366));
+            height: percentage(math.div(350, 1366));
+        }
     }
+
 
     &__inner {
         @include inner__mobile();
@@ -891,7 +909,7 @@ img {
         grid-template-columns: minmax(0, 1fr);
         gap: rem(70);
 
-        @include mq(md) {
+        @include mq(lg) {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: rem(40);
         }
@@ -900,7 +918,55 @@ img {
     .c-btn {
         margin: rem(40) auto;
     }
+
+    &__inside {
+        position: relative;
+        isolation: isolate;
+        min-height: rem(400);
+        padding: rem(100) 0;
+        overflow: hidden;
+        background-color: $color-base;
+
+        &::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 90%;
+            background: url("../image/inside_store3.png") no-repeat center 10% / contain;
+            border-radius: rem(20) 0 0 rem(20);
+            opacity: 0.25;
+        }
+
+        @include mq(md) {
+            min-height: rem(400);
+            padding: rem(100) 0 0;
+
+            &::after {
+                top: 0;
+                bottom: auto;
+                width: percentage(math.div(700, 1288));
+                height: rem(400);
+            }
+        }
+
+    }
+
+    &__inside-lead {
+        margin-bottom: rem(20);
+        font-family: $font-family-title;
+        font-size: rem(24);
+    }
+
+    &__inside-body {
+        position: relative;
+        z-index: 1;
+    }
 }
+
+
 
 @media (prefers-reduced-motion: reduce) {
     .js-scroll-trigger {
