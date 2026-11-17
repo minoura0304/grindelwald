@@ -857,6 +857,119 @@ img {
   left: 20%;
 }
 
+.instagram {
+  padding-bottom: 4.375rem;
+  background-color: #FFF8E8;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.instagram__inner {
+  max-width: 390px;
+  width: 84.6153846154%;
+  margin-inline: auto;
+}
+@media (width >= 768px) {
+  .instagram__inner {
+    max-width: 1366px;
+    width: 63.616398243%;
+    margin-inline: auto;
+  }
+}
+.instagram__inner {
+  position: relative;
+  z-index: 1;
+}
+.instagram__title {
+  margin-bottom: 3.125rem;
+  color: #BA0E27;
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.875rem;
+  font-weight: bold;
+  text-align: center;
+}
+.instagram__title::after {
+  content: "";
+  display: block;
+  width: 5.25rem;
+  margin: 0.625rem auto 0;
+  border-top: 0.1875rem solid #BA0E27;
+}
+.instagram__text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #044a3b;
+}
+.instagram__text::before, .instagram__text::after {
+  width: 0.125rem;
+  height: 1.875rem;
+  background-color: #044a3b;
+  content: "";
+}
+.instagram__text::before {
+  transform: rotate(-35deg);
+  margin-right: 1.25rem;
+}
+.instagram__text::after {
+  transform: rotate(35deg);
+  margin-left: 1.25rem;
+}
+.instagram__icon {
+  display: block;
+  margin: 0.9375rem auto;
+  width: 5rem;
+}
+.instagram__id {
+  text-align: center;
+}
+.instagram__gallery {
+  display: none;
+}
+@media (width >= 1024px) {
+  .instagram__gallery {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 0;
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    transform: translateY(-50%);
+  }
+}
+.instagram__gallery-slide {
+  display: flex;
+  flex: 0 0 auto;
+  width: -moz-max-content;
+  width: max-content;
+  animation: slide-flow 54s linear infinite;
+}
+.instagram__gallery-set {
+  display: flex;
+  flex: 0 0 auto;
+  -moz-column-gap: 1.875rem;
+       column-gap: 1.875rem;
+  padding-right: 1.875rem;
+}
+.instagram__gallery-img {
+  flex: 0 0 12.5rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border: 1px solid #ddd;
+  opacity: 0.4;
+}
+
+@keyframes slide-flow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .js-scroll-trigger {
     transition: none !important;

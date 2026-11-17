@@ -962,7 +962,119 @@ img {
     }
 }
 
+.instagram {
+    padding-bottom: rem(70);
+    background-color: $color-base;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 
+    &__inner {
+        @include responsive-inner();
+        position: relative;
+        z-index: 1;
+    }
+
+    &__title {
+        margin-bottom: rem(50);
+        color: $color-accent;
+        font-family: $font-family-title;
+        font-size: rem(30);
+        font-weight: bold;
+        text-align: center;
+
+        &::after {
+            content: "";
+            display: block;
+            width: rem(84);
+            margin: rem(10) auto 0;
+            border-top: rem(3) solid $color-accent;
+        }
+    }
+
+    &__text {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #044a3b;
+    }
+
+    &__text::before,
+    &__text::after {
+        width: rem(2);
+        height: rem(30);
+        background-color: #044a3b;
+        content: '';
+    }
+
+    &__text::before {
+        transform: rotate(-35deg);
+        margin-right: rem(20);
+    }
+
+    &__text::after {
+        transform: rotate(35deg);
+        margin-left: rem(20);
+    }
+
+    &__icon {
+        display: block;
+        margin: rem(15) auto;
+        width: rem(80);
+    }
+
+    &__id {
+        text-align: center;
+    }
+
+    &__gallery {
+        display: none;
+
+        @include mq(lg) {
+            position: absolute;
+            z-index: 0;
+            top: 50%;
+            left: 0;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+            transform: translateY(-50%);
+        }
+    }
+
+    &__gallery-slide {
+        display: flex;
+        flex: 0 0 auto;
+        width: max-content;
+        animation: slide-flow 54s linear infinite;
+    }
+
+    &__gallery-set {
+        display: flex;
+        flex: 0 0 auto;
+        column-gap: rem(30);
+        padding-right: rem(30);
+    }
+
+    &__gallery-img {
+        flex: 0 0 rem(200);
+        width: rem(200);
+        height: rem(200);
+        object-fit: cover;
+        border: 1px solid #ddd;
+        opacity: 0.4;
+    }
+}
+
+@keyframes slide-flow {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .js-scroll-trigger {
