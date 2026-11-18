@@ -302,7 +302,7 @@ img {
   box-sizing: border-box;
   padding: 1.25rem;
   border: 1px solid #ddd;
-  background-color: #fff;
+  background-color: #FFFDF8;
 }
 @media (width >= 768px) {
   .c-card {
@@ -970,6 +970,83 @@ img {
     transform: translateX(-50%);
   }
 }
+.infomation {
+  padding-bottom: 5rem;
+  background-color: #FFF8E8;
+  position: relative;
+  z-index: 1;
+}
+.infomation::after {
+  content: "";
+  position: absolute;
+  right: -1.25rem;
+  top: -1.25rem;
+  width: 51.724137931%;
+  aspect-ratio: 1;
+  background: url("../image/fruits/pear.PNG") no-repeat left bottom/contain;
+  opacity: 0.25;
+  z-index: -1;
+}
+@media (width >= 768px) {
+  .infomation::after {
+    right: 0;
+    top: 9.375rem;
+    width: 25.6222547584%;
+    height: 25.6222547584%;
+  }
+}
+.infomation__inner {
+  max-width: 390px;
+  width: 84.6153846154%;
+  margin-inline: auto;
+}
+@media (width >= 768px) {
+  .infomation__inner {
+    max-width: 1366px;
+    width: 63.616398243%;
+    margin-inline: auto;
+  }
+}
+.infomation__inner {
+  position: relative;
+  z-index: 1;
+}
+.infomation__title {
+  margin-bottom: 3.125rem;
+  color: #BA0E27;
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.875rem;
+  text-align: center;
+}
+.infomation__title::after {
+  content: "";
+  display: block;
+  width: 5.25rem;
+  margin: 0.625rem auto 0;
+  border-top: 0.1875rem solid #BA0E27;
+}
+.infomation__list {
+  display: grid;
+  row-gap: 0;
+}
+.infomation__row {
+  padding: 1.5rem 1.3125rem;
+  background-color: #FFFDF8;
+  position: relative;
+}
+.infomation__row + .infomation__row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.3125rem;
+  right: 1.3125rem;
+  border-top: 1px solid #734622;
+}
+.infomation__date {
+  padding-bottom: 0.5rem;
+  font-weight: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js-scroll-trigger {
     transition: none !important;

@@ -12,6 +12,7 @@ $color-sub: #734622;
 $color-footer: #ffd54f;
 $color-white: #fff;
 $color-border: #ddd;
+$color-bg: #FFFDF8;
 
 // Typography
 $font-size-base: 16;
@@ -380,7 +381,7 @@ img {
     box-sizing: border-box;
     padding: rem(20);
     border: 1px solid $color-border;
-    background-color: $color-white;
+    background-color: $color-bg;
 
     @include mq(md) {
         padding: rem(50);
@@ -1075,6 +1076,80 @@ img {
         transform: translateX(-50%);
     }
 }
+
+.infomation {
+    padding-bottom: rem(80);
+    background-color: $color-base;
+    position: relative;
+    z-index: 1;
+
+    &::after {
+        content: '';
+        position: absolute;
+        right: rem(-20);
+        top: rem(-20);
+        width: percentage(math.div(360, 696));
+        aspect-ratio: 1;
+        background: url("../image/fruits/pear.PNG") no-repeat left bottom / contain;
+        opacity: 0.25;
+        z-index: -1;
+
+        @include mq() {
+            right: 0;
+            top: rem(150);
+            width: percentage(math.div(350, 1366));
+            height: percentage(math.div(350, 1366));
+        }
+    }
+
+    &__inner {
+        @include responsive-inner();
+        position: relative;
+        z-index: 1;
+    }
+
+    &__title {
+        margin-bottom: rem(50);
+        color: $color-accent;
+        font-family: $font-family-title;
+        font-size: rem(30);
+        text-align: center;
+
+        &::after {
+            content: "";
+            display: block;
+            width: rem(84);
+            margin: rem(10) auto 0;
+            border-top: rem(3) solid $color-accent;
+        }
+    }
+
+    &__list {
+        display: grid;
+        row-gap: 0;
+    }
+
+    &__row {
+        padding: rem(24) rem(21);
+        background-color: $color-bg;
+        position: relative;
+
+        &+&::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: rem(21);
+            right: rem(21);
+            border-top: 1px solid $color-sub;
+        }
+    }
+
+    &__date {
+        padding-bottom: rem(8);
+        font-weight: normal;
+    }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
     .js-scroll-trigger {
