@@ -13,6 +13,7 @@ $color-footer: #ffd54f;
 $color-white: #fff;
 $color-border: #ddd;
 $color-bg: #FFFDF8;
+$color-access: #FADE8C;
 
 // Typography
 $font-size-base: 16;
@@ -95,7 +96,7 @@ body {
     margin: 0;
     color: $color-text;
     font-family: $font-family-main;
-    font-size: $font-size-base;
+    font-size: rem($font-size-base);
     line-height: math.div(22, 16);
     letter-spacing: #{math.div(5, 1000)}em;
 }
@@ -127,7 +128,7 @@ img {
     &__logo {
         width: percentage(math.div(180, 330));
 
-        @include mq(md) {
+        @include mq(lg) {
             width: clamp(rem(216), 18vw, rem(400));
         }
     }
@@ -241,14 +242,14 @@ img {
 .nav-pc {
     display: none;
 
-    @include mq(md) {
+    @include mq(lg) {
         display: block;
     }
 
     &__list {
         display: flex;
         align-items: center;
-        column-gap: rem(35);
+        column-gap: clamp(rem(20), 2.5vw, rem(35));
         list-style-type: none;
         padding: 0;
         margin: 0;
@@ -296,7 +297,7 @@ img {
     cursor: pointer;
     z-index: 120;
 
-    @include mq(md) {
+    @include mq(lg) {
         display: none;
     }
 
@@ -327,21 +328,21 @@ img {
 .nav-mobile {
     position: fixed;
     top: 0;
-    right: -100%;
-    width: rem(300);
+    right: 0;
+    width: min(100%, rem(300));
     height: 100%;
     background-color: rgba($color-white, 0.8);
-    transition: right 0.3s ease;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
     padding: rem(20);
-    box-sizing: border-box;
     z-index: 110;
 
-    @include mq(md) {
+    @include mq(lg) {
         display: none;
     }
 
     &.open {
-        right: 0;
+        transform: translateX(0);
     }
 
     &__list {
@@ -377,8 +378,7 @@ img {
     position: relative;
     min-width: 0;
     width: 100%;
-    aspect-ratio: 4/5;
-    box-sizing: border-box;
+    aspect-ratio: 4 / 5;
     padding: rem(20);
     border: 1px solid $color-border;
     background-color: $color-bg;
@@ -633,7 +633,7 @@ img {
         left: 0;
         color: $color-white;
         font-family: $font-family-title;
-        font-size: rem(24);
+        font-size: clamp(rem(18), 6.1vw, rem(24));
         white-space: nowrap;
         z-index: 99;
         text-shadow:
@@ -645,7 +645,7 @@ img {
 
         @include mq() {
             top: 50%;
-            font-size: rem(40);
+            font-size: clamp(rem(30), 4vw, rem(40));
         }
     }
 }
@@ -971,7 +971,7 @@ img {
     overflow: hidden;
 
     &__inner {
-        @include responsive-inner();
+        @include responsive-inner;
         position: relative;
         z-index: 1;
     }
@@ -1077,7 +1077,7 @@ img {
     }
 }
 
-.infomation {
+.information {
     padding-bottom: rem(80);
     background-color: $color-base;
     position: relative;
@@ -1098,12 +1098,11 @@ img {
             right: 0;
             top: rem(150);
             width: percentage(math.div(350, 1366));
-            height: percentage(math.div(350, 1366));
         }
     }
 
     &__inner {
-        @include responsive-inner();
+        @include responsive-inner;
         position: relative;
         z-index: 1;
     }
@@ -1149,7 +1148,6 @@ img {
         font-weight: normal;
     }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
     .js-scroll-trigger {
