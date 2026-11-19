@@ -9,11 +9,11 @@ $color-base: #FFF8E8;
 $color-accent: #BA0E27;
 $color-top: #dba351;
 $color-sub: #734622;
-$color-footer: #ffd54f;
+$color-footer: #FCDE86;
 $color-white: #fff;
 $color-border: #ddd;
 $color-bg: #FFFDF8;
-$color-access: #FADE8C;
+$color-access: #FEEDBB;
 
 // Typography
 $font-size-base: 16;
@@ -30,24 +30,9 @@ $breakpoints: (
 
 // --- Functions ---
 
-// pxをemに変換
-@function em($px-value, $font-size-self: 16) {
-    @return #{math.div($px-value, $font-size-self)}em;
-}
-
 // pxをremに変換
 @function rem($px-value) {
     @return #{math.div($px-value, $font-size-base)}rem;
-}
-
-// XD/Figma de トラッキング値をemに変換
-@function ls($xd-value) {
-    @return #{math.div($xd-value, 1000)}em;
-}
-
-// 親要素の幅に対する「%」を自動計算
-@function pct($target-px, $parent-px) {
-    @return math.percentage(math.div($target-px, $parent-px));
 }
 
 // --- Mixins ---
@@ -76,10 +61,6 @@ $breakpoints: (
     }
 }
 
-@mixin bg-color($c: $color-base) {
-    background-color: $c;
-}
-
 // --- Base Styles ---
 
 *,
@@ -98,7 +79,7 @@ body {
     font-family: $font-family-main;
     font-size: rem($font-size-base);
     line-height: math.div(22, 16);
-    letter-spacing: #{math.div(5, 1000)}em;
+    letter-spacing: #{math.div(50, 1000)}em;
 }
 
 img {
@@ -108,38 +89,224 @@ img {
 }
 
 .header {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    width: 100%;
     z-index: 100;
-    padding: rem(30) 0;
+    padding-top: rem(8);
     transition: transform 0.3s ease;
-
-    &__inner {
-        @include responsive-inner;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        position: relative;
-
-    }
-
-    &__logo {
-        width: percentage(math.div(180, 330));
-
-        @include mq(lg) {
-            width: clamp(rem(216), 18vw, rem(400));
-        }
-    }
 
     &.hide {
         transform: translateY(-100%);
     }
+
+    &__inner {
+        @include responsive-inner;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: rem(24);
+        padding: rem(12) rem(20);
+        border-bottom: 1px solid rgba($color-sub, 0.4);
+        border-radius: rem(16) rem(16) 0 0;
+        background-color: $color-base;
+        box-shadow: 0 rem(4) rem(12) rgba($color-sub, 0.1);
+    }
+
+    &__brand {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    &__logo {
+        width: clamp(rem(160), 40vw, rem(216));
+        margin: 0;
+
+        a,
+        img {
+            display: block;
+            width: 100%;
+        }
+    }
+
+    &__tagline {
+        margin: rem(4) 0 0;
+        color: $color-sub;
+        font-size: rem(12);
+        letter-spacing: 0.04em;
+    }
+}
+
+.nav-pc {
+    display: none;
+
+    @include mq(xl) {
+        display: block;
+    }
+
+    &__list {
+        display: flex;
+        gap: rem(20);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        position: relative;
+
+        a {
+            position: relative;
+            display: block;
+            padding: rem(12) rem(8);
+            color: $color-text;
+            text-decoration: none;
+            transition:
+                color 0.2s ease,
+                transform 0.2s ease;
+
+            // ホバー時に出る果物のスタンプ
+            &::after {
+                position: absolute;
+                top: rem(-8);
+                right: rem(-8);
+                width: rem(16);
+                aspect-ratio: 1;
+                background:
+                    url("../image/fruits/strawberry.PNG") center / contain no-repeat;
+                content: "";
+                opacity: 0;
+                transform: rotate(-16deg) scale(0.7);
+                transition:
+                    opacity 0.2s ease,
+                    transform 0.2s ease;
+            }
+
+            &:hover,
+            &:focus-visible {
+                color: $color-accent;
+                transform: translateY(rem(-2));
+
+                &::after {
+                    opacity: 1;
+                    transform: rotate(0) scale(1);
+                }
+            }
+        }
+    }
+}
+
+.nav-hamburger {
+    display: flex;
+    width: rem(48);
+    height: rem(48);
+    flex: 0 0 rem(48);
+    flex-direction: column;
+    justify-content: center;
+    gap: rem(4);
+    padding: rem(12);
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    z-index: 120;
+
+    span {
+        display: block;
+        width: 100%;
+        height: rem(4);
+        background-color: $color-text;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    &.active {
+        span:first-child {
+            transform: translateY(rem(8)) rotate(45deg);
+        }
+
+        span:nth-child(2) {
+            opacity: 0;
+        }
+
+        span:last-child {
+            transform: translateY(rem(-8)) rotate(-45deg);
+        }
+    }
+
+    @include mq(xl) {
+        display: none;
+    }
+}
+
+.nav-mobile {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 110;
+    width: min(100vw, rem(320));
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: rem(96) rem(24) rem(24);
+    border-left: 1px solid rgba($color-sub, 0.25);
+    border-radius: rem(16) 0 0 rem(16);
+    background-color: rgba($color-base, 0.98);
+    box-shadow: 0 0 rem(24) rgba($color-sub, 0.16);
+    visibility: hidden;
+    transform: translateX(100%);
+    transition:
+        transform 0.3s ease,
+        visibility 0s linear 0.3s;
+
+    &.open {
+        visibility: visible;
+        transform: translateX(0);
+        transition:
+            transform 0.3s ease,
+            visibility 0s;
+    }
+
+    &__list {
+        display: grid;
+        gap: rem(8);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item a {
+        display: block;
+        padding: rem(16);
+        border-bottom: 1px dashed rgba($color-sub, 0.45);
+        color: $color-text;
+        text-decoration: none;
+    }
+
+    &__info {
+        display: grid;
+        gap: rem(8);
+        margin-top: rem(24);
+        padding: rem(16);
+        border-radius: rem(12);
+        background-color: rgba($color-footer, 0.55);
+        font-size: rem(14);
+    }
+
+    &__hours {
+        margin: 0;
+    }
+
+    &__tel {
+        color: $color-text;
+        font-weight: bold;
+    }
+
+    @include mq(xl) {
+        display: none;
+    }
 }
 
 .footer {
-    padding: rem(45) 0;
+    padding: rem(48) 0;
     background-color: $color-footer;
 
     &__inner {
@@ -172,13 +339,13 @@ img {
     }
 
     &__lead {
-        padding-bottom: rem(30);
+        padding-bottom: rem(32);
         font-size: rem(24);
         font-family: $font-family-title;
     }
 
     &__logo {
-        padding-bottom: rem(15);
+        padding-bottom: rem(16);
         width: percentage(math.div(250, 330));
 
         @include mq(md) {
@@ -188,7 +355,7 @@ img {
     }
 
     &__link {
-        margin: rem(25) 0 rem(35) 0;
+        margin: rem(24) 0 rem(36);
         display: inline-block;
         width: percentage(math.div(40, 330));
 
@@ -201,7 +368,7 @@ img {
 
     &__copyright {
         font-size: rem(14);
-        text-align: left;
+        text-align: center;
         width: 100%;
         margin-top: rem(40);
     }
@@ -216,144 +383,19 @@ img {
     @include mq(md) {
         display: flex;
         flex-direction: column;
-        row-gap: rem(15);
+        row-gap: rem(16);
         width: auto;
         padding-bottom: 0;
     }
 
     &__item {
-        padding: rem(15) 0;
+        padding: rem(16) 0;
         border-bottom: 1px solid $color-text;
         text-align: left;
 
         @include mq(md) {
-            padding: 0 0 rem(5) 0;
+            padding: 0 0 rem(4);
         }
-
-        a {
-            text-decoration: none;
-            display: block;
-            color: $color-text;
-        }
-    }
-}
-
-// モジュール
-.nav-pc {
-    display: none;
-
-    @include mq(lg) {
-        display: block;
-    }
-
-    &__list {
-        display: flex;
-        align-items: center;
-        column-gap: clamp(rem(20), 2.5vw, rem(35));
-        list-style-type: none;
-        padding: 0;
-        margin: 0;
-        white-space: nowrap;
-    }
-
-    &__item {
-        display: block;
-        color: $color-text;
-        padding-bottom: 5px;
-        position: relative;
-
-        a {
-            text-decoration: none;
-            display: block;
-            color: $color-text;
-        }
-
-        &::before {
-            background: $color-text;
-            content: '';
-            width: 100%;
-            height: 2px;
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            transform-origin: center top;
-            transform: scale(0, 1);
-            transition: transform 0.3s;
-        }
-
-        &:hover::before {
-            transform-origin: center top;
-            transform: scale(1, 1);
-        }
-    }
-}
-
-.nav-hamburger {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    right: 0;
-    width: rem(30);
-    cursor: pointer;
-    z-index: 120;
-
-    @include mq(lg) {
-        display: none;
-    }
-
-    span {
-        display: block;
-        height: rem(3);
-        width: 100%;
-        background-color: $color-text;
-        margin: rem(5) 0;
-        transition: 0.4s;
-    }
-
-    &.active {
-        span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-
-        span:nth-child(2) {
-            opacity: 0;
-        }
-
-        span:nth-child(3) {
-            transform: rotate(-45deg) translate(6px, -6px);
-        }
-    }
-}
-
-.nav-mobile {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: min(100%, rem(300));
-    height: 100%;
-    background-color: rgba($color-white, 0.8);
-    transform: translateX(100%);
-    transition: transform 0.3s ease;
-    padding: rem(20);
-    z-index: 110;
-
-    @include mq(lg) {
-        display: none;
-    }
-
-    &.open {
-        transform: translateX(0);
-    }
-
-    &__list {
-        list-style-type: none;
-        padding: 0;
-        margin-top: rem(80);
-    }
-
-    &__item {
-        margin-bottom: rem(30);
-        border-bottom: 1px solid $color-text;
 
         a {
             text-decoration: none;
@@ -368,7 +410,7 @@ img {
     width: fit-content;
     max-width: 100%;
     margin: rem(40) 0 0 auto;
-    padding: rem(18) rem(30);
+    padding: rem(20) rem(32);
     color: $color-white;
     background-color: $color-text;
     border-radius: rem(30);
@@ -378,13 +420,12 @@ img {
     position: relative;
     min-width: 0;
     width: 100%;
-    aspect-ratio: 4 / 5;
-    padding: rem(20);
+    padding: rem(24);
     border: 1px solid $color-border;
     background-color: $color-bg;
 
     @include mq(md) {
-        padding: rem(50);
+        padding: rem(48);
     }
 
     &::before,
@@ -392,38 +433,38 @@ img {
         content: "";
         display: block;
         position: absolute;
-        border: 50px solid transparent;
+        border: rem(48) solid transparent;
         pointer-events: none;
     }
 
     &::before {
-        top: -60px;
-        left: -65px;
+        top: rem(-60);
+        left: rem(-64);
         border-top-color: $color-base;
-        box-shadow: 0 -7px 6px -9px black;
+        box-shadow: 0 rem(-8) rem(8) rem(-10) black;
         transform: rotate(135deg);
     }
 
     &::after {
-        right: -65px;
-        bottom: -60px;
+        right: rem(-64);
+        bottom: rem(-60);
         border-bottom-color: $color-base;
-        box-shadow: 0 7px 6px -9px black;
+        box-shadow: 0 rem(8) rem(8) rem(-10) black;
         transform: rotate(135deg);
     }
 
     &__title {
-        padding: rem(50) 0 rem(35);
+        padding: rem(36) 0;
         text-align: center;
         font-family: $font-family-title;
-        font-size: clamp(rem(20), 5vw, rem(28));
+        font-size: clamp(rem(24), 2vw, rem(28));
     }
 
     &__slider {
         width: 100%;
         margin: 0 auto;
         overflow: hidden;
-        padding: rem(25) 0;
+        padding: rem(24) 0;
         background:
             linear-gradient($color-sub, $color-sub) top center / 100% 3px no-repeat,
             linear-gradient($color-sub, $color-sub) bottom center / 100% 3px no-repeat;
@@ -461,7 +502,7 @@ img {
     }
 
     &__name {
-        padding-top: rem(20);
+        padding-top: rem(24);
         text-align: center;
         font-size: clamp(rem(16), 4vw, rem(20));
     }
@@ -544,19 +585,19 @@ img {
 // index.html
 
 .mainvisual {
-    padding: rem(120) 0 0;
+    padding: 0;
     background-color: $color-base;
     position: relative;
     z-index: 1;
 
-    @include mq() {
-        padding: rem(120) 0 rem(240);
+    @include mq(lg) {
+        padding-bottom: rem(240);
     }
 
     &::after {
         content: '';
         position: absolute;
-        left: rem(-10);
+        left: rem(-12);
         bottom: rem(20);
         width: percentage(math.div(360, 696));
         height: percentage(math.div(360, 696));
@@ -628,24 +669,14 @@ img {
 
     &__lead {
         position: absolute;
-        top: 30%;
-        transform: translateY(-50%);
+        top: 0%;
         left: 0;
-        color: $color-white;
-        font-family: $font-family-title;
-        font-size: clamp(rem(18), 6.1vw, rem(24));
-        white-space: nowrap;
+        width: 90%;
         z-index: 99;
-        text-shadow:
-            1px 1px 0 #000, -1px -1px 0 #000,
-            -1px 1px 0 #000, 1px -1px 0 #000,
-            0px 1px 0 #000, 0px -1px 0 #000,
-            1px 0px 0 #000, -1px 0px 0 #000,
-            2px 2px 5px #000;
 
         @include mq() {
-            top: 50%;
-            font-size: clamp(rem(30), 4vw, rem(40));
+            top: 10%;
+            width: 70%;
         }
     }
 }
@@ -674,7 +705,7 @@ img {
 }
 
 .about {
-    padding: rem(60) 0 rem(120);
+    padding: rem(64) 0 rem(120);
     background-color: $color-base;
     position: relative;
     isolation: isolate;
@@ -724,7 +755,7 @@ img {
         font-weight: bold;
 
         @include mq() {
-            margin-bottom: rem(30);
+            margin-bottom: rem(32);
             font-size: rem(36);
         }
     }
@@ -732,7 +763,7 @@ img {
 }
 
 .birthday {
-    padding-bottom: rem(60);
+    padding-bottom: rem(64);
     background-color: $color-base;
     position: relative;
     overflow: hidden;
@@ -762,7 +793,7 @@ img {
     }
 
     &__body {
-        padding: rem(80) 0 rem(30);
+        padding: rem(80) 0 rem(32);
     }
 
     &__lead {
@@ -772,10 +803,11 @@ img {
         font-size: rem(24);
         font-weight: bold;
         line-height: 1.5;
+        letter-spacing: #{math.div(5, 1000)}em;
 
         @include mq(md) {
             width: rem(400);
-            margin-bottom: rem(30);
+            margin-bottom: rem(32);
             font-size: rem(36);
         }
     }
@@ -783,7 +815,7 @@ img {
     &__text-group {
         display: flex;
         flex-direction: column;
-        row-gap: rem(20);
+        row-gap: rem(24);
     }
 
     &__text {
@@ -827,8 +859,8 @@ img {
     &::before {
         content: '';
         position: absolute;
-        left: rem(35);
-        top: rem(-830);
+        left: rem(36);
+        top: rem(-832);
         width: percentage(math.div(360, 696));
         height: percentage(math.div(360, 696));
         background: url("../image/fruits/muscat.PNG") no-repeat left bottom / contain;
@@ -837,7 +869,7 @@ img {
 
         @include mq() {
             left: 0;
-            top: rem(150);
+            top: rem(152);
             width: percentage(math.div(350, 1366));
             height: percentage(math.div(350, 1366));
         }
@@ -847,7 +879,7 @@ img {
         content: '';
         position: absolute;
         right: rem(200);
-        bottom: rem(930);
+        bottom: rem(956);
         transform: rotate(-30deg);
         width: percentage(math.div(360, 696));
         height: percentage(math.div(360, 696));
@@ -857,7 +889,7 @@ img {
 
         @include mq() {
             right: 0;
-            top: rem(150);
+            top: rem(152);
             width: percentage(math.div(350, 1366));
             height: percentage(math.div(350, 1366));
         }
@@ -872,7 +904,7 @@ img {
     }
 
     &__title {
-        margin-bottom: rem(50);
+        margin-bottom: rem(64);
         color: $color-accent;
         font-family: $font-family-title;
         font-size: rem(30);
@@ -883,21 +915,21 @@ img {
             content: "";
             display: block;
             width: rem(84);
-            margin: 10px auto 0;
+            margin: rem(12) auto 0;
             border-top: 3px solid $color-accent;
         }
     }
 
 
     &__cards {
-        padding-bottom: rem(30);
+        padding-bottom: rem(32);
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: rem(70);
+        gap: rem(72);
 
         @include mq(lg) {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: rem(40);
+            gap: rem(48);
         }
     }
 
@@ -910,7 +942,7 @@ img {
         position: relative;
         isolation: isolate;
         min-height: rem(500);
-        padding: rem(100) 0 0;
+        padding: rem(96) 0 0;
         overflow: hidden;
         background-color: $color-base;
 
@@ -964,7 +996,7 @@ img {
 }
 
 .instagram {
-    padding-bottom: rem(70);
+    padding-bottom: rem(72);
     background-color: $color-base;
     position: relative;
     isolation: isolate;
@@ -977,7 +1009,7 @@ img {
     }
 
     &__title {
-        margin-bottom: rem(50);
+        margin-bottom: rem(56);
         color: $color-accent;
         font-family: $font-family-title;
         font-size: rem(30);
@@ -988,7 +1020,7 @@ img {
             content: "";
             display: block;
             width: rem(84);
-            margin: rem(10) auto 0;
+            margin: rem(12) auto 0;
             border-top: rem(3) solid $color-accent;
         }
     }
@@ -1010,17 +1042,17 @@ img {
 
     &__text::before {
         transform: rotate(-35deg);
-        margin-right: rem(20);
+        margin-right: rem(24);
     }
 
     &__text::after {
         transform: rotate(35deg);
-        margin-left: rem(20);
+        margin-left: rem(24);
     }
 
     &__icon {
         display: block;
-        margin: rem(15) auto;
+        margin: rem(16) auto;
         width: rem(80);
     }
 
@@ -1053,8 +1085,8 @@ img {
     &__gallery-set {
         display: flex;
         flex: 0 0 auto;
-        column-gap: rem(30);
-        padding-right: rem(30);
+        column-gap: rem(32);
+        padding-right: rem(32);
     }
 
     &__gallery-img {
@@ -1086,19 +1118,20 @@ img {
     &::after {
         content: '';
         position: absolute;
-        right: rem(-20);
-        top: rem(-20);
         width: percentage(math.div(360, 696));
-        aspect-ratio: 1;
+        height: percentage(math.div(360, 696));
+        top: rem(-20);
+        right: 0;
         background: url("../image/fruits/pear.PNG") no-repeat left bottom / contain;
         opacity: 0.25;
         z-index: -1;
 
         @include mq() {
             right: 0;
-            top: rem(150);
+            top: rem(152);
             width: percentage(math.div(350, 1366));
         }
+
     }
 
     &__inner {
@@ -1108,7 +1141,7 @@ img {
     }
 
     &__title {
-        margin-bottom: rem(50);
+        margin-bottom: rem(56);
         color: $color-accent;
         font-family: $font-family-title;
         font-size: rem(30);
@@ -1118,7 +1151,7 @@ img {
             content: "";
             display: block;
             width: rem(84);
-            margin: rem(10) auto 0;
+            margin: rem(12) auto 0;
             border-top: rem(3) solid $color-accent;
         }
     }
@@ -1129,7 +1162,7 @@ img {
     }
 
     &__row {
-        padding: rem(24) rem(21);
+        padding: rem(24);
         background-color: $color-bg;
         position: relative;
 
@@ -1137,9 +1170,15 @@ img {
             content: "";
             position: absolute;
             top: 0;
-            left: rem(21);
-            right: rem(21);
+            left: rem(24);
+            right: rem(24);
             border-top: 1px solid $color-sub;
+        }
+
+        @include mq(md) {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            column-gap: rem(96);
         }
     }
 
@@ -1149,8 +1188,120 @@ img {
     }
 }
 
+.access {
+    padding: rem(48) 0;
+    background-color: $color-access;
+
+    &__inner {
+        @include responsive-inner();
+    }
+
+    &__logo {
+        display: block;
+        width: percentage(math.div(180, 330));
+        margin: 0 auto;
+
+        @include mq(lg) {
+            width: clamp(rem(216), 18vw, rem(400));
+        }
+    }
+
+    &__panel {
+        width: 100%;
+        margin: 0 auto;
+
+        @include mq(lg) {
+            display: flex;
+            align-items: center;
+            gap: rem(48);
+        }
+    }
+
+    &__list {
+        display: grid;
+        row-gap: rem(24);
+        width: 100%;
+        margin: 0;
+        padding: rem(80) 0;
+
+        @include mq(lg) {
+            flex: 1 1 0;
+            min-width: 0;
+            padding-block: rem(72);
+        }
+    }
+
+    &__row {
+        display: grid;
+        width: 100%;
+        grid-template-columns: 45% minmax(0, 1fr);
+        column-gap: 0;
+    }
+
+    &__name,
+    &__value {
+        min-width: 0;
+        margin: 0;
+    }
+
+    &__name {
+        white-space: nowrap;
+    }
+
+    &__value {
+        width: 100%;
+        padding: 0;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    &__link {
+        display: inline-block;
+        margin: rem(24) 0;
+        color: $color-accent;
+        border-bottom: 1px solid $color-accent;
+    }
+
+    &__map {
+        display: block;
+        width: min(100%, rem(350));
+        height: auto;
+        margin: 0 auto;
+
+        @include mq(lg) {
+            flex: 0 0 percentage(math.div(350, 868));
+            width: auto;
+            margin: 0;
+        }
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+
+    .header,
+    .nav-pc__item a,
+    .nav-pc__item a::after,
+    .nav-hamburger span,
+    .nav-mobile {
+        transition: none;
+    }
+
     .js-scroll-trigger {
         transition: none !important;
+    }
+
+    .mainvisual__slider-item {
+        animation: none !important;
+        opacity: 0;
+    }
+
+    .mainvisual__slider-item:first-child {
+        opacity: 1;
+    }
+
+    .birthday__deco,
+    .c-card__slide,
+    .instagram__gallery-slide {
+        animation: none !important;
     }
 }

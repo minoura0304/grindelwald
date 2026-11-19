@@ -17,20 +17,20 @@ document.body.addEventListener('click', (e) => {
     }
 });
 
-// ヘッダー非表示
-const header = document.querySelector('.header');
-const footer = document.querySelector('.footer');
+// ナビ非表示
+const header = document.querySelector(".header");
+const footer = document.querySelector(".footer");
 
-window.addEventListener('scroll', () => {
+function updateHeader() {
+    if (!header || !footer) return;
+
     const footerPosition = footer.getBoundingClientRect().top;
-    const windowHeight = window.innerHeight / 2;
+    header.classList.toggle("hide", footerPosition < window.innerHeight);
+}
 
-    if (footerPosition < windowHeight) {
-        header.classList.add('hide');
-    } else {
-        header.classList.remove('hide');
-    }
-});
+window.addEventListener("scroll", updateHeader);
+window.addEventListener("resize", updateHeader);
+updateHeader();
 
 // トップへ戻るボタン
 const button = document.querySelector('.top');
@@ -53,3 +53,23 @@ window.addEventListener('scroll', () => {
         button.classList.remove('is-active');
     }
 });
+
+// document.addEventListener("DOMContentLoaded", function () {
+//     const targets = document.querySelectorAll('h1, h2, h3, h4, p, li, a, span, button');
+//     const narrowBoth = /([ゃゅょぁぃぅぇぉっャュョァィゥェォッ])/g;
+//     const narrowLeft = /([じし、。])/g;
+
+//     targets.forEach(el => {
+//         Array.from(el.childNodes).forEach(node => {
+//             if (node.nodeType === 3 && node.nodeValue.trim() !== '') {
+//                 let text = node.nodeValue;
+//                 text = text.replace(narrowBoth, '<span style="margin-left:-0.1em;margin-right:-0.08em;">$1</span>');
+//                 text = text.replace(narrowLeft, '<span style="margin-left:-0.08em;">$1</span>');
+
+//                 const wrapper = document.createElement('span');
+//                 wrapper.innerHTML = text;
+//                 node.replaceWith(...wrapper.childNodes);
+//             }
+//         });
+//     });
+// });

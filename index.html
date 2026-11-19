@@ -6,45 +6,49 @@
     <title>grindelwald</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css/destyle.min.css">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
     <header class="header">
         <div class="header__inner">
-            <h1 class="header__logo">
-                <a href="./index.html"><img src="./image/logo_color.svg" alt="grindelwald"></a>
-            </h1>
-            <div class="header__nav">
-                <nav class="nav-pc">
-                    <ul class="nav-pc__list">
-                        <li class="nav-pc__item"><a href="./index.html">ホーム</a></li>
-                        <li class="nav-pc__item"><a href="#">おたんじょうびケーキ</a></li>
-                        <li class="nav-pc__item"><a href="#">商品一覧</a></li>
-                        <li class="nav-pc__item"><a href="#">店舗案内</a></li>
-                    </ul>
-                </nav>
-                <div class="nav-hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-                <nav class="nav-mobile">
-                    <ul class="nav-mobile__list">
-                        <li class="nav-mobile__item"><a href="./index.html">ホーム</a></li>
-                        <li class="nav-mobile__item"><a href="#">おたんじょうびケーキ</a></li>
-                        <li class="nav-mobile__item"><a href="#">商品一覧</a></li>
-                        <li class="nav-mobile__item"><a href="#">店舗案内</a></li>
-                    </ul>
-                </nav>
+            <div class="header__brand">
+                <h1 class="header__logo">
+                    <a href="./index.html">
+                        <img src="./image/logo_color.svg" alt="グリンデルワルト">
+                    </a>
+                </h1>
+                <p class="header__tagline">岐阜・可児のケーキ屋</p>
             </div>
+
+            <nav class="nav-pc" aria-label="メインナビゲーション">
+                <ul class="nav-pc__list">
+                    <li class="nav-pc__item"><a href="#birthday">おたんじょうび</a></li>
+                    <li class="nav-pc__item"><a href="#menu">メニュー</a></li>
+                    <li class="nav-pc__item"><a href="#access">店舗案内</a></li>
+                </ul>
+            </nav>
+
+            <button class="nav-hamburger" type="button" aria-label="メニューを開く" aria-controls="mobile-navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-mobile" id="mobile-navigation" aria-label="モバイルナビゲーション">
+                <ul class="nav-mobile__list">
+                    <li><a href="#birthday">おたんじょうびケーキ</a></li>
+                    <li><a href="#menu">メニュー</a></li>
+                    <li><a href="#access">店舗案内</a></li>
+                </ul>
+                <p class="nav-mobile__hours">営業時間 10:00〜18:00</p>
+                <a class="nav-mobile__tel" href="tel:0574652413">0574-65-2413</a>
+            </nav>
         </div>
     </header>
     <main class="main">
         <section class="mainvisual">
             <div class="mainvisual__inner">
-                <h2 class="mainvisual__lead">いつものおやつに<br>お腹いっぱいのしあわせを。</h2>
+                <img class="mainvisual__lead" src="./image/copy.svg" alt="">
                 <div class="mainvisual__slider">
                     <ul class="mainvisual__slider-list">
                         <li class="mainvisual__slider-item"><img src="./image/outside_store3.jpg" alt="グリンデルワルト外観"></li>
@@ -91,7 +95,6 @@
                                     <a class="c-card__link" href="#">
                                         <img class="c-card__img" src="./image/cake/pear.jpg" alt="まるごとラフランス">
                                         <p class="c-card__name">まるごとラフランス</p>
-
                                     </a>
                                 </li>
                                 <li class="c-card__item">
@@ -104,7 +107,6 @@
                                     <a class="c-card__link" href="#">
                                         <img class="c-card__img" src="./image/cake/itiziku.jpg" alt="いちじくのおかし">
                                         <p class="c-card__name">いちじくのおかし</p>
-
                                     </a>
                                 </li>
                                 <li class="c-card__item">
@@ -125,21 +127,18 @@
                                     <a class="c-card__link" href="#">
                                         <img class="c-card__img" src="./image/cake/shortcake.jpg" alt="ショートケーキ">
                                         <p class="c-card__name">ショートケーキ</p>
-
                                     </a>
                                 </li>
                                 <li class="c-card__item">
                                     <a class="c-card__link" href="#">
                                         <img class="c-card__img" src="./image/cake/chocolate.jpg" alt="チョコショート">
                                         <p class="c-card__name">チョコショート</p>
-
                                     </a>
                                 </li>
                                 <li class="c-card__item">
                                     <a class="c-card__link" href="#">
                                         <img class="c-card__img" src="./image/cake/chestnut.jpg" alt="モンブラン">
                                         <p class="c-card__name">モンブラン</p>
-
                                     </a>
                                 </li>
                                 <li class="c-card__item">
@@ -204,7 +203,7 @@
 
         <section class="information">
             <div class="information__inner">
-                <h3 class="information__title">新着情報</h3>
+                <h2 class="information__title">新着情報</h2>
                 <dl class="information__list">
                     <div class="information__row">
                         <dt class="information__date">2026/10/20</dt>
@@ -214,7 +213,6 @@
                         <dt class="information__date">2026/11/20</dt>
                         <dd class="information__text">11月のカレンダーを公開しました。</dd>
                     </div>
-
                 </dl>
             </div>
         </section>
@@ -222,42 +220,59 @@
         <section class="access">
             <div class="access__inner">
                 <img class="access__logo" src="./image/logo.svg" alt="グリンデルワルト">
+
                 <div class="access__panel">
                     <dl class="access__list">
                         <div class="access__row">
                             <dt class="access__name">店名</dt>
                             <dd class="access__value">グリンデルワルト</dd>
                         </div>
+
                         <div class="access__row">
                             <dt class="access__name">住所</dt>
-                            <dd class="access__value">岐阜県可児市長洞256-3 <br>Googleマップで見る</dd>
+                            <dd class="access__value">
+                                岐阜県可児市長洞256-3<br>
+                                <a class="access__link" href="GoogleマップのURL">Googleマップで見る</a>
+                            </dd>
                         </div>
+
                         <div class="access__row">
                             <dt class="access__name">アクセス</dt>
                             <dd class="access__value">西可児駅から車で5分</dd>
                         </div>
+
                         <div class="access__row">
                             <dt class="access__name">Tel</dt>
-                            <dd class="access__value">0574-65-2413</dd>
+                            <dd class="access__value">
+                                <a href="tel:0574652413">0574-65-2413</a>
+                            </dd>
                         </div>
+
                         <div class="access__row">
                             <dt class="access__name">営業時間</dt>
-                            <dd class="access__value">10:00 ~ 18:00 <br>（喫茶イートイン　~16:30）</dd>
+                            <dd class="access__value">
+                                10:00〜18:00<br>
+                                (喫茶・イートイン 〜16:30)
+                            </dd>
                         </div>
+
                         <div class="access__row">
                             <dt class="access__name">定休日</dt>
                             <dd class="access__value">火曜日（振替あり）</dd>
                         </div>
+
                         <div class="access__row">
                             <dt class="access__name">駐車場</dt>
                             <dd class="access__value">あり</dd>
                         </div>
+
                         <div class="access__row">
                             <dt class="access__name">支払い方法</dt>
                             <dd class="access__value">現金のみ</dd>
                         </div>
                     </dl>
-                    <img class="access__map" src="./image/map.svg" alt="地図">
+
+                    <img class="access__map" src="./image/map.svg" alt="グリンデルワルト周辺の地図">
                 </div>
             </div>
         </section>
@@ -271,9 +286,9 @@
             <div class="footer__menu">
                 <div class="footer__left">
                     <h2 class="footer__lead">いつものおやつに<br>お腹いっぱいのしあわせを。</h2>
-                    <h1 class="footer__logo">
+                    <div class="footer__logo">
                         <a href="./index.html"><img src="./image/logo_color.svg" alt="grindelwald"></a>
-                    </h1>
+                    </div>
                     <a class="footer__link" href="https://www.instagram.com/grindelwald2563?utm_source=ig_web_button_share_sheet&xtok=ZDNlZDc0MzIxNw=="><img src="./image/Instagram_Glyph_Black.svg" alt="インスタグラム"></a>
                 </div>
                 <ul class="footer-nav">
