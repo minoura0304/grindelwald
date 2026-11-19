@@ -1006,6 +1006,7 @@ img {
         @include responsive-inner;
         position: relative;
         z-index: 1;
+
     }
 
     &__title {
@@ -1050,6 +1051,32 @@ img {
         margin-left: rem(24);
     }
 
+    &__link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: fit-content;
+        min-width: rem(220);
+        min-height: rem(44);
+        margin: rem(8) auto 0;
+        padding: rem(12) rem(24);
+        color: $color-text;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: $color-accent;
+        }
+
+        &:focus-visible {
+            outline: rem(3) solid $color-accent;
+            outline-offset: rem(4);
+        }
+    }
+
     &__icon {
         display: block;
         margin: rem(16) auto;
@@ -1086,7 +1113,6 @@ img {
         display: flex;
         flex: 0 0 auto;
         column-gap: rem(32);
-        padding-right: rem(32);
     }
 
     &__gallery-img {
@@ -1095,7 +1121,7 @@ img {
         height: rem(200);
         object-fit: cover;
         border: 1px solid #ddd;
-        opacity: 0.4;
+        opacity: 0.3;
     }
 }
 
