@@ -168,12 +168,11 @@ img {
                 color 0.2s ease,
                 transform 0.2s ease;
 
-            // ホバー時に出る果物のスタンプ
             &::after {
                 position: absolute;
                 top: rem(-8);
-                right: rem(-8);
-                width: rem(16);
+                right: rem(-16);
+                width: rem(28);
                 aspect-ratio: 1;
                 background:
                     url("../image/fruits/strawberry.PNG") center / contain no-repeat;
@@ -414,6 +413,20 @@ img {
     color: $color-white;
     background-color: $color-text;
     border-radius: rem(30);
+    transition:
+        background-color 0.35s ease-in-out,
+        transform 0.35s ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+        background-color: $color-accent;
+        transform: translateY(rem(-5));
+    }
+
+    &:focus-visible {
+        outline: rem(3) solid $color-accent;
+        outline-offset: rem(4);
+    }
 }
 
 .c-card {
