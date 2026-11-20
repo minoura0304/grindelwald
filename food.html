@@ -19,9 +19,7 @@
                         <img src="./image/logo_color.svg" alt="グリンデルワルト">
                     </a>
                 </h1>
-                <p class="header__tagline">岐阜・可児のケーキ屋</p>
             </div>
-
             <nav class="nav-pc" aria-label="メインナビゲーション">
                 <ul class="nav-pc__list">
                     <li class="nav-pc__item"><a href="#birthday">おたんじょうび</a></li>
@@ -31,17 +29,21 @@
             </nav>
 
             <button class="nav-hamburger" type="button" aria-label="メニューを開く" aria-controls="mobile-navigation" aria-expanded="false">
-                <span></span><span></span><span></span>
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
-
             <nav class="nav-mobile" id="mobile-navigation" aria-label="モバイルナビゲーション">
                 <ul class="nav-mobile__list">
                     <li><a href="#birthday">おたんじょうびケーキ</a></li>
                     <li><a href="#menu">メニュー</a></li>
                     <li><a href="#access">店舗案内</a></li>
                 </ul>
-                <p class="nav-mobile__hours">営業時間 10:00〜18:00</p>
-                <a class="nav-mobile__tel" href="tel:0574652413">0574-65-2413</a>
+                <div class="nav-mobile__info">
+                    <p class="nav-mobile__hours">営業時間 10:00〜18:00</p>
+                    <a class="nav-mobile__tel" href="tel:0574652413">Tel.0574-65-2413</a>
+                    <img class="nav-mobile__shop" src="./image/logo.svg" alt="グリンデルワルト">
+                </div>
             </nav>
         </div>
     </header>
@@ -49,33 +51,35 @@
         <section class="food">
             <div class="food__inner">
                 <h2 class="food__title">定番の味</h2>
-                <div class="food__posts post">
-                    <div class="post">
-                        <img src="./image/cake/shortcake.jpg" alt="ショートケーキ">
+                <div class="food__posts posts">
+                    <a class="post" href="">
+                        <img class="post__img" src="./image/cake/shortcake.jpg" alt="ショートケーキ">
                         <h3 class="post__title">ショートケーキ</h3>
                         <p class="post__price">518円</p>
-                    </div>
-                    <div class="post">
-                        <img src="./image/cake/chocolate.jpg" alt="チョコショート">
+                    </a>
+                    <a class="post" href="">
+                        <img class="post__img" src="./image/cake/chocolate.jpg" alt="チョコショート">
                         <h3 class="post__title">チョコショート</h3>
                         <p class="post__price">518円</p>
-                    </div>
-                    <div class="post">
-                        <img src="./image/cake/chestnut.jpg" alt="モンブラン">
+                    </a>
+                    <a class="post" href="">
+                        <img class="post__img" src="./image/cake/chestnut.jpg" alt="モンブラン">
                         <h3 class="post__title">モンブラン</h3>
                         <p class="post__price">518円</p>
-                    </div>
-                    <div class="post">
-                        <img src="./image/cake/cream.jpg" alt="まつぼっくりしゅー">
+                    </a>
+                    <a class="post" href="">
+                        <img class="post__img" src="./image/cake/cream.jpg" alt="まつぼっくりしゅー">
                         <h3 class="post__title">松毬シュー</h3>
                         <p class="post__price">270円</p>
-                    </div>
+                    </a>
                 </div>
-                <ol class="food__pagination">
-                    <li class="food__prev"><a href="#">前へ</a></li>
-                    <li class="food__now"><a href="#">1</a></li>
-                    <li class="food__next"><a href="#">次へ</a></li>
-                </ol>
+                <nav class="food__pagination" aria-label="ページネーション">
+                    <ol class="food__btn">
+                        <li class="food__prev"><a href="#">前へ</a></li>
+                        <li class="food__now"><span aria-current="page">1</span></li>
+                        <li class="food__next"><a href="#">次へ</a></li>
+                    </ol>
+                </nav>
             </div>
         </section>
     </main>

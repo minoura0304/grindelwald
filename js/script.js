@@ -2,20 +2,19 @@
 const hamburger = document.querySelector('.nav-hamburger');
 const mobileNav = document.querySelector('.nav-mobile');
 
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    mobileNav.classList.toggle('open');
-});
-document.body.addEventListener('click', (e) => {
-    if (e.target.tagName === 'BODY') {
+if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        mobileNav.classList.toggle('open');
+    });
 
-        if (mobileNav.classList.contains('open')) {
+    document.body.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BODY' && mobileNav.classList.contains('open')) {
             hamburger.classList.remove('active');
             mobileNav.classList.remove('open');
         }
-
-    }
-});
+    });
+}
 
 // ナビ非表示
 const header = document.querySelector(".header");
@@ -35,24 +34,22 @@ updateHeader();
 // トップへ戻るボタン
 const button = document.querySelector('.top');
 
-button.addEventListener('click', () => {
-    window.scroll({
-        top: 0,
-        behavior: "smooth"
+if (button) {
+    button.addEventListener('click', () => {
+        window.scroll({
+            top: 0,
+            behavior: "smooth"
+        });
     });
-});
 
-window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    const footerPosition = footer.getBoundingClientRect().top;
-    const windowHeight = window.innerHeight;
+    window.addEventListener('scroll', () => {
+        const footerPosition = footer?.getBoundingClientRect().top ?? Infinity;
+        const windowHeight = window.innerHeight;
+        const showButton = window.scrollY > 100 && footerPosition > windowHeight;
 
-    if (window.scrollY > 100 && footerPosition > windowHeight) {
-        button.classList.add('is-active');
-    } else {
-        button.classList.remove('is-active');
-    }
-});
+        button.classList.toggle('is-active', showButton);
+    });
+}
 
 // document.addEventListener("DOMContentLoaded", function () {
 //     const targets = document.querySelectorAll('h1, h2, h3, h4, p, li, a, span, button');
