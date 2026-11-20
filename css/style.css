@@ -486,22 +486,35 @@ img {
 }
 
 .post {
-  padding: 1rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 1.25rem 1rem;
+  border: 1px solid rgba(115, 70, 34, 0.3);
+  border-radius: 0.5rem;
   background-color: #fff;
-  display: inline-block;
+  box-shadow: 0 0.25rem 0.75rem rgba(115, 70, 34, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.post:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.5rem 1.25rem rgba(115, 70, 34, 0.16);
 }
 .post__img {
-  width: 30%;
+  border-radius: 0.25rem;
 }
 .post__title {
-  padding: 1.25rem 0 0.75rem;
+  position: relative;
+  margin: 0;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(115, 70, 34, 0.25);
   font-size: 1.25rem;
   text-align: center;
 }
 .post__price {
-  padding-bottom: 0.75rem;
+  padding-top: 1rem;
+  font-size: 1rem;
   font-weight: bold;
-  text-align: center;
+  text-align: right;
 }
 
 .mainvisual {
@@ -782,8 +795,8 @@ img {
 .menu::before {
   content: "";
   position: absolute;
-  right: 0rem;
-  top: 0;
+  top: 4.5rem;
+  left: -1rem;
   width: min(34.4827586207%, 18.75rem);
   height: auto;
   aspect-ratio: 1;
@@ -793,8 +806,8 @@ img {
 }
 @media (width >= 768px) {
   .menu::before {
-    left: clamp(-6rem, -5vw, -2.25rem);
     top: 9.5rem;
+    left: clamp(-6rem, -5vw, -2.25rem);
     width: min(29.2825768668%, 22.5rem);
   }
 }
@@ -814,14 +827,15 @@ img {
 }
 @media (width >= 768px) {
   .menu::after {
+    top: auto;
     right: -0.75rem;
-    top: 62.5rem;
+    bottom: 12.5rem;
   }
 }
 @media (width >= 1024px) {
   .menu::after {
     right: clamp(-6rem, -5vw, -2.25rem);
-    top: 9.5rem;
+    bottom: 10rem;
     width: min(29.2825768668%, 22.5rem);
   }
 }
@@ -1235,7 +1249,10 @@ img {
 }
 
 .food {
-  padding: 15rem 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 15rem 0 10rem;
   background-color: #FFF8E8;
 }
 .food__inner {
@@ -1272,7 +1289,8 @@ img {
 .food__posts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.75rem;
+  gap: 4rem;
+  padding-bottom: 5rem;
 }
 .food__pagination {
   margin-top: 2.5rem;
@@ -1296,17 +1314,23 @@ img {
   width: 2em;
   height: 2em;
   border-radius: 1.5625rem;
-  background-color: #f2f2f2;
-  color: #BA0E27;
+  border: 1px solid rgba(115, 70, 34, 0.4);
+  background-color: #fff;
+  color: #044A3B;
 }
 .food__btn a:not(:hover) {
   text-decoration: none;
+}
+.food__btn a:hover {
+  border-color: #BA0E27;
+  color: #BA0E27;
 }
 .food__btn a:focus-visible {
   outline: 0.1875rem solid #044A3B;
   outline-offset: 0.1875rem;
 }
 .food__now span {
+  border-color: #BA0E27;
   background-color: #BA0E27;
   color: #fff;
 }
@@ -1324,12 +1348,69 @@ img {
   transform: rotate(45deg);
 }
 .food__prev a::before {
-  border-bottom: 1px solid #BA0E27;
-  border-left: 1px solid #BA0E27;
+  border-bottom: 1px solid #044A3B;
+  border-left: 1px solid #044A3B;
+}
+.food__prev a:hover::before, .food__prev a:focus-visible::before {
+  border-color: #BA0E27;
 }
 .food__next a::after {
-  border-top: 1px solid #BA0E27;
-  border-right: 1px solid #BA0E27;
+  border-top: 1px solid #044A3B;
+  border-right: 1px solid #044A3B;
+}
+.food__next a:hover::after, .food__next a:focus-visible::after {
+  border-color: #BA0E27;
+}
+.food::before {
+  content: "";
+  position: absolute;
+  top: 4.5rem;
+  left: -1rem;
+  width: min(34.4827586207%, 18.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  background: url("../image/fruits/muscat.PNG") no-repeat left bottom/contain;
+  opacity: 0.25;
+  z-index: 0;
+}
+@media (width >= 768px) {
+  .food::before {
+    top: 9.5rem;
+    left: clamp(-6rem, -5vw, -2.25rem);
+    width: min(29.2825768668%, 22.5rem);
+  }
+}
+.food::after {
+  content: "";
+  position: absolute;
+  bottom: 25rem;
+  right: 20%;
+  width: 34.4827586207%;
+  max-width: 18.75rem;
+  height: auto;
+  aspect-ratio: 1;
+  transform: rotate(-30deg);
+  background: url("../image/fruits/strawberry.PNG") no-repeat left bottom/contain;
+  opacity: 0.25;
+  z-index: 0;
+}
+@media (width >= 768px) {
+  .food::after {
+    top: auto;
+    right: -0.75rem;
+    bottom: 12.5rem;
+  }
+}
+@media (width >= 1024px) {
+  .food::after {
+    right: clamp(-6rem, -5vw, -2.25rem);
+    bottom: 10rem;
+    width: min(29.2825768668%, 22.5rem);
+  }
+}
+
+.is-animation-paused {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

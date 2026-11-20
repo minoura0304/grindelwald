@@ -16,39 +16,56 @@ if (hamburger && mobileNav) {
     });
 }
 
-// ナビ非表示
-const header = document.querySelector(".header");
-const footer = document.querySelector(".footer");
+// スクロールに合わせてヘッダーとトップへ戻るボタンを更新
+const header = document.querySelector('.header');
+const footer = document.querySelector('.footer');
+const button = document.querySelector('.top');
+let scrollUpdateQueued = false;
 
-function updateHeader() {
-    if (!header || !footer) return;
+function updateScrollUI() {
+    if (scrollUpdateQueued) return;
 
-    const footerPosition = footer.getBoundingClientRect().top;
-    header.classList.toggle("hide", footerPosition < window.innerHeight);
+    scrollUpdateQueued = true;
+    requestAnimationFrame(() => {
+        scrollUpdateQueued = false;
+
+        const footerTop = footer?.getBoundingClientRect().top ?? Infinity;
+        const viewportHeight = window.innerHeight;
+
+        if (header && footer) {
+            header.classList.toggle('hide', footerTop < viewportHeight);
+        }
+
+        if (button) {
+            const shouldShow = window.scrollY > 100 && footerTop > viewportHeight;
+            button.classList.toggle('is-active', shouldShow);
+        }
+    });
 }
 
-window.addEventListener("scroll", updateHeader);
-window.addEventListener("resize", updateHeader);
-updateHeader();
-
-// トップへ戻るボタン
-const button = document.querySelector('.top');
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+window.addEventListener('resize', updateScrollUI);
+updateScrollUI();
 
 if (button) {
     button.addEventListener('click', () => {
-        window.scroll({
-            top: 0,
-            behavior: "smooth"
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+// 画面外にある装飾・スライドのアニメーションは一時停止
+const animatedElements = document.querySelectorAll(
+    '.mainvisual__slider-item, .birthday__deco, .c-card__slide, .instagram__gallery-slide'
+);
+
+if ('IntersectionObserver' in window) {
+    const animationObserver = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+            target.classList.toggle('is-animation-paused', !isIntersecting);
         });
-    });
+    }, { rootMargin: '100px 0px' });
 
-    window.addEventListener('scroll', () => {
-        const footerPosition = footer?.getBoundingClientRect().top ?? Infinity;
-        const windowHeight = window.innerHeight;
-        const showButton = window.scrollY > 100 && footerPosition > windowHeight;
-
-        button.classList.toggle('is-active', showButton);
-    });
+    animatedElements.forEach((element) => animationObserver.observe(element));
 }
 
 // document.addEventListener("DOMContentLoaded", function () {
