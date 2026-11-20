@@ -893,45 +893,49 @@ img {
     overflow-x: clip;
 
     &::before {
-        content: '';
+        content: "";
         position: absolute;
-        left: rem(36);
-        top: rem(-832);
-        max-width: rem(360);
-        width: percentage(math.div(360, 696));
-        height: percentage(math.div(360, 696));
+        right: rem(0);
+        top: 0;
+        width: min(percentage(math.div(240, 696)), rem(300));
+        height: auto;
+        aspect-ratio: 1;
         background: url("../image/fruits/muscat.PNG") no-repeat left bottom / contain;
         opacity: 0.25;
         z-index: -1;
 
-        @include mq() {
-            left: 0;
+        @include mq(md) {
+            left: clamp(rem(-96), -5vw, rem(-36));
             top: rem(152);
-            width: percentage(math.div(350, 1366));
-            height: percentage(math.div(350, 1366));
+            width: min(percentage(math.div(400, 1366)), rem(360));
         }
     }
 
     &::after {
-        content: '';
+        content: "";
         position: absolute;
-        right: rem(220);
-        bottom: rem(956);
+        top: rem(700);
+        right: 20%;
+        width: percentage(math.div(240, 696));
+        max-width: rem(300);
+        height: auto;
+        aspect-ratio: 1;
         transform: rotate(-30deg);
-        width: percentage(math.div(360, 696));
-        height: percentage(math.div(360, 696));
         background: url("../image/fruits/strawberry.PNG") no-repeat left bottom / contain;
         opacity: 0.25;
         z-index: -1;
 
-        @include mq() {
-            right: 0;
+        @include mq(md) {
+            right: rem(-12);
+            top: rem(1000);
+        }
+
+        @include mq(lg) {
+            right: clamp(rem(-96), -5vw, rem(-36));
             top: rem(152);
-            width: percentage(math.div(350, 1366));
-            height: percentage(math.div(350, 1366));
+            width: min(percentage(math.div(400, 1366)), rem(360));
         }
     }
-
 
     &__inner {
         @include responsive-inner;
@@ -1177,22 +1181,22 @@ img {
     background-color: $color-base;
     position: relative;
     z-index: 1;
+    isolation: isolate;
 
     &::after {
         content: '';
         position: absolute;
-        width: percentage(math.div(360, 696));
-        height: percentage(math.div(360, 696));
-        top: rem(-20);
+        width: min(percentage(math.div(360, 696)), rem(360));
+        height: auto;
+        aspect-ratio: 1;
+        top: rem(-56);
         right: 0;
         background: url("../image/fruits/pear.PNG") no-repeat left bottom / contain;
         opacity: 0.25;
         z-index: -1;
 
         @include mq() {
-            right: 0;
-            top: rem(152);
-            width: percentage(math.div(350, 1366));
+            width: min(percentage(math.div(350, 1366)), rem(350));
         }
 
     }
