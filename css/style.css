@@ -764,6 +764,7 @@ img {
   line-height: 1.7;
 }
 .birthday__text span {
+  color: #BA0E27;
   font-size: 1.25rem;
   font-weight: bold;
 }
@@ -792,11 +793,15 @@ img {
   z-index: 1;
   overflow-x: clip;
 }
+.menu--foods {
+  padding: 15rem 0 7.5rem;
+  background-color: #FFF8E8;
+}
 .menu::before {
   content: "";
   position: absolute;
-  top: 4.5rem;
-  left: -1rem;
+  top: 0;
+  right: 0;
   width: min(34.4827586207%, 18.75rem);
   height: auto;
   aspect-ratio: 1;
@@ -828,14 +833,16 @@ img {
 @media (width >= 768px) {
   .menu::after {
     top: auto;
-    right: -0.75rem;
-    bottom: 12.5rem;
+    right: -2.5rem;
+    bottom: 43.75rem;
   }
 }
 @media (width >= 1024px) {
   .menu::after {
+    top: 9.5rem;
     right: clamp(-6rem, -5vw, -2.25rem);
-    bottom: 10rem;
+    bottom: auto;
+    left: auto;
     width: min(29.2825768668%, 22.5rem);
   }
 }
@@ -1407,6 +1414,132 @@ img {
     bottom: 10rem;
     width: min(29.2825768668%, 22.5rem);
   }
+}
+.food__text {
+  margin-top: 5rem;
+  text-align: right;
+}
+
+.birthday-page {
+  padding: 15rem 0 7.5rem;
+  background-color: #FFF8E8;
+}
+.birthday-page__inner {
+  max-width: 390px;
+  width: 84.6153846154%;
+  margin-inline: auto;
+}
+@media (width >= 768px) {
+  .birthday-page__inner {
+    max-width: 1366px;
+    width: 63.616398243%;
+    margin-inline: auto;
+  }
+}
+.birthday-page__title {
+  margin-bottom: 2.5rem;
+  color: #BA0E27;
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.875rem;
+  font-weight: bold;
+  text-align: center;
+}
+.birthday-page__title::after {
+  content: "";
+  display: block;
+  width: 5.25rem;
+  margin: 0.75rem auto 0;
+  border-top: 0.1875rem solid #BA0E27;
+}
+.birthday-page__text-group {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+.birthday-page .birthday__text {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  line-height: 2;
+}
+.birthday-page .birthday__text > .birthday__reservation-before,
+.birthday-page .birthday__text > .birthday__reservation-after {
+  display: inline-block;
+  color: inherit;
+  font-size: inherit;
+  font-weight: normal;
+  white-space: nowrap;
+}
+.birthday-page .birthday__text .birthday__reservation-deadline {
+  color: #BA0E27;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+.birthday-page__img {
+  padding-bottom: 5rem;
+}
+.birthday-page__panel {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (width >= 768px) {
+  .birthday-page__panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.birthday-page__list {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(115, 70, 34, 0.3);
+  border-top: 0.25rem solid #734622;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+.birthday-page__list:last-child {
+  border-top-color: #BA0E27;
+}
+.birthday-page__size {
+  grid-column: 1/-1;
+  color: #044A3B;
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.25rem;
+}
+.birthday-page__cm, .birthday-page__price {
+  padding-top: 0.5rem;
+  border-bottom: 1px dashed rgba(115, 70, 34, 0.35);
+}
+.birthday-page__cm {
+  font-weight: normal;
+}
+.birthday-page__price {
+  color: #BA0E27;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: right;
+  white-space: nowrap;
+}
+.birthday-page__contact {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 2.25rem;
+  background-color: #fff;
+  text-align: center;
+}
+.birthday-page__contact-tel {
+  color: #044A3B;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-underline-offset: 0.25rem;
+}
+.birthday-page__contact-tel:hover, .birthday-page__contact-tel:focus-visible {
+  color: #BA0E27;
+}
+.birthday-page__contact-tel:focus-visible {
+  outline: 0.1875rem solid #BA0E27;
+  outline-offset: 0.25rem;
 }
 
 .is-animation-paused {

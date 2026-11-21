@@ -818,6 +818,7 @@ img {
     position: relative;
     overflow: hidden;
 
+
     &__inner {
         @include responsive-inner;
         position: relative;
@@ -876,6 +877,7 @@ img {
         line-height: 1.7;
 
         span {
+            color: $color-accent;
             font-size: rem(20);
             font-weight: bold;
         }
@@ -908,11 +910,16 @@ img {
     z-index: 1;
     overflow-x: clip;
 
+    &--foods {
+        padding: rem(240) 0 rem(120);
+        background-color: $color-base;
+    }
+
     &::before {
         content: "";
         position: absolute;
-        top: rem(72);
-        left: rem(-16);
+        top: 0;
+        right: 0;
         width: min(percentage(math.div(240, 696)), rem(300));
         height: auto;
         aspect-ratio: 1;
@@ -943,13 +950,15 @@ img {
 
         @include mq(md) {
             top: auto;
-            right: rem(-12);
-            bottom: rem(200);
+            right: rem(-40);
+            bottom: rem(700);
         }
 
         @include mq(lg) {
+            top: rem(152);
             right: clamp(rem(-96), -5vw, rem(-36));
-            bottom: rem(160);
+            bottom: auto;
+            left: auto;
             width: min(percentage(math.div(400, 1366)), rem(360));
         }
     }
@@ -1529,6 +1538,146 @@ img {
             right: clamp(rem(-96), -5vw, rem(-36));
             bottom: rem(160);
             width: min(percentage(math.div(400, 1366)), rem(360));
+        }
+    }
+
+    &__text {
+        margin-top: rem(80);
+        text-align: right;
+    }
+}
+
+.birthday-page {
+    padding: rem(240) 0 rem(120);
+    background-color: $color-base;
+
+    &__inner {
+        @include responsive-inner();
+    }
+
+    &__title {
+        margin-bottom: rem(40);
+        color: $color-accent;
+        font-family: $font-family-title;
+        font-size: rem(30);
+        font-weight: bold;
+        text-align: center;
+
+        &::after {
+            content: "";
+            display: block;
+            width: rem(84);
+            margin: rem(12) auto 0;
+            border-top: rem(3) solid $color-accent;
+        }
+    }
+
+    &__text-group {
+        margin-bottom: rem(40);
+        text-align: center;
+    }
+
+    .birthday__text {
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+        line-height: 2;
+    }
+
+    .birthday__text>.birthday__reservation-before,
+    .birthday__text>.birthday__reservation-after {
+        display: inline-block;
+        color: inherit;
+        font-size: inherit;
+        font-weight: normal;
+        white-space: nowrap;
+    }
+
+    .birthday__text .birthday__reservation-deadline {
+        color: $color-accent;
+        font-size: rem(20);
+        font-weight: bold;
+    }
+
+    &__img {
+        padding-bottom: rem(80);
+    }
+
+    &__panel {
+        display: grid;
+        gap: rem(40);
+
+        @include mq(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+        }
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: rem(64) minmax(0, 1fr);
+        gap: rem(16);
+        padding: rem(24);
+        border: 1px solid rgba($color-sub, 0.3);
+        border-top: rem(4) solid $color-sub;
+        border-radius: rem(8);
+        background-color: rgba($color-white, 0.85);
+
+        &:last-child {
+            border-top-color: $color-accent;
+        }
+    }
+
+    &__size {
+        grid-column: 1 / -1;
+        color: $color-text;
+        font-family: $font-family-title;
+        font-size: rem(20);
+    }
+
+    &__cm,
+    &__price {
+        padding-top: rem(8);
+        border-bottom: 1px dashed rgba($color-sub, 0.35);
+    }
+
+    &__cm {
+        font-weight: normal;
+    }
+
+    &__price {
+        color: $color-accent;
+        font-size: rem(14);
+        line-height: 1.6;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+
+    &__contact {
+        display: grid;
+        justify-items: center;
+        gap: rem(8);
+        padding: rem(36);
+        background-color: $color-white;
+        text-align: center;
+    }
+
+
+    &__contact-tel {
+        color: $color-text;
+        font-size: rem(24);
+        font-weight: bold;
+        text-underline-offset: rem(4);
+
+        &:hover,
+        &:focus-visible {
+            color: $color-accent;
+        }
+
+        &:focus-visible {
+            outline: rem(3) solid $color-accent;
+            outline-offset: rem(4);
         }
     }
 }
