@@ -17,7 +17,7 @@ html {
 
 body {
   margin: 0;
-  color: #044A3B;
+  color: #044a3b;
   font-family: a-otf-ud-shin-go-pr6n, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   font-size: 1rem;
   line-height: 1.375;
@@ -32,7 +32,7 @@ img {
 }
 
 :where(a, button):focus-visible {
-  outline: 0.1875rem solid #BA0E27;
+  outline: 0.1875rem solid #ba0e27;
   outline-offset: 0.25rem;
 }
 
@@ -49,7 +49,7 @@ img {
   transform: translateY(calc(-100% - 1.25rem));
 }
 .header__inner {
-  width: 70%;
+  width: 80%;
   margin: 0 auto;
   position: relative;
   display: flex;
@@ -105,7 +105,7 @@ img {
   display: block;
   padding: 0.75rem 0.5rem;
   white-space: nowrap;
-  color: #044A3B;
+  color: #044a3b;
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
@@ -122,7 +122,7 @@ img {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .nav-pc__item a:hover, .nav-pc__item a:focus-visible {
-  color: #BA0E27;
+  color: #ba0e27;
   transform: translateY(-0.125rem);
 }
 .nav-pc__item a:hover::after, .nav-pc__item a:focus-visible::after {
@@ -145,7 +145,7 @@ img {
   width: 100%;
   height: 0.1875rem;
   margin: 0.3125rem 0;
-  background-color: #044A3B;
+  background-color: #044a3b;
   transition: 0.4s;
 }
 .nav-hamburger.active span:nth-child(1) {
@@ -192,11 +192,11 @@ img {
 }
 .nav-mobile__list li {
   padding: 1.25rem 0;
-  border-bottom: 1px solid #044A3B;
+  border-bottom: 1px solid #044a3b;
 }
 .nav-mobile__list a {
   display: block;
-  color: #044A3B;
+  color: #044a3b;
   text-decoration: none;
 }
 .nav-mobile__info {
@@ -208,7 +208,7 @@ img {
 }
 .nav-mobile__tel {
   margin-bottom: 1.75rem;
-  color: #044A3B;
+  color: #044a3b;
   font-weight: bold;
   text-underline-offset: 0.25rem;
 }
@@ -225,7 +225,7 @@ img {
   min-width: 0;
   overflow-x: clip;
   padding: 3rem 0;
-  background-color: #FCDE86;
+  background-color: #fcde86;
 }
 .footer__inner {
   max-width: 390px;
@@ -298,7 +298,7 @@ img {
   border-left: 0.1875rem solid #734622;
 }
 .footer__contact-tel {
-  color: #044A3B;
+  color: #044a3b;
   font-size: 1.375rem;
   font-weight: bold;
   text-underline-offset: 0.25rem;
@@ -341,7 +341,7 @@ img {
 }
 .footer-nav__item {
   padding: 1rem 0;
-  border-bottom: 1px solid #044A3B;
+  border-bottom: 1px solid #044a3b;
   text-align: left;
 }
 @media (width >= 768px) {
@@ -352,7 +352,7 @@ img {
 .footer-nav__item a {
   text-decoration: none;
   display: block;
-  color: #044A3B;
+  color: #044a3b;
 }
 
 .c-btn {
@@ -363,16 +363,16 @@ img {
   margin: 2.5rem 0 0 auto;
   padding: 1.25rem 2rem;
   color: #fff;
-  background-color: #044A3B;
+  background-color: #044a3b;
   border-radius: 1.875rem;
   transition: background-color 0.35s ease-in-out, transform 0.35s ease-in-out;
 }
 .c-btn:hover, .c-btn:focus-visible {
-  background-color: #BA0E27;
+  background-color: #ba0e27;
   transform: translateY(-0.3125rem);
 }
 .c-btn:focus-visible {
-  outline: 0.1875rem solid #BA0E27;
+  outline: 0.1875rem solid #ba0e27;
   outline-offset: 0.25rem;
 }
 
@@ -382,7 +382,7 @@ img {
   width: 100%;
   padding: 1.5rem;
   border: 1px solid #ddd;
-  background-color: #FFFDF8;
+  background-color: #fffdf8;
 }
 @media (width >= 768px) {
   .c-card {
@@ -399,14 +399,14 @@ img {
 .c-card::before {
   top: -3.75rem;
   left: -4rem;
-  border-top-color: #FFF8E8;
+  border-top-color: #fff8e8;
   box-shadow: 0 -0.5rem 0.5rem -0.625rem black;
   transform: rotate(135deg);
 }
 .c-card::after {
   right: -4rem;
   bottom: -3.75rem;
-  border-bottom-color: #FFF8E8;
+  border-bottom-color: #fff8e8;
   box-shadow: 0 0.5rem 0.5rem -0.625rem black;
   transform: rotate(135deg);
 }
@@ -551,7 +551,7 @@ img {
 
 .mainvisual {
   padding: 13.75rem 0 0;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
   position: relative;
   z-index: 1;
 }
@@ -676,7 +676,7 @@ img {
 }
 .about {
   padding: 4rem 0 7.5rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -734,7 +734,7 @@ img {
 
 .birthday {
   padding-bottom: 5rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
   position: relative;
   overflow: hidden;
 }
@@ -756,7 +756,7 @@ img {
 }
 .birthday__title {
   margin-bottom: 4rem;
-  color: #BA0E27;
+  color: #ba0e27;
   font-family: "Kiwi Maru", serif;
   font-size: 1.875rem;
   text-align: center;
@@ -767,7 +767,7 @@ img {
   display: block;
   width: 5.25rem;
   margin: 0.5rem auto 0;
-  border-top: 3px solid #BA0E27;
+  border-top: 3px solid #ba0e27;
 }
 .birthday__deco {
   position: absolute;
@@ -813,7 +813,7 @@ img {
   line-height: 1.7;
 }
 .birthday__text span {
-  color: #BA0E27;
+  color: #ba0e27;
   font-size: 1.25rem;
   font-weight: bold;
 }
@@ -838,7 +838,7 @@ img {
 }
 .menu {
   padding-bottom: 4.5rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
   position: relative;
   z-index: 1;
   overflow-x: clip;
@@ -846,7 +846,7 @@ img {
 .menu--foods {
   overflow-x: clip;
   padding: 15rem 0 7.5rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
 }
 .menu--foods .c-card .c-btn {
   margin: 2.5rem auto;
@@ -918,7 +918,7 @@ img {
 }
 .menu__title {
   margin-bottom: 4rem;
-  color: #BA0E27;
+  color: #ba0e27;
   font-family: "Kiwi Maru", serif;
   font-size: 1.875rem;
   text-align: center;
@@ -929,7 +929,7 @@ img {
   display: block;
   width: 5.25rem;
   margin: 0.5rem auto 0;
-  border-top: 3px solid #BA0E27;
+  border-top: 3px solid #ba0e27;
 }
 .menu__cards {
   padding-bottom: 2rem;
@@ -953,7 +953,7 @@ img {
   min-height: 31.25rem;
   padding: 6rem 0 0;
   overflow: hidden;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
 }
 .menu__inside::after {
   content: "";
@@ -1000,7 +1000,7 @@ img {
 
 .instagram {
   padding-bottom: 4.5rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1023,7 +1023,7 @@ img {
 }
 .instagram__title {
   margin-bottom: 4rem;
-  color: #BA0E27;
+  color: #ba0e27;
   font-family: "Kiwi Maru", serif;
   font-size: 1.875rem;
   text-align: center;
@@ -1034,18 +1034,18 @@ img {
   display: block;
   width: 5.25rem;
   margin: 0.5rem auto 0;
-  border-top: 3px solid #BA0E27;
+  border-top: 3px solid #ba0e27;
 }
 .instagram__text {
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #044A3B;
+  color: #044a3b;
 }
 .instagram__text::before, .instagram__text::after {
   width: 0.125rem;
   height: 1.875rem;
-  background-color: #044A3B;
+  background-color: #044a3b;
   content: "";
 }
 .instagram__text::before {
@@ -1066,7 +1066,7 @@ img {
   min-height: 2.75rem;
   margin: 0.5rem auto 0;
   padding: 0.75rem 1.5rem;
-  color: #044A3B;
+  color: #044a3b;
   font-weight: bold;
   text-align: center;
   text-decoration: underline;
@@ -1074,10 +1074,10 @@ img {
   transition: color 0.2s ease;
 }
 .instagram__link:hover {
-  color: #BA0E27;
+  color: #ba0e27;
 }
 .instagram__link:focus-visible {
-  outline: 0.1875rem solid #BA0E27;
+  outline: 0.1875rem solid #ba0e27;
   outline-offset: 0.25rem;
 }
 .instagram__icon {
@@ -1137,14 +1137,14 @@ img {
 }
 .information {
   padding-bottom: 5rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
   position: relative;
   z-index: 1;
   isolation: isolate;
 }
 .information--access {
   padding-bottom: 7.5rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
 }
 .information::after {
   content: "";
@@ -1181,7 +1181,7 @@ img {
 }
 .information__title {
   margin-bottom: 4rem;
-  color: #BA0E27;
+  color: #ba0e27;
   font-family: "Kiwi Maru", serif;
   font-size: 1.875rem;
   text-align: center;
@@ -1192,7 +1192,7 @@ img {
   display: block;
   width: 5.25rem;
   margin: 0.5rem auto 0;
-  border-top: 3px solid #BA0E27;
+  border-top: 3px solid #ba0e27;
 }
 .information__list {
   display: grid;
@@ -1200,7 +1200,7 @@ img {
 }
 .information__row {
   padding: 1.5rem;
-  background-color: #FFFDF8;
+  background-color: #fffdf8;
   position: relative;
 }
 .information__row + .information__row::before {
@@ -1226,11 +1226,11 @@ img {
 
 .access {
   padding: 3rem 0;
-  background-color: #FEEDBB;
+  background-color: #feedbb;
 }
 .access--page {
   padding: 15rem 0 5rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
 }
 .access__inner {
   max-width: 390px;
@@ -1303,8 +1303,8 @@ img {
 .access__link {
   display: inline-block;
   margin-top: 1.5rem;
-  color: #BA0E27;
-  border-bottom: 1px solid #BA0E27;
+  color: #ba0e27;
+  border-bottom: 1px solid #ba0e27;
 }
 .access__map {
   display: block;
@@ -1321,7 +1321,7 @@ img {
 }
 .access__title {
   margin-bottom: 4rem;
-  color: #BA0E27;
+  color: #ba0e27;
   font-family: "Kiwi Maru", serif;
   font-size: 1.875rem;
   text-align: center;
@@ -1332,7 +1332,7 @@ img {
   display: block;
   width: 5.25rem;
   margin: 0.5rem auto 0;
-  border-top: 3px solid #BA0E27;
+  border-top: 3px solid #ba0e27;
 }
 
 .food {
@@ -1340,7 +1340,7 @@ img {
   isolation: isolate;
   overflow: hidden;
   padding: 15rem 0 10rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
 }
 .food__inner {
   max-width: 390px;
@@ -1360,7 +1360,7 @@ img {
 }
 .food__title {
   margin-bottom: 4rem;
-  color: #BA0E27;
+  color: #ba0e27;
   font-family: "Kiwi Maru", serif;
   font-size: 1.875rem;
   text-align: center;
@@ -1371,7 +1371,7 @@ img {
   display: block;
   width: 5.25rem;
   margin: 0.5rem auto 0;
-  border-top: 3px solid #BA0E27;
+  border-top: 3px solid #ba0e27;
 }
 .food__text {
   margin-bottom: 2.5rem;
@@ -1407,22 +1407,22 @@ img {
   border-radius: 1.5625rem;
   border: 1px solid rgba(115, 70, 34, 0.4);
   background-color: #fff;
-  color: #044A3B;
+  color: #044a3b;
 }
 .food__btn a:not(:hover) {
   text-decoration: none;
 }
 .food__btn a:hover {
-  border-color: #BA0E27;
-  color: #BA0E27;
+  border-color: #ba0e27;
+  color: #ba0e27;
 }
 .food__btn a:focus-visible {
-  outline: 0.1875rem solid #044A3B;
+  outline: 0.1875rem solid #044a3b;
   outline-offset: 0.1875rem;
 }
 .food__now span {
-  border-color: #BA0E27;
-  background-color: #BA0E27;
+  border-color: #ba0e27;
+  background-color: #ba0e27;
   color: #fff;
 }
 .food__prev a, .food__next a {
@@ -1439,18 +1439,18 @@ img {
   transform: rotate(45deg);
 }
 .food__prev a::before {
-  border-bottom: 1px solid #044A3B;
-  border-left: 1px solid #044A3B;
+  border-bottom: 1px solid #044a3b;
+  border-left: 1px solid #044a3b;
 }
 .food__prev a:hover::before, .food__prev a:focus-visible::before {
-  border-color: #BA0E27;
+  border-color: #ba0e27;
 }
 .food__next a::after {
-  border-top: 1px solid #044A3B;
-  border-right: 1px solid #044A3B;
+  border-top: 1px solid #044a3b;
+  border-right: 1px solid #044a3b;
 }
 .food__next a:hover::after, .food__next a:focus-visible::after {
-  border-color: #BA0E27;
+  border-color: #ba0e27;
 }
 .food::before {
   content: "";
@@ -1502,7 +1502,7 @@ img {
 
 .birthday-page {
   padding: 15rem 0 7.5rem;
-  background-color: #FFF8E8;
+  background-color: #fff8e8;
 }
 .birthday-page__inner {
   max-width: 390px;
@@ -1518,7 +1518,7 @@ img {
 }
 .birthday-page__title {
   margin-bottom: 4rem;
-  color: #BA0E27;
+  color: #ba0e27;
   font-family: "Kiwi Maru", serif;
   font-size: 1.875rem;
   text-align: center;
@@ -1529,7 +1529,7 @@ img {
   display: block;
   width: 5.25rem;
   margin: 0.5rem auto 0;
-  border-top: 3px solid #BA0E27;
+  border-top: 3px solid #ba0e27;
 }
 .birthday-page__text-group {
   margin-bottom: 2.5rem;
@@ -1550,7 +1550,7 @@ img {
   white-space: nowrap;
 }
 .birthday-page .birthday__text .birthday__reservation-deadline {
-  color: #BA0E27;
+  color: #ba0e27;
   font-size: 1.25rem;
   font-weight: bold;
 }
@@ -1572,17 +1572,17 @@ img {
   grid-template-columns: 4rem minmax(0, 1fr);
   gap: 1rem;
   padding: 1.5rem;
-  border: 1px solid rgba(115, 70, 34, 0.3);
-  border-top: 0.25rem solid #734622;
+  border: 1px solid rgba(186, 14, 39, 0.3);
+  border-top: 0.25rem solid #ba0e27;
   border-radius: 0.5rem;
   background-color: rgba(255, 255, 255, 0.85);
 }
 .birthday-page__list:last-child {
-  border-top-color: #BA0E27;
+  border-top-color: #734622;
 }
 .birthday-page__size {
   grid-column: 1/-1;
-  color: #044A3B;
+  color: #044a3b;
   font-family: "Kiwi Maru", serif;
   font-size: 1.25rem;
 }
@@ -1594,7 +1594,7 @@ img {
   font-weight: normal;
 }
 .birthday-page__price {
-  color: #BA0E27;
+  color: #ba0e27;
   font-size: 0.875rem;
   line-height: 1.6;
   text-align: right;
@@ -1609,16 +1609,16 @@ img {
   text-align: center;
 }
 .birthday-page__contact-tel {
-  color: #044A3B;
+  color: #044a3b;
   font-size: 1.5rem;
   font-weight: bold;
   text-underline-offset: 0.25rem;
 }
 .birthday-page__contact-tel:hover, .birthday-page__contact-tel:focus-visible {
-  color: #BA0E27;
+  color: #ba0e27;
 }
 .birthday-page__contact-tel:focus-visible {
-  outline: 0.1875rem solid #BA0E27;
+  outline: 0.1875rem solid #ba0e27;
   outline-offset: 0.25rem;
 }
 .birthday-page__contact-note {

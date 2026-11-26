@@ -1,155 +1,234 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ケーキ・お菓子｜グリンデルワルト</title>
-    <meta name="description" content="岐阜県可児市の洋菓子店グリンデルワルト。定番ケーキや季節限定商品、お誕生日ケーキ、喫茶・イートインをご案内します。">
-    <link rel="stylesheet" href="./css/vendor/fontawesome.min.css">
-    <link rel="stylesheet" href="./css/vendor/destyle.min.css">
-    <link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
+    <meta
+      name="description"
+      content="岐阜県可児市の洋菓子店グリンデルワルト。定番ケーキや季節限定商品、お誕生日ケーキ、喫茶・イートインをご案内します。"
+    />
+    <link rel="stylesheet" href="./css/vendor/fontawesome.min.css" />
+    <link rel="stylesheet" href="./css/vendor/destyle.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
     <header class="header">
-        <div class="header__inner">
-            <div class="header__brand">
-                <div class="header__logo">
-                    <a href="./index.html">
-                        <img src="./image/logo_color.svg" alt="グリンデルワルト">
-                    </a>
-                </div>
-            </div>
-            <nav class="nav-pc" aria-label="メインナビゲーション">
-                <ul class="nav-pc__list">
-                    <li class="nav-pc__item"><a href="./index.html">ホーム</a></li>
-                    <li class="nav-pc__item"><a href="./foods.html">ケーキ・お菓子</a></li>
-                    <li class="nav-pc__item"><a href="./birthday.html">おたんじょうびケーキ</a></li>
-                    <li class="nav-pc__item"><a href="./access.html">店舗案内</a></li>
-                </ul>
-            </nav>
-
-            <button class="nav-hamburger" type="button" aria-label="メニューを開く" aria-controls="mobile-navigation" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+      <div class="header__inner">
+        <div class="header__brand">
+          <div class="header__logo">
+            <a href="./index.html">
+              <img src="./image/logo_color.svg" alt="グリンデルワルト" />
+            </a>
+          </div>
         </div>
-        <nav class="nav-mobile" id="mobile-navigation" aria-label="モバイルナビゲーション" aria-hidden="true">
-            <ul class="nav-mobile__list">
-                <li><a href="./foods.html">ケーキ・お菓子</a></li>
-                <li><a href="./birthday.html">おたんじょうびケーキ</a></li>
-                <li><a href="./access.html">店舗案内</a></li>
-            </ul>
-            <div class="nav-mobile__info">
-                <p class="nav-mobile__hours">営業時間 10:00〜18:00</p>
-                <a class="nav-mobile__tel" href="tel:0574652413">Tel.0574-65-2413</a>
-                <a class="nav-mobile__shop-link" href="./index.html" aria-label="トップページへ">
-                    <img class="nav-mobile__shop" src="./image/logo.svg" alt="グリンデルワルト">
-                </a>
-            </div>
+        <nav class="nav-pc" aria-label="メインナビゲーション">
+          <ul class="nav-pc__list">
+            <li class="nav-pc__item"><a href="./index.html">ホーム</a></li>
+            <li class="nav-pc__item">
+              <a href="./foods.html">ケーキ・お菓子</a>
+            </li>
+            <li class="nav-pc__item">
+              <a href="./birthday.html">おたんじょうびケーキ</a>
+            </li>
+            <li class="nav-pc__item"><a href="./access.html">店舗案内</a></li>
+          </ul>
         </nav>
+
+        <button
+          class="nav-hamburger"
+          type="button"
+          aria-label="メニューを開く"
+          aria-controls="mobile-navigation"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav
+        class="nav-mobile"
+        id="mobile-navigation"
+        aria-label="モバイルナビゲーション"
+        aria-hidden="true"
+      >
+        <ul class="nav-mobile__list">
+          <li><a href="./foods.html">ケーキ・お菓子</a></li>
+          <li><a href="./birthday.html">おたんじょうびケーキ</a></li>
+          <li><a href="./access.html">店舗案内</a></li>
+        </ul>
+        <div class="nav-mobile__info">
+          <p class="nav-mobile__hours">営業時間 10:00〜18:00</p>
+          <a class="nav-mobile__tel" href="tel:0574652413">Tel.0574-65-2413</a>
+          <a
+            class="nav-mobile__shop-link"
+            href="./index.html"
+            aria-label="トップページへ"
+          >
+            <img
+              class="nav-mobile__shop"
+              src="./image/logo.svg"
+              alt="グリンデルワルト"
+            />
+          </a>
+        </div>
+      </nav>
     </header>
 
-
     <main class="main">
-        <section class="menu--foods">
-            <div class="menu__inner">
-                <h1 class="menu__title">ケーキ・お菓子</h1>
-                <div class="menu__cards">
-                    <article class="c-card">
-                        <h3 class="c-card__title">期間限定の味</h3>
-                        <div class="c-card__slider">
-                            <ul class="c-card__slide">
-                                <li class="c-card__item">
-                                    <a class="c-card__link" href="#">
-                                        <img class="c-card__img" src="./image/cake/pear.webp" alt="まるごとラフランス">
-                                        <p class="c-card__name">まるごとラフランス</p>
-                                    </a>
-                                </li>
-                                <li class="c-card__item">
-                                    <a class="c-card__link" href="#">
-                                        <img class="c-card__img" src="./image/cake/helloween.webp" alt="パンプキンタルト">
-                                        <p class="c-card__name">パンプキンタルト</p>
-                                    </a>
-                                </li>
-                                <li class="c-card__item">
-                                    <a class="c-card__link" href="#">
-                                        <img class="c-card__img" src="./image/cake/itiziku.webp" alt="いちじくのおかし">
-                                        <p class="c-card__name">いちじくのおかし</p>
-                                    </a>
-                                </li>
-                                <li class="c-card__item">
-                                    <a class="c-card__link" href="#">
-                                        <img class="c-card__img" src="./image/cake/pear.webp" alt="まるごとラフランス">
-                                        <p class="c-card__name">まるごとラフランス</p>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                        <a class="c-btn" href="">期間限定商品を見る→</a>
-                    </article>
-                    <article class="c-card">
-                        <h3 class="c-card__title">定番の味</h3>
-                        <div class="c-card__slider">
-                            <ul class="c-card__slide">
-                                <li class="c-card__item">
-                                    <a class="c-card__link" href="#">
-                                        <img class="c-card__img" src="./image/cake/shortcake.webp" alt="ショートケーキ">
-                                        <p class="c-card__name">ショートケーキ</p>
-                                    </a>
-                                </li>
-                                <li class="c-card__item">
-                                    <a class="c-card__link" href="#">
-                                        <img class="c-card__img" src="./image/cake/chocolate.webp" alt="チョコショート">
-                                        <p class="c-card__name">チョコショート</p>
-                                    </a>
-                                </li>
-                                <li class="c-card__item">
-                                    <a class="c-card__link" href="#">
-                                        <img class="c-card__img" src="./image/cake/chestnut.webp" alt="モンブラン">
-                                        <p class="c-card__name">モンブラン</p>
-                                    </a>
-                                </li>
-                                <li class="c-card__item">
-                                    <a class="c-card__link" href="#">
-                                        <img class="c-card__img" src="./image/cake/shortcake.webp" alt="ショートケーキ">
-                                        <p class="c-card__name">ショートケーキ</p>
-
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                        <a class="c-btn" href="./food.html">定番商品を見る→</a>
-                    </article>
-                </div>
-            </div>
-        </section>
+      <section class="menu--foods">
+        <div class="menu__inner">
+          <h1 class="menu__title">ケーキ・お菓子</h1>
+          <div class="menu__cards">
+            <article class="c-card">
+              <h3 class="c-card__title">期間限定の味</h3>
+              <div class="c-card__slider">
+                <ul class="c-card__slide">
+                  <li class="c-card__item">
+                    <a class="c-card__link" href="#">
+                      <img
+                        class="c-card__img"
+                        src="./image/cake/pear.webp"
+                        alt="まるごとラフランス"
+                      />
+                      <p class="c-card__name">まるごとラフランス</p>
+                    </a>
+                  </li>
+                  <li class="c-card__item">
+                    <a class="c-card__link" href="#">
+                      <img
+                        class="c-card__img"
+                        src="./image/cake/helloween.webp"
+                        alt="パンプキンタルト"
+                      />
+                      <p class="c-card__name">パンプキンタルト</p>
+                    </a>
+                  </li>
+                  <li class="c-card__item">
+                    <a class="c-card__link" href="#">
+                      <img
+                        class="c-card__img"
+                        src="./image/cake/itiziku.webp"
+                        alt="いちじくのおかし"
+                      />
+                      <p class="c-card__name">いちじくのおかし</p>
+                    </a>
+                  </li>
+                  <li class="c-card__item">
+                    <a class="c-card__link" href="#">
+                      <img
+                        class="c-card__img"
+                        src="./image/cake/pear.webp"
+                        alt="まるごとラフランス"
+                      />
+                      <p class="c-card__name">まるごとラフランス</p>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <a class="c-btn" href="">期間限定商品を見る→</a>
+            </article>
+            <article class="c-card">
+              <h3 class="c-card__title">定番の味</h3>
+              <div class="c-card__slider">
+                <ul class="c-card__slide">
+                  <li class="c-card__item">
+                    <a class="c-card__link" href="#">
+                      <img
+                        class="c-card__img"
+                        src="./image/cake/shortcake.webp"
+                        alt="ショートケーキ"
+                      />
+                      <p class="c-card__name">ショートケーキ</p>
+                    </a>
+                  </li>
+                  <li class="c-card__item">
+                    <a class="c-card__link" href="#">
+                      <img
+                        class="c-card__img"
+                        src="./image/cake/chocolate.webp"
+                        alt="チョコショート"
+                      />
+                      <p class="c-card__name">チョコショート</p>
+                    </a>
+                  </li>
+                  <li class="c-card__item">
+                    <a class="c-card__link" href="#">
+                      <img
+                        class="c-card__img"
+                        src="./image/cake/chestnut.webp"
+                        alt="モンブラン"
+                      />
+                      <p class="c-card__name">モンブラン</p>
+                    </a>
+                  </li>
+                  <li class="c-card__item">
+                    <a class="c-card__link" href="#">
+                      <img
+                        class="c-card__img"
+                        src="./image/cake/shortcake.webp"
+                        alt="ショートケーキ"
+                      />
+                      <p class="c-card__name">ショートケーキ</p>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <a class="c-btn" href="./food.html">定番商品を見る→</a>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
     <footer class="footer">
-        <div class="footer__inner">
-            <div class="footer__menu">
-                <div class="footer__left">
-                    <h2 class="footer__lead">いつものおやつに<br>お腹いっぱいのしあわせを。</h2>
-                    <div class="footer__contact">
-                        <h3 class="footer__contact-title">ご予約・お問い合わせ</h3>
-                        <a class="footer__contact-tel" href="tel:0574652413">0574-65-2413</a>
-                        <p class="footer__contact-hours">営業時間 10:00〜18:00<br>定休日 火曜日（振替あり）</p>
-                    </div>
-                    <div class="footer__logo">
-                        <a href="./index.html"><img src="./image/logo_color.svg" alt="grindelwald"></a>
-                    </div>
-                    <a class="footer__link" href="https://www.instagram.com/grindelwald2563?utm_source=ig_web_button_share_sheet&xtok=ZDNlZDc0MzIxNw==" target="_blank"><img src="./image/Instagram_Glyph_Black.svg" alt="インスタグラム"></a>
-                </div>
-                <ul class="footer-nav">
-                    <li class="footer-nav__item"><a href="./index.html">ホーム</a></li>
-                    <li class="footer-nav__item"><a href="./foods.html">ケーキ・お菓子</a></li>
-                    <li class="footer-nav__item"><a href="./birthday.html">おたんじょうびケーキ</a></li>
-                    <li class="footer-nav__item"><a href="./access.html">店舗案内</a></li>
-                </ul>
+      <div class="footer__inner">
+        <div class="footer__menu">
+          <div class="footer__left">
+            <h2 class="footer__lead">
+              いつものおやつに<br />お腹いっぱいのしあわせを。
+            </h2>
+            <div class="footer__contact">
+              <h3 class="footer__contact-title">ご予約・お問い合わせ</h3>
+              <a class="footer__contact-tel" href="tel:0574652413"
+                >0574-65-2413</a
+              >
+              <p class="footer__contact-hours">
+                営業時間 10:00〜18:00<br />定休日 火曜日（振替あり）
+              </p>
             </div>
-            <p class="footer__copyright"><small>@2026grindelwald All Rights Reserved.</small></p>
+            <div class="footer__logo">
+              <a href="./index.html"
+                ><img src="./image/logo_color.svg" alt="grindelwald"
+              /></a>
+            </div>
+            <a
+              class="footer__link"
+              href="https://www.instagram.com/grindelwald2563?utm_source=ig_web_button_share_sheet&xtok=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              ><img
+                src="./image/Instagram_Glyph_Black.svg"
+                alt="インスタグラム"
+            /></a>
+          </div>
+          <ul class="footer-nav">
+            <li class="footer-nav__item"><a href="./index.html">ホーム</a></li>
+            <li class="footer-nav__item">
+              <a href="./foods.html">ケーキ・お菓子</a>
+            </li>
+            <li class="footer-nav__item">
+              <a href="./birthday.html">おたんじょうびケーキ</a>
+            </li>
+            <li class="footer-nav__item">
+              <a href="./access.html">店舗案内</a>
+            </li>
+          </ul>
         </div>
+        <p class="footer__copyright">
+          <small>@2026grindelwald All Rights Reserved.</small>
+        </p>
+      </div>
     </footer>
     <script defer src="./js/script.js"></script>
-</body>
+  </body>
 </html>
