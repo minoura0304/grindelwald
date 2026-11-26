@@ -1,18 +1,41 @@
-// ナビ表示
+// モバイルナビゲーション
 const hamburger = document.querySelector('.nav-hamburger');
 const mobileNav = document.querySelector('.nav-mobile');
 
+function setMobileMenuOpen(isOpen) {
+    if (!hamburger || !mobileNav) return;
+
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+    hamburger.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+    mobileNav.classList.toggle('open', isOpen);
+    mobileNav.setAttribute('aria-hidden', String(!isOpen));
+}
+
 if (hamburger && mobileNav) {
     hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        mobileNav.classList.toggle('open');
+        setMobileMenuOpen(!mobileNav.classList.contains('open'));
     });
 
-    document.body.addEventListener('click', (e) => {
-        if (e.target.tagName === 'BODY' && mobileNav.classList.contains('open')) {
-            hamburger.classList.remove('active');
-            mobileNav.classList.remove('open');
+    document.addEventListener('click', (event) => {
+        if (
+            mobileNav.classList.contains('open') &&
+            !mobileNav.contains(event.target) &&
+            !hamburger.contains(event.target)
+        ) {
+            setMobileMenuOpen(false);
         }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && mobileNav.classList.contains('open')) {
+            setMobileMenuOpen(false);
+            hamburger.focus();
+        }
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
     });
 }
 
@@ -33,7 +56,12 @@ function updateScrollUI() {
         const viewportHeight = window.innerHeight;
 
         if (header && footer) {
-            header.classList.toggle('hide', footerTop < viewportHeight);
+            const shouldHideHeader = footerTop < viewportHeight;
+            header.classList.toggle('hide', shouldHideHeader);
+
+            if (shouldHideHeader && mobileNav?.classList.contains('open')) {
+                setMobileMenuOpen(false);
+            }
         }
 
         if (button) {
