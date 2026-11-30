@@ -500,6 +500,7 @@ img {
   padding: rem(24);
   border: 1px solid $color-border;
   background-color: $color-bg;
+  box-shadow: 0 rem(4) rem(12) rgba($color-sub, 0.08);
 
   @include mq(md) {
     padding: rem(48);
@@ -838,7 +839,7 @@ img {
     top: 0;
     width: 80%;
     height: rem(280);
-    background: url("../image/cake/shortcake.jpg") no-repeat center 20% / cover;
+    background: url("../image/cake/shortcake.webp") no-repeat center 20% / cover;
     border-radius: rem(20) 0 0 rem(20);
     opacity: 0.25;
 
@@ -1075,7 +1076,7 @@ img {
       right: 0;
       bottom: 0;
       width: 100%;
-      background: url("../image/inside_store3.png") no-repeat right center /
+      background: url("../image/inside_store3.webp") no-repeat right center /
         contain;
       opacity: 0.35;
     }
@@ -1432,7 +1433,7 @@ img {
   }
 
   &__text {
-    margin-bottom: rem(40);
+    margin: rem(40) 0;
     text-align: right;
   }
 
@@ -1635,7 +1636,7 @@ img {
     grid-template-columns: rem(64) minmax(0, 1fr);
     gap: rem(16);
     padding: rem(24);
-    border: 1px solid rgba($color-accent, 0.3);
+    border: 1px solid rgba($color-sub, 0.3);
     border-top: rem(4) solid $color-accent;
     border-radius: rem(8);
     background-color: rgba($color-white, 0.85);
