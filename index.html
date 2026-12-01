@@ -11,27 +11,38 @@
     <link rel="stylesheet" href="./css/vendor/fontawesome.min.css" />
     <link rel="stylesheet" href="./css/vendor/destyle.min.css" />
     <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/main.js" defer></script>
   </head>
   <body>
     <header class="header">
       <div class="header__inner">
-        <div class="header__brand">
-          <div class="header__logo">
-            <a href="./index.html">
-              <img src="./image/logo_color.svg" alt="グリンデルワルト" />
-            </a>
-          </div>
+        <div class="header__logo">
+          <a class="header__logo-link" href="./index.html">
+            <img
+              class="header__logo-img"
+              src="./image/logo_color.svg"
+              alt="グリンデルワルト"
+              width="300"
+              height="78"
+            />
+          </a>
         </div>
         <nav class="nav-pc" aria-label="メインナビゲーション">
           <ul class="nav-pc__list">
-            <li class="nav-pc__item"><a href="./index.html">ホーム</a></li>
             <li class="nav-pc__item">
-              <a href="./foods.html">ケーキ・お菓子</a>
+              <a class="nav-pc__link" href="./index.html">ホーム</a>
             </li>
             <li class="nav-pc__item">
-              <a href="./birthday.html">おたんじょうびケーキ</a>
+              <a class="nav-pc__link" href="./foods.html">ケーキ・お菓子</a>
             </li>
-            <li class="nav-pc__item"><a href="./access.html">店舗案内</a></li>
+            <li class="nav-pc__item">
+              <a class="nav-pc__link" href="./birthday.html"
+                >おたんじょうびケーキ</a
+              >
+            </li>
+            <li class="nav-pc__item">
+              <a class="nav-pc__link" href="./access.html">店舗案内</a>
+            </li>
           </ul>
         </nav>
 
@@ -42,9 +53,9 @@
           aria-controls="mobile-navigation"
           aria-expanded="false"
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <span class="nav-hamburger__line"></span>
+          <span class="nav-hamburger__line"></span>
+          <span class="nav-hamburger__line"></span>
         </button>
       </div>
       <nav
@@ -54,9 +65,17 @@
         aria-hidden="true"
       >
         <ul class="nav-mobile__list">
-          <li><a href="./foods.html">ケーキ・お菓子</a></li>
-          <li><a href="./birthday.html">おたんじょうびケーキ</a></li>
-          <li><a href="./access.html">店舗案内</a></li>
+          <li class="nav-mobile__item">
+            <a class="nav-mobile__link" href="./foods.html">ケーキ・お菓子</a>
+          </li>
+          <li class="nav-mobile__item">
+            <a class="nav-mobile__link" href="./birthday.html"
+              >おたんじょうびケーキ</a
+            >
+          </li>
+          <li class="nav-mobile__item">
+            <a class="nav-mobile__link" href="./access.html">店舗案内</a>
+          </li>
         </ul>
         <div class="nav-mobile__info">
           <p class="nav-mobile__hours">営業時間 10:00〜18:00</p>
@@ -70,6 +89,8 @@
               class="nav-mobile__shop"
               src="./image/logo.svg"
               alt="グリンデルワルト"
+              width="232"
+              height="150"
             />
           </a>
         </div>
@@ -81,23 +102,41 @@
         <div class="mainvisual__inner">
           <h1 class="mainvisual__lead">
             <img
+              class="mainvisual__lead-img"
               src="./image/copy.svg"
-              alt="いつものおやつに、お腹いっぱいのしあわせを。"
+              alt="いつものおやつにお腹いっぱいのしあわせを"
+              width="212"
+              height="150"
             />
           </h1>
           <div class="mainvisual__slider">
             <ul class="mainvisual__slider-list">
               <li class="mainvisual__slider-item">
                 <img
-                  src="./image/outside_store3.webp"
+                  class="mainvisual__slider-img"
+                  src="./image/outside_store.webp"
                   alt="グリンデルワルト外観"
+                  width="919"
+                  height="614"
                 />
               </li>
               <li class="mainvisual__slider-item">
-                <img src="./image/cakes.webp" alt="ケーキ一覧" />
+                <img
+                  class="mainvisual__slider-img"
+                  src="./image/cakes.webp"
+                  alt="ケーキ一覧"
+                  width="919"
+                  height="614"
+                />
               </li>
               <li class="mainvisual__slider-item">
-                <img src="./image/inside_store.webp" alt="喫茶イートイン" />
+                <img
+                  class="mainvisual__slider-img"
+                  src="./image/inside_store.webp"
+                  alt="喫茶イートイン"
+                  width="919"
+                  height="614"
+                />
               </li>
             </ul>
           </div>
@@ -111,7 +150,13 @@
               誰もが安心する味を、<br />みんなが笑顔になれる味を<br />お届けします。
             </p>
           </div>
-          <img class="c-human-img" src="./image/grandmother.webp" alt="" />
+          <img
+            class="c-human-img"
+            src="./image/grandmother.webp"
+            alt=""
+            width="800"
+            height="600"
+          />
         </div>
       </section>
 
@@ -129,6 +174,8 @@
                         class="c-card__img"
                         src="./image/cake/pear.webp"
                         alt="まるごとラフランス"
+                        width="919"
+                        height="614"
                       />
                       <p class="c-card__name">まるごとラフランス</p>
                     </a>
@@ -139,6 +186,8 @@
                         class="c-card__img"
                         src="./image/cake/helloween.webp"
                         alt="パンプキンタルト"
+                        width="919"
+                        height="614"
                       />
                       <p class="c-card__name">パンプキンタルト</p>
                     </a>
@@ -149,6 +198,8 @@
                         class="c-card__img"
                         src="./image/cake/itiziku.webp"
                         alt="いちじくのおかし"
+                        width="919"
+                        height="614"
                       />
                       <p class="c-card__name">いちじくのおかし</p>
                     </a>
@@ -159,13 +210,15 @@
                         class="c-card__img"
                         src="./image/cake/pear.webp"
                         alt="まるごとラフランス"
+                        width="919"
+                        height="614"
                       />
                       <p class="c-card__name">まるごとラフランス</p>
                     </a>
                   </li>
                 </ul>
               </div>
-              <a class="c-btn" href="">期間限定商品を見る→</a>
+              <a class="c-btn c-btn--center" href="">期間限定商品を見る→</a>
             </article>
             <article class="c-card">
               <h3 class="c-card__title">定番の味</h3>
@@ -177,6 +230,8 @@
                         class="c-card__img"
                         src="./image/cake/shortcake.webp"
                         alt="ショートケーキ"
+                        width="919"
+                        height="614"
                       />
                       <p class="c-card__name">ショートケーキ</p>
                     </a>
@@ -187,6 +242,8 @@
                         class="c-card__img"
                         src="./image/cake/chocolate.webp"
                         alt="チョコショート"
+                        width="919"
+                        height="614"
                       />
                       <p class="c-card__name">チョコショート</p>
                     </a>
@@ -197,6 +254,8 @@
                         class="c-card__img"
                         src="./image/cake/chestnut.webp"
                         alt="モンブラン"
+                        width="919"
+                        height="614"
                       />
                       <p class="c-card__name">モンブラン</p>
                     </a>
@@ -207,13 +266,17 @@
                         class="c-card__img"
                         src="./image/cake/shortcake.webp"
                         alt="ショートケーキ"
+                        width="919"
+                        height="614"
                       />
                       <p class="c-card__name">ショートケーキ</p>
                     </a>
                   </li>
                 </ul>
               </div>
-              <a class="c-btn" href="./food.html">定番商品を見る→</a>
+              <a class="c-btn c-btn--center" href="./food.html"
+                >定番商品を見る→</a
+              >
             </article>
           </div>
           <div class="menu__inside">
@@ -224,12 +287,24 @@
                 お気軽にご利用ください。
               </p>
             </div>
-            <img class="c-human-img" src="./image/woman.webp" alt="" />
+            <img
+              class="c-human-img menu__inside-img"
+              src="./image/woman.webp"
+              alt=""
+              width="800"
+              height="600"
+            />
           </div>
         </div>
       </section>
       <section class="birthday">
-        <img class="birthday__deco" src="./image/cake.svg" alt="" />
+        <img
+          class="birthday__deco"
+          src="./image/cake.svg"
+          alt=""
+          width="151"
+          height="150"
+        />
         <div class="birthday__inner">
           <h2 class="birthday__title">おたんじょうびケーキ</h2>
           <div class="birthday__body">
@@ -241,13 +316,21 @@
                 特別な日のケーキはグリンデルワルトで。<br />一つ一つ、心を込めて手作りいたします。
               </p>
               <p class="birthday__text">
-                ご予約は店頭またはお電話にて､ <wbr /><span>前日まで</span
+                ご予約は店頭またはお電話にて､ <wbr /><span
+                  class="birthday__highlight"
+                  >前日まで</span
                 >にお願いいたします。
               </p>
             </div>
             <a class="c-btn" href="./birthday.html">ご予約について→</a>
           </div>
-          <img class="c-human-img" src="./image/boy.webp" alt="" />
+          <img
+            class="c-human-img birthday__human-img"
+            src="./image/boy.webp"
+            alt=""
+            width="800"
+            height="600"
+          />
         </div>
       </section>
       <section class="instagram">
@@ -263,6 +346,8 @@
               class="instagram__icon"
               src="./image/Instagram_Glyph_Gradient.svg"
               alt=""
+              width="150"
+              height="150"
             />
             <p class="instagram__id">＠grindelwald2563</p>
           </a>
@@ -272,86 +357,118 @@
             <div class="instagram__gallery-set">
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/629435853_18206041537323561_133239729853421921_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram01.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/841645023_18216424681348674_5400494536920044666_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram02.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/847338862_18216969625348674_3787569124035645276_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram03.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/857246286_18217668121348674_2261624615952336816_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram04.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/863486552_18218129497348674_2795519965316395758_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram05.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/882747304_18219345448348674_4647487761481320383_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram06.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/890299937_18219889021348674_2032961616004354097_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram07.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/890611554_18219888976348674_7527880672804468972_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram08.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
             </div>
 
-            <div class="instagram__gallery-set" aria-hidden="true">
+            <div class="instagram__gallery-set">
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/629435853_18206041537323561_133239729853421921_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram01.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/841645023_18216424681348674_5400494536920044666_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram02.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/847338862_18216969625348674_3787569124035645276_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram03.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/857246286_18217668121348674_2261624615952336816_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram04.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/863486552_18218129497348674_2795519965316395758_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram05.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/882747304_18219345448348674_4647487761481320383_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram06.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/890299937_18219889021348674_2032961616004354097_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram07.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
               <img
                 class="instagram__gallery-img"
-                src="./image/Instagram/890611554_18219888976348674_7527880672804468972_n.jpg"
-                alt=""
+                src="./image/Instagram/instagram08.webp"
+                alt="インスタグラム画像"
+                width="200"
+                height="200"
               />
             </div>
           </div>
@@ -384,6 +501,8 @@
             class="access__logo"
             src="./image/logo.svg"
             alt="グリンデルワルト"
+            width="232"
+            height="150"
           />
 
           <div class="access__panel">
@@ -413,7 +532,7 @@
               <div class="access__row">
                 <dt class="access__name">Tel</dt>
                 <dd class="access__value">
-                  <a href="tel:0574652413">0574-65-2413</a>
+                  <a class="access__tel" href="tel:0574652413">0574-65-2413</a>
                 </dd>
               </div>
 
@@ -445,13 +564,15 @@
               class="access__map"
               src="./image/map.svg"
               alt="グリンデルワルト周辺の地図"
+              width="123"
+              height="150"
             />
           </div>
         </div>
       </section>
-      <button class="top" type="button">
-        <span class="top__icon">↑</span>
-        <p class="top__text">トップへ戻る</p>
+      <button class="c-top-btn" type="button">
+        <span class="c-top-btn__icon">↑</span>
+        <span class="c-top-btn__text">トップへ戻る</span>
       </button>
     </main>
     <footer class="footer">
@@ -462,8 +583,13 @@
               いつものおやつに<br />お腹いっぱいのしあわせを。
             </h2>
             <div class="footer__logo">
-              <a href="./index.html"
-                ><img src="./image/logo_color.svg" alt="grindelwald"
+              <a class="footer__logo-link" href="./index.html"
+                ><img
+                  class="footer__logo-img"
+                  src="./image/logo_color.svg"
+                  alt="grindelwald"
+                  width="300"
+                  height="78"
               /></a>
             </div>
             <div class="footer__contact">
@@ -480,20 +606,27 @@
               href="https://www.instagram.com/grindelwald2563?utm_source=ig_web_button_share_sheet&xtok=ZDNlZDc0MzIxNw=="
               target="_blank"
               ><img
+                class="footer__link-img"
                 src="./image/Instagram_Glyph_Black.svg"
                 alt="インスタグラム"
+                width="150"
+                height="150"
             /></a>
           </div>
           <ul class="footer-nav">
-            <li class="footer-nav__item"><a href="./index.html">ホーム</a></li>
             <li class="footer-nav__item">
-              <a href="./foods.html">ケーキ・お菓子</a>
+              <a class="footer-nav__link" href="./index.html">ホーム</a>
             </li>
             <li class="footer-nav__item">
-              <a href="./birthday.html">おたんじょうびケーキ</a>
+              <a class="footer-nav__link" href="./foods.html">ケーキ・お菓子</a>
             </li>
             <li class="footer-nav__item">
-              <a href="./access.html">店舗案内</a>
+              <a class="footer-nav__link" href="./birthday.html"
+                >おたんじょうびケーキ</a
+              >
+            </li>
+            <li class="footer-nav__item">
+              <a class="footer-nav__link" href="./access.html">店舗案内</a>
             </li>
           </ul>
         </div>
@@ -502,6 +635,5 @@
         </p>
       </div>
     </footer>
-    <script defer src="./js/script.js"></script>
   </body>
 </html>

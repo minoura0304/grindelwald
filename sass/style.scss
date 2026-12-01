@@ -1,12 +1,20 @@
-@use "sass:math";
-@use "sass:map";
+@use 'sass:math';
+@use 'sass:map';
 
 @font-face {
-  font-family: "Kiwi Maru";
-  src: url("../font/KiwiMaru-Medium.ttf") format("truetype");
+  font-family: 'Kiwi Maru';
+  src: url('../font/KiwiMaru-Medium.ttf') format('truetype');
   font-style: normal;
   font-weight: 500;
   font-display: swap;
+}
+
+// --- Functions & Base Font Size ---
+
+$font-size-base: 16;
+
+@function rem($px-value) {
+  @return #{math.div($px-value, $font-size-base)}rem;
 }
 
 // --- Variables ---
@@ -19,43 +27,72 @@ $color-top: #dba351;
 $color-sub: #734622;
 $color-footer: #fcde86;
 $color-white: #fff;
+$color-black: #000;
 $color-border: #ddd;
 $color-bg: #fffdf8;
 $color-access: #feedbb;
 
+$color-white-70: rgba($color-white, 0.7);
+$color-white-80: rgba($color-white, 0.8);
+$color-white-85: rgba($color-white, 0.85);
+$color-sub-10: rgba($color-sub, 0.1);
+$color-sub-25: rgba($color-sub, 0.25);
+$color-sub-30: rgba($color-sub, 0.3);
+$color-sub-40: rgba($color-sub, 0.4);
+
+// Shadows
+$shadow-card: 0 rem(4) rem(12) rgba($color-sub, 0.08);
+$shadow-card-hover: 0 rem(8) rem(20) rgba($color-sub, 0.16);
+$shadow-header: 0 rem(4) rem(12) $color-sub-10;
+
 // Typography
-$font-size-base: 16;
 $font-family-main:
-  a-otf-ud-shin-go-pr6n, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-$font-family-title: "Kiwi Maru", serif;
+  a-otf-ud-shin-go-pr6n, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+$font-family-title: 'Kiwi Maru', serif;
+
+// Spacing & Sizes
+$radius-xs: rem(4);
+$radius-sm: rem(8);
+$radius-md: rem(10);
+$radius-lg: rem(12);
+$radius-xl: rem(16);
+$radius-2xl: rem(20);
+$radius-round: rem(25);
+$radius-pill: rem(30);
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.35s ease-in-out;
+
+// Z-index
+$z-bg: -1;
+$z-base: 0;
+$z-content: 1;
+$z-top-btn: 90;
+$z-lead: 99;
+$z-header: 100;
+$z-mobile-nav: 110;
+$z-hamburger: 120;
 
 // Breakpoints
 $breakpoints: (
-  "sm": 696px,
-  "md": 768px,
-  "lg": 1024px,
-  "xl": 1280px,
+  'sm': 696px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
 );
-
-// --- Functions ---
-
-// pxをremに変換
-@function rem($px-value) {
-  @return #{math.div($px-value, $font-size-base)}rem;
-}
 
 // --- Mixins ---
 
-// メディアクエリ（モバイルファースト）
 @mixin mq($breakpoint: md) {
   $width: map.get($breakpoints, $breakpoint);
 
-  @media (width >=$width) {
+  @media (width >= $width) {
     @content;
   }
 }
 
-// インナーコンテナ幅の指定（モバイル版・PC版）
 @mixin inner($max-width, $width) {
   max-width: $max-width;
   width: $width;
@@ -70,21 +107,41 @@ $breakpoints: (
   }
 }
 
-@mixin title-main() {
+@mixin title-main {
   margin-bottom: rem(64);
   color: $color-accent;
   font-family: $font-family-title;
   font-size: rem(30);
   text-align: center;
-  font-feature-settings: "palt";
+  font-feature-settings: 'palt';
 
   &::after {
-    content: "";
+    content: '';
     display: block;
     width: rem(84);
     margin: rem(8) auto 0;
     border-top: 3px solid $color-accent;
   }
+}
+
+@mixin focus-ring($color: $color-accent, $offset: rem(4)) {
+  outline: rem(3) solid $color;
+  outline-offset: $offset;
+}
+
+@mixin dashed-row-border {
+  padding-top: rem(8);
+  border-bottom: 1px dashed $color-sub-30;
+}
+
+@mixin fruit-deco($image, $z-index: $z-bg, $opacity: 0.25) {
+  content: '';
+  position: absolute;
+  height: auto;
+  aspect-ratio: 1;
+  background: url('#{$image}') no-repeat left bottom / contain;
+  opacity: $opacity;
+  z-index: $z-index;
 }
 
 // --- Base Styles ---
@@ -106,7 +163,7 @@ body {
   font-size: rem($font-size-base);
   line-height: math.div(22, 16);
   letter-spacing: #{math.div(50, 1000)}em;
-  font-feature-settings: "palt";
+  font-feature-settings: 'palt';
 }
 
 img {
@@ -116,60 +173,51 @@ img {
 }
 
 :where(a, button):focus-visible {
-  outline: rem(3) solid $color-accent;
-  outline-offset: rem(4);
+  @include focus-ring;
 }
+
+// --- Header & Navigation ---
 
 .header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: $z-header;
   width: 100%;
   margin-bottom: rem(-140);
   padding-top: rem(20);
   background: transparent;
 
-  &.hide &__inner {
+  &.is-hidden &__inner {
     transform: translateY(calc(-100% - #{rem(20)}));
   }
 
   &__inner {
-    width: 80%;
-    margin: 0 auto;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: rem(24);
+    width: 80%;
+    margin: 0 auto;
     padding: rem(20) rem(28);
-    background-color: rgba($color-white, 0.7);
-    border-bottom: 1px solid rgba($color-sub, 0.4);
-    border-radius: rem(16) rem(16) 0 0;
-    box-shadow: 0 rem(4) rem(12) rgba($color-sub, 0.1);
-    transition: transform 0.3s ease;
-  }
-
-  &__brand {
-    flex: 0 1 auto;
-    min-width: 0;
+    background-color: $color-white-70;
+    border-bottom: 1px solid $color-sub-40;
+    border-radius: $radius-xl $radius-xl 0 0;
+    box-shadow: $shadow-header;
+    transition: transform $transition-base;
   }
 
   &__logo {
+    flex: 0 1 auto;
+    min-width: 0;
     width: clamp(rem(160), 16vw, rem(192));
     margin: 0;
-
-    a,
-    img {
-      display: block;
-      width: 100%;
-    }
   }
 
-  &__tagline {
-    margin: rem(4) 0 0;
-    color: $color-sub;
-    font-size: rem(12);
-    letter-spacing: 0.04em;
+  &__logo-link,
+  &__logo-img {
+    display: block;
+    width: 100%;
   }
 }
 
@@ -189,51 +237,52 @@ img {
   &__item {
     position: relative;
     flex: 0 0 auto;
+  }
 
-    a {
-      position: relative;
-      display: block;
-      padding: rem(12) rem(8);
-      white-space: nowrap;
-      color: $color-text;
-      text-decoration: none;
+  &__link {
+    position: relative;
+    display: block;
+    padding: rem(12) rem(8);
+    white-space: nowrap;
+    color: $color-text;
+    text-decoration: none;
+    transition:
+      color $transition-fast,
+      transform $transition-fast;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: rem(-8);
+      right: rem(-16);
+      width: rem(28);
+      aspect-ratio: 1;
+      background: url('../image/fruits/strawberry.PNG') center / contain
+        no-repeat;
+      opacity: 0;
+      transform: rotate(-16deg) scale(0.7);
       transition:
-        color 0.2s ease,
-        transform 0.2s ease;
+        opacity $transition-fast,
+        transform $transition-fast;
+    }
 
-      &::after {
-        position: absolute;
-        top: rem(-8);
-        right: rem(-16);
-        width: rem(28);
-        aspect-ratio: 1;
-        background: url("../image/fruits/strawberry.PNG") center / contain
-          no-repeat;
-        content: "";
-        opacity: 0;
-        transform: rotate(-16deg) scale(0.7);
-        transition:
-          opacity 0.2s ease,
-          transform 0.2s ease;
-      }
+    &:hover,
+    &:focus-visible {
+      color: $color-accent;
+      transform: translateY(rem(-2));
+    }
 
-      &:hover,
-      &:focus-visible {
-        color: $color-accent;
-        transform: translateY(rem(-2));
-
-        &::after {
-          opacity: 1;
-          transform: rotate(0) scale(1);
-        }
-      }
+    &:hover::after,
+    &:focus-visible::after {
+      opacity: 1;
+      transform: rotate(0) scale(1);
     }
   }
 }
 
 .nav-hamburger {
   position: relative;
-  z-index: 120;
+  z-index: $z-hamburger;
   flex: 0 0 rem(30);
   width: rem(30);
   padding: 0;
@@ -241,7 +290,11 @@ img {
   background: transparent;
   cursor: pointer;
 
-  span {
+  @include mq(lg) {
+    display: none;
+  }
+
+  &__line {
     display: block;
     width: 100%;
     height: rem(3);
@@ -250,49 +303,47 @@ img {
     transition: 0.4s;
   }
 
-  &.active {
-    span:nth-child(1) {
-      transform: rotate(45deg) translate(rem(5), rem(5));
-    }
-
-    span:nth-child(2) {
-      opacity: 0;
-    }
-
-    span:nth-child(3) {
-      transform: rotate(-45deg) translate(rem(6), rem(-6));
-    }
+  &.is-active &__line:nth-child(1) {
+    transform: rotate(45deg) translate(rem(5), rem(5));
   }
 
-  @include mq(lg) {
-    display: none;
+  &.is-active &__line:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.is-active &__line:nth-child(3) {
+    transform: rotate(-45deg) translate(rem(6), rem(-6));
   }
 }
 
 .nav-mobile {
   position: fixed;
   top: 0;
-  z-index: 110;
   right: 0;
-  width: min(100%, rem(300));
-  transform: translateX(100%);
-  height: 100vh;
-  height: 100dvh;
-  overflow-y: auto;
+  z-index: $z-mobile-nav;
   display: flex;
   flex-direction: column;
+  width: min(100%, rem(300));
+  height: 100vh;
+  height: 100dvh;
   padding: rem(20);
-  background-color: rgba($color-white, 0.8);
+  overflow-y: auto;
+  background-color: $color-white-80;
+  transform: translateX(100%);
   visibility: hidden;
   transition:
-    transform 0.3s ease,
+    transform $transition-base,
     visibility 0s linear 0.3s;
 
-  &.open {
+  @include mq(lg) {
+    display: none;
+  }
+
+  &.is-open {
     transform: translateX(0);
     visibility: visible;
     transition:
-      transform 0.3s ease,
+      transform $transition-base,
       visibility 0s;
   }
 
@@ -300,17 +351,17 @@ img {
     margin: rem(120) 0 0;
     padding: 0;
     list-style-type: none;
+  }
 
-    li {
-      padding: rem(20) 0;
-      border-bottom: 1px solid $color-text;
-    }
+  &__item {
+    padding: rem(20) 0;
+    border-bottom: 1px solid $color-text;
+  }
 
-    a {
-      display: block;
-      color: $color-text;
-      text-decoration: none;
-    }
+  &__link {
+    display: block;
+    color: $color-text;
+    text-decoration: none;
   }
 
   &__info {
@@ -318,7 +369,7 @@ img {
     row-gap: rem(12);
     margin-top: auto;
     padding: rem(16);
-    border-radius: rem(12);
+    border-radius: $radius-lg;
   }
 
   &__tel {
@@ -331,11 +382,9 @@ img {
   &__shop {
     width: rem(150);
   }
-
-  @include mq(nav) {
-    display: none;
-  }
 }
+
+// --- Footer ---
 
 .footer {
   min-width: 0;
@@ -363,11 +412,11 @@ img {
   }
 
   &__left {
-    width: 100%;
-    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    width: 100%;
+    min-width: 0;
 
     @include mq(md) {
       width: auto;
@@ -377,24 +426,24 @@ img {
   &__lead {
     max-width: 100%;
     padding-bottom: rem(32);
+    font-family: $font-family-title;
     font-size: rem(24);
     overflow-wrap: anywhere;
-    font-family: $font-family-title;
   }
 
   &__logo {
-    padding-bottom: rem(28);
     width: percentage(math.div(250, 330));
-
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+    padding-bottom: rem(28);
 
     @include mq(md) {
       width: rem(216);
     }
+  }
+
+  &__logo-img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   &__contact {
@@ -414,31 +463,31 @@ img {
   }
 
   &__link {
-    margin: rem(8) 0 rem(36);
     display: inline-block;
     width: percentage(math.div(40, 330));
+    margin: rem(8) 0 rem(36);
 
     @include mq(md) {
-      margin-bottom: 0;
       width: rem(40);
+      margin-bottom: 0;
     }
   }
 
   &__copyright {
-    font-size: rem(14);
-    text-align: center;
     width: 100%;
     margin-top: rem(40);
+    font-size: rem(14);
+    text-align: center;
   }
 }
 
 .footer-nav {
+  width: 100%;
   min-width: 0;
   max-width: 100%;
-  padding-bottom: rem(40);
-  width: 100%;
-  list-style-type: none;
   margin: 0;
+  padding-bottom: rem(40);
+  list-style-type: none;
 
   @include mq(md) {
     display: flex;
@@ -457,16 +506,16 @@ img {
     @include mq(md) {
       padding: 0 0 rem(4);
     }
+  }
 
-    a {
-      text-decoration: none;
-      display: block;
-      color: $color-text;
-    }
+  &__link {
+    display: block;
+    color: $color-text;
+    text-decoration: none;
   }
 }
 
-// モジュール
+// --- Components ---
 
 .c-btn {
   display: block;
@@ -476,10 +525,10 @@ img {
   padding: rem(20) rem(32);
   color: $color-white;
   background-color: $color-text;
-  border-radius: rem(30);
+  border-radius: $radius-pill;
   transition:
-    background-color 0.35s ease-in-out,
-    transform 0.35s ease-in-out;
+    background-color $transition-slow,
+    transform $transition-slow;
 
   &:hover,
   &:focus-visible {
@@ -487,9 +536,9 @@ img {
     transform: translateY(rem(-5));
   }
 
-  &:focus-visible {
-    outline: rem(3) solid $color-accent;
-    outline-offset: rem(4);
+  &--center {
+    margin: rem(40) auto;
+    white-space: nowrap;
   }
 }
 
@@ -500,7 +549,7 @@ img {
   padding: rem(24);
   border: 1px solid $color-border;
   background-color: $color-bg;
-  box-shadow: 0 rem(4) rem(12) rgba($color-sub, 0.08);
+  box-shadow: $shadow-card;
 
   @include mq(md) {
     padding: rem(48);
@@ -508,9 +557,9 @@ img {
 
   &::before,
   &::after {
-    content: "";
-    display: block;
+    content: '';
     position: absolute;
+    display: block;
     border: rem(48) solid transparent;
     pointer-events: none;
   }
@@ -519,7 +568,7 @@ img {
     top: rem(-60);
     left: rem(-64);
     border-top-color: $color-base;
-    box-shadow: 0 rem(-8) rem(8) rem(-10) black;
+    box-shadow: 0 rem(-8) rem(8) rem(-10) $color-black;
     transform: rotate(135deg);
   }
 
@@ -527,7 +576,7 @@ img {
     right: rem(-64);
     bottom: rem(-60);
     border-bottom-color: $color-base;
-    box-shadow: 0 rem(8) rem(8) rem(-10) black;
+    box-shadow: 0 rem(8) rem(8) rem(-10) $color-black;
     transform: rotate(135deg);
   }
 
@@ -541,24 +590,22 @@ img {
   &__slider {
     width: 100%;
     margin: 0 auto;
-    overflow: hidden;
     padding: rem(24) 0;
+    overflow: hidden;
     background:
       linear-gradient($color-sub, $color-sub) top center / 100% 3px no-repeat,
       linear-gradient($color-sub, $color-sub) bottom center / 100% 3px no-repeat;
+  }
 
-    &:hover {
-      .c-card__slide {
-        animation-play-state: paused;
-      }
-    }
+  &__slider:hover &__slide {
+    animation-play-state: paused;
   }
 
   &__slide {
     display: flex;
     width: 400%;
-    padding: 0;
     margin: 0;
+    padding: 0;
     list-style: none;
     animation: card-slide 19.5s infinite;
   }
@@ -576,7 +623,7 @@ img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: rem(10);
+    border-radius: $radius-md;
   }
 
   &__name {
@@ -607,8 +654,11 @@ img {
   }
 }
 
-.top {
+.c-top-btn {
   position: fixed;
+  right: rem(20);
+  bottom: rem(-160);
+  z-index: $z-top-btn;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -616,18 +666,15 @@ img {
   row-gap: rem(4);
   width: rem(160);
   height: rem(80);
-  right: rem(20);
-  bottom: rem(-160);
+  border: 0;
+  border-radius: rem(100) rem(100) 0 0;
+  background: $color-top;
   color: $color-white;
+  font-weight: bold;
+  letter-spacing: #{math.div(3, 1000)}em;
   opacity: 0;
   visibility: hidden;
-  border: 0;
-  background: $color-top;
-  transition: 0.2s;
-  letter-spacing: #{math.div(3, 1000)}em;
-  font-weight: bold;
-  border-radius: rem(100) rem(100) 0 0;
-  z-index: 90;
+  transition: $transition-fast;
 
   &__icon {
     font-size: rem(24);
@@ -642,9 +689,9 @@ img {
   }
 
   &.is-active {
+    bottom: rem(-1);
     opacity: 1;
     visibility: visible;
-    bottom: rem(-1);
   }
 }
 
@@ -659,32 +706,32 @@ img {
   }
 }
 
-.post {
+.c-post {
   display: grid;
   grid-template-rows: auto 1fr auto;
   padding: rem(20) rem(16);
-  border: 1px solid rgba($color-sub, 0.3);
-  border-radius: rem(8);
+  border: 1px solid $color-sub-30;
+  border-radius: $radius-sm;
   background-color: $color-white;
-  box-shadow: 0 rem(4) rem(12) rgba($color-sub, 0.08);
+  box-shadow: $shadow-card;
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
 
   &:hover {
     transform: translateY(rem(-4));
-    box-shadow: 0 rem(8) rem(20) rgba($color-sub, 0.16);
+    box-shadow: $shadow-card-hover;
   }
 
   &__img {
-    border-radius: rem(4);
+    border-radius: $radius-xs;
   }
 
   &__title {
     position: relative;
     margin: 0;
     padding: rem(16) 0;
-    border-bottom: 1px solid rgba($color-sub, 0.25);
+    border-bottom: 1px solid $color-sub-25;
     font-size: rem(20);
     text-align: center;
   }
@@ -697,28 +744,30 @@ img {
   }
 }
 
-// index.html
+.c-note {
+  margin: rem(40) 0;
+  text-align: right;
+}
+
+// --- Sections: Top Page ---
 
 .mainvisual {
+  position: relative;
+  z-index: $z-content;
   padding: rem(220) 0 0;
   background-color: $color-base;
-  position: relative;
-  z-index: 1;
 
   @include mq(md) {
     padding-bottom: rem(240);
   }
 
   &::after {
-    content: "";
-    position: absolute;
+    @include fruit-deco('../image/fruits/peach.PNG');
     left: rem(-12);
     bottom: rem(20);
     width: percentage(math.div(360, 696));
     height: percentage(math.div(360, 696));
-    background: url("../image/fruits/peach.PNG") no-repeat left bottom / contain;
-    opacity: 0.25;
-    z-index: -1;
+    aspect-ratio: auto;
   }
 
   &__inner {
@@ -731,25 +780,25 @@ img {
     position: absolute;
     top: 0;
     right: 0;
+    z-index: $z-content;
     width: percentage(math.div(250, 330));
     height: rem(320);
     overflow: hidden;
-    border-radius: rem(20);
-    z-index: 1;
+    border-radius: $radius-2xl;
 
-    @include mq() {
+    @include mq(md) {
       width: percentage(math.div(700, 1366));
       height: rem(560);
     }
   }
 
   &__slider-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
     position: relative;
     width: 100%;
     height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   &__slider-item {
@@ -760,13 +809,6 @@ img {
     height: 100%;
     opacity: 0;
     animation: fadeSlider 15s infinite;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      vertical-align: bottom;
-    }
 
     &:nth-child(1) {
       animation-delay: 0s;
@@ -781,24 +823,31 @@ img {
     }
   }
 
+  &__slider-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    vertical-align: bottom;
+  }
+
   &__lead {
     position: absolute;
     top: 0%;
     left: 0;
+    z-index: $z-lead;
     width: 90%;
     margin: 0;
-    z-index: 99;
 
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    @include mq() {
+    @include mq(md) {
       top: 10%;
       width: 70%;
     }
+  }
+
+  &__lead-img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }
 
@@ -826,24 +875,23 @@ img {
 }
 
 .about {
-  padding: rem(64) 0 rem(120);
-  background-color: $color-base;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  padding: rem(64) 0 rem(120);
+  background-color: $color-base;
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
-    right: 0;
     top: 0;
+    right: 0;
+    z-index: $z-base;
     width: 80%;
     height: rem(280);
-    background: url("../image/cake/shortcake.webp") no-repeat center 20% / cover;
-    border-radius: rem(20) 0 0 rem(20);
+    border-radius: $radius-2xl 0 0 $radius-2xl;
+    background: url('../image/cake/shortcake.webp') no-repeat center 20% / cover;
     opacity: 0.25;
-
-    z-index: 0;
 
     @include mq(md) {
       width: percentage(math.div(700, 1288));
@@ -852,25 +900,25 @@ img {
   }
 
   &__inner {
-    z-index: 0;
-    position: relative;
     @include responsive-inner;
+    position: relative;
+    z-index: $z-base;
   }
 
   &__body {
     position: relative;
-    z-index: 1;
+    z-index: $z-content;
   }
 
   &__lead {
     position: relative;
-    z-index: 1;
+    z-index: $z-content;
     margin-bottom: rem(20);
     font-family: $font-family-title;
     font-size: rem(24);
     font-weight: bold;
 
-    @include mq() {
+    @include mq(md) {
       margin-bottom: rem(32);
       font-size: rem(36);
     }
@@ -878,30 +926,30 @@ img {
 }
 
 .birthday {
-  padding-bottom: rem(80);
-  background-color: $color-base;
   position: relative;
   overflow: hidden;
+  padding-bottom: rem(80);
+  background-color: $color-base;
 
   &__inner {
     @include responsive-inner;
     position: relative;
-    z-index: 1;
+    z-index: $z-content;
   }
 
   &__title {
-    @include title-main();
+    @include title-main;
   }
 
   &__deco {
     position: absolute;
     top: 10%;
     left: -15%;
+    z-index: $z-base;
     width: min(70vw, rem(400));
     height: auto;
     opacity: 0.3;
     animation: rotateCake 60s linear infinite;
-    z-index: 0;
 
     @include mq(md) {
       width: min(48vw, rem(800));
@@ -915,10 +963,6 @@ img {
     font-size: clamp(rem(20), 6.2vw, rem(24));
     line-height: 1.5;
     letter-spacing: #{math.div(5, 1000)}em;
-
-    span {
-      white-space: nowrap;
-    }
 
     @include mq(md) {
       width: rem(400);
@@ -938,18 +982,18 @@ img {
     margin-left: auto;
     line-height: 1.7;
 
-    span {
-      color: $color-accent;
-      font-size: rem(20);
-      font-weight: bold;
-    }
-
     @include mq(md) {
       width: rem(400);
     }
   }
 
-  .c-human-img {
+  &__highlight {
+    color: $color-accent;
+    font-size: rem(20);
+    font-weight: bold;
+  }
+
+  &__human-img {
     @include mq(md) {
       margin: 0 auto 0;
     }
@@ -967,34 +1011,17 @@ img {
 }
 
 .menu {
+  position: relative;
+  z-index: $z-content;
+  overflow-x: clip;
   padding-bottom: rem(72);
   background-color: $color-base;
-  position: relative;
-  z-index: 1;
-  overflow-x: clip;
-
-  &--foods {
-    overflow-x: clip;
-    padding: rem(240) 0 rem(120);
-    background-color: $color-base;
-
-    .c-card .c-btn {
-      margin: rem(40) auto;
-    }
-  }
 
   &::before {
-    content: "";
-    position: absolute;
+    @include fruit-deco('../image/fruits/muscat.PNG');
     top: 0;
     right: 0;
     width: min(percentage(math.div(240, 696)), rem(300));
-    height: auto;
-    aspect-ratio: 1;
-    background: url("../image/fruits/muscat.PNG") no-repeat left bottom /
-      contain;
-    opacity: 0.25;
-    z-index: -1;
 
     @include mq(md) {
       top: rem(152);
@@ -1004,19 +1031,12 @@ img {
   }
 
   &::after {
-    content: "";
-    position: absolute;
+    @include fruit-deco('../image/fruits/strawberry.PNG');
     top: rem(700);
     right: 20%;
     width: percentage(math.div(240, 696));
     max-width: rem(300);
-    height: auto;
-    aspect-ratio: 1;
     transform: rotate(-30deg);
-    background: url("../image/fruits/strawberry.PNG") no-repeat left bottom /
-      contain;
-    opacity: 0.25;
-    z-index: -1;
 
     @include mq(md) {
       top: auto;
@@ -1033,31 +1053,34 @@ img {
     }
   }
 
+  &--foods {
+    padding: rem(240) 0 rem(120);
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
   &__inner {
     @include responsive-inner;
     position: relative;
-    height: auto;
   }
 
   &__title {
-    @include title-main();
+    @include title-main;
   }
 
   &__cards {
-    padding-bottom: rem(32);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: rem(72);
+    padding-bottom: rem(32);
 
     @include mq(lg) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: rem(48);
     }
-  }
-
-  .c-btn {
-    margin: rem(40) auto;
-    white-space: nowrap;
   }
 
   &__inside {
@@ -1069,33 +1092,30 @@ img {
     background-color: $color-base;
 
     &::after {
-      content: "";
+      content: '';
       position: absolute;
-      z-index: -1;
       top: 0;
       right: 0;
       bottom: 0;
+      z-index: $z-bg;
       width: 100%;
-      background: url("../image/inside_store3.webp") no-repeat right center /
+      background: url('../image/inside_store02.webp') no-repeat right center /
         contain;
       opacity: 0.35;
-    }
 
-    @media (min-width: 768px) and (max-width: 1023px) {
-      &::after {
-        width: 100%;
+      @media (min-width: 768px) and (max-width: 1023px) {
         max-width: rem(400);
+      }
+
+      @include mq(lg) {
+        bottom: auto;
+        height: rem(450);
+        opacity: 0.75;
       }
     }
 
     @include mq(lg) {
       margin-top: rem(80);
-
-      &::after {
-        bottom: auto;
-        height: rem(450);
-        opacity: 0.75;
-      }
     }
   }
 
@@ -1107,32 +1127,32 @@ img {
 
   &__inside-body {
     position: relative;
-    z-index: 1;
+    z-index: $z-content;
   }
 
-  .c-human-img {
-    margin: 0 auto;
+  &__inside-img {
     position: absolute;
     top: 30%;
     left: 20%;
+    margin: 0 auto;
   }
 }
 
 .instagram {
-  padding-bottom: rem(72);
-  background-color: $color-base;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  padding-bottom: rem(72);
+  background-color: $color-base;
 
   &__inner {
     @include responsive-inner;
     position: relative;
-    z-index: 1;
+    z-index: $z-content;
   }
 
   &__title {
-    @include title-main();
+    @include title-main;
   }
 
   &__text {
@@ -1140,24 +1160,24 @@ img {
     justify-content: center;
     align-items: center;
     color: $color-text;
-  }
 
-  &__text::before,
-  &__text::after {
-    width: rem(2);
-    height: rem(30);
-    background-color: $color-text;
-    content: "";
-  }
+    &::before,
+    &::after {
+      content: '';
+      width: rem(2);
+      height: rem(30);
+      background-color: $color-text;
+    }
 
-  &__text::before {
-    transform: rotate(-35deg);
-    margin-right: rem(24);
-  }
+    &::before {
+      margin-right: rem(24);
+      transform: rotate(-35deg);
+    }
 
-  &__text::after {
-    transform: rotate(35deg);
-    margin-left: rem(24);
+    &::after {
+      margin-left: rem(24);
+      transform: rotate(35deg);
+    }
   }
 
   &__link {
@@ -1174,22 +1194,17 @@ img {
     text-align: center;
     text-decoration: underline;
     text-underline-offset: 0.2em;
-    transition: color 0.2s ease;
+    transition: color $transition-fast;
 
     &:hover {
       color: $color-accent;
-    }
-
-    &:focus-visible {
-      outline: rem(3) solid $color-accent;
-      outline-offset: rem(4);
     }
   }
 
   &__icon {
     display: block;
-    margin: rem(16) auto;
     width: rem(80);
+    margin: rem(16) auto;
   }
 
   &__id {
@@ -1201,9 +1216,9 @@ img {
 
     @include mq(lg) {
       position: absolute;
-      z-index: 0;
       top: 50%;
       left: 0;
+      z-index: $z-base;
       display: flex;
       width: 100%;
       overflow: hidden;
@@ -1246,42 +1261,39 @@ img {
 }
 
 .information {
+  position: relative;
+  z-index: $z-content;
+  isolation: isolate;
   padding-bottom: rem(80);
   background-color: $color-base;
-  position: relative;
-  z-index: 1;
-  isolation: isolate;
+
+  &::after {
+    @include fruit-deco('../image/fruits/pear.PNG');
+    top: rem(-56);
+    right: 0;
+    width: min(percentage(math.div(360, 696)), rem(360));
+
+    @include mq(md) {
+      width: min(percentage(math.div(350, 1366)), rem(350));
+    }
+  }
 
   &--access {
     padding-bottom: rem(120);
-    background-color: $color-base;
-  }
 
-  &::after {
-    content: "";
-    position: absolute;
-    width: min(percentage(math.div(360, 696)), rem(360));
-    height: auto;
-    aspect-ratio: 1;
-    top: rem(-56);
-    right: 0;
-    background: url("../image/fruits/pear.PNG") no-repeat left bottom / contain;
-    opacity: 0.25;
-    z-index: -1;
-
-    @include mq() {
-      width: min(percentage(math.div(350, 1366)), rem(350));
+    &::after {
+      content: none;
     }
   }
 
   &__inner {
     @include responsive-inner;
     position: relative;
-    z-index: 1;
+    z-index: $z-content;
   }
 
   &__title {
-    @include title-main();
+    @include title-main;
   }
 
   &__list {
@@ -1290,17 +1302,17 @@ img {
   }
 
   &__row {
+    position: relative;
     padding: rem(24);
     background-color: $color-bg;
-    position: relative;
 
     & + &::before {
-      content: "";
+      content: '';
       position: absolute;
       top: 0;
-      left: rem(24);
       right: rem(24);
-      border-top: 1px solid rgba($color-sub, 0.3);
+      left: rem(24);
+      border-top: 1px solid $color-sub-30;
     }
 
     @include mq(md) {
@@ -1326,7 +1338,11 @@ img {
   }
 
   &__inner {
-    @include responsive-inner();
+    @include responsive-inner;
+  }
+
+  &__title {
+    @include title-main;
   }
 
   &__logo {
@@ -1366,17 +1382,15 @@ img {
 
   &__row {
     display: grid;
-    width: 100%;
     grid-template-columns: 40% minmax(0, 1fr);
-    column-gap: 0;
+    width: 100%;
   }
 
   &__name,
   &__value {
+    @include dashed-row-border;
     min-width: 0;
     margin: 0;
-    padding-top: rem(8);
-    border-bottom: 1px dashed rgba($color-sub, 0.3);
   }
 
   &__name {
@@ -1392,8 +1406,8 @@ img {
   &__link {
     display: inline-block;
     margin-top: rem(24);
-    color: $color-accent;
     border-bottom: 1px solid $color-accent;
+    color: $color-accent;
   }
 
   &__map {
@@ -1408,13 +1422,10 @@ img {
       margin: 0;
     }
   }
-
-  &__title {
-    @include title-main();
-  }
 }
 
-// food.html
+// --- Sections: Food Page ---
+
 .food {
   position: relative;
   isolation: isolate;
@@ -1422,125 +1433,11 @@ img {
   padding: rem(240) 0 rem(160);
   background-color: $color-base;
 
-  &__inner {
-    @include responsive-inner;
-    position: relative;
-    z-index: 1;
-  }
-
-  &__title {
-    @include title-main();
-  }
-
-  &__text {
-    margin: rem(40) 0;
-    text-align: right;
-  }
-
-  &__posts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: rem(64);
-    padding-bottom: rem(80);
-  }
-
-  &__pagination {
-    margin-top: rem(40);
-  }
-
-  &__btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    column-gap: rem(16);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    a,
-    span {
-      box-sizing: border-box;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 2em;
-      height: 2em;
-      border-radius: rem(25);
-      border: 1px solid rgba($color-sub, 0.4);
-      background-color: $color-white;
-      color: $color-text;
-    }
-
-    a:not(:hover) {
-      text-decoration: none;
-    }
-
-    a:hover {
-      border-color: $color-accent;
-      color: $color-accent;
-    }
-
-    a:focus-visible {
-      outline: rem(3) solid $color-text;
-      outline-offset: rem(3);
-    }
-  }
-
-  &__now span {
-    border-color: $color-accent;
-    background-color: $color-accent;
-    color: $color-white;
-  }
-
-  &__prev a,
-  &__next a {
-    gap: 0 rem(4);
-    width: auto;
-    padding: rem(12) rem(16);
-    line-height: 1;
-  }
-
-  &__prev a::before,
-  &__next a::after {
-    display: inline-block;
-    width: 0.3em;
-    height: 0.3em;
-    content: "";
-    transform: rotate(45deg);
-  }
-
-  &__prev a::before {
-    border-bottom: 1px solid $color-text;
-    border-left: 1px solid $color-text;
-  }
-
-  &__prev a:hover::before,
-  &__prev a:focus-visible::before {
-    border-color: $color-accent;
-  }
-
-  &__next a::after {
-    border-top: 1px solid $color-text;
-    border-right: 1px solid $color-text;
-  }
-
-  &__next a:hover::after,
-  &__next a:focus-visible::after {
-    border-color: $color-accent;
-  }
-
   &::before {
-    content: "";
-    position: absolute;
+    @include fruit-deco('../image/fruits/muscat.PNG', $z-base);
     top: rem(72);
     left: rem(-16);
     width: min(percentage(math.div(240, 696)), rem(300));
-    height: auto;
-    aspect-ratio: 1;
-    background: url("../image/fruits/muscat.PNG") no-repeat left bottom /
-      contain;
-    opacity: 0.25;
-    z-index: 0;
 
     @include mq(md) {
       top: rem(152);
@@ -1550,19 +1447,12 @@ img {
   }
 
   &::after {
-    content: "";
-    position: absolute;
-    bottom: rem(400);
+    @include fruit-deco('../image/fruits/strawberry.PNG', $z-base);
     right: 20%;
+    bottom: rem(400);
     width: percentage(math.div(240, 696));
     max-width: rem(300);
-    height: auto;
-    aspect-ratio: 1;
     transform: rotate(-30deg);
-    background: url("../image/fruits/strawberry.PNG") no-repeat left bottom /
-      contain;
-    opacity: 0.25;
-    z-index: 0;
 
     @include mq(md) {
       top: auto;
@@ -1576,18 +1466,122 @@ img {
       width: min(percentage(math.div(400, 1366)), rem(360));
     }
   }
+
+  &__inner {
+    @include responsive-inner;
+    position: relative;
+    z-index: $z-content;
+  }
+
+  &__title {
+    @include title-main;
+  }
+
+  &__posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: rem(64);
+    padding-bottom: rem(80);
+  }
+
+  &__pagination {
+    margin-top: rem(40);
+  }
+
+  &__pagination-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: rem(16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__pagination-link,
+  &__pagination-current {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 2em;
+    height: 2em;
+    border: 1px solid $color-sub-40;
+    border-radius: $radius-round;
+    background-color: $color-white;
+    color: $color-text;
+  }
+
+  &__pagination-link {
+    &:not(:hover) {
+      text-decoration: none;
+    }
+
+    &:hover {
+      border-color: $color-accent;
+      color: $color-accent;
+    }
+
+    &:focus-visible {
+      @include focus-ring($color-text, rem(3));
+    }
+
+    &--prev,
+    &--next {
+      gap: 0 rem(4);
+      width: auto;
+      padding: rem(12) rem(16);
+      line-height: 1;
+    }
+
+    &--prev::before,
+    &--next::after {
+      content: '';
+      display: inline-block;
+      width: 0.3em;
+      height: 0.3em;
+      transform: rotate(45deg);
+    }
+
+    &--prev::before {
+      border-bottom: 1px solid $color-text;
+      border-left: 1px solid $color-text;
+    }
+
+    &--prev:hover::before,
+    &--prev:focus-visible::before {
+      border-color: $color-accent;
+    }
+
+    &--next::after {
+      border-top: 1px solid $color-text;
+      border-right: 1px solid $color-text;
+    }
+
+    &--next:hover::after,
+    &--next:focus-visible::after {
+      border-color: $color-accent;
+    }
+  }
+
+  &__pagination-current {
+    border-color: $color-accent;
+    background-color: $color-accent;
+    color: $color-white;
+  }
 }
+
+// --- Sections: Birthday Page ---
 
 .birthday-page {
   padding: rem(240) 0 rem(120);
   background-color: $color-base;
 
   &__inner {
-    @include responsive-inner();
+    @include responsive-inner;
   }
 
   &__title {
-    @include title-main();
+    @include title-main;
   }
 
   &__text-group {
@@ -1595,23 +1589,19 @@ img {
     text-align: center;
   }
 
-  .birthday__text {
+  &__reservation {
     width: auto;
     max-width: 100%;
     margin: 0;
     line-height: 2;
   }
 
-  .birthday__text > .birthday__reservation-before,
-  .birthday__text > .birthday__reservation-after {
+  &__reservation-part {
     display: inline-block;
-    color: inherit;
-    font-size: inherit;
-    font-weight: normal;
     white-space: nowrap;
   }
 
-  .birthday__text .birthday__reservation-deadline {
+  &__reservation-deadline {
     color: $color-accent;
     font-size: rem(20);
     font-weight: bold;
@@ -1636,10 +1626,10 @@ img {
     grid-template-columns: rem(64) minmax(0, 1fr);
     gap: rem(16);
     padding: rem(24);
-    border: 1px solid rgba($color-sub, 0.3);
+    border: 1px solid $color-sub-30;
     border-top: rem(4) solid $color-accent;
-    border-radius: rem(8);
-    background-color: rgba($color-white, 0.85);
+    border-radius: $radius-sm;
+    background-color: $color-white-85;
 
     &:last-child {
       border-top-color: $color-sub;
@@ -1655,8 +1645,7 @@ img {
 
   &__cm,
   &__price {
-    padding-top: rem(8);
-    border-bottom: 1px dashed rgba($color-sub, 0.3);
+    @include dashed-row-border;
   }
 
   &__cm {
@@ -1670,17 +1659,23 @@ img {
     text-align: right;
     white-space: nowrap;
   }
+}
 
-  &__contact {
-    display: grid;
-    justify-items: center;
-    gap: rem(8);
-    padding: rem(36);
-    background-color: $color-white;
-    text-align: center;
+.birthday-contact {
+  display: grid;
+  justify-items: center;
+  gap: rem(8);
+  padding: rem(36);
+  background-color: $color-white;
+  text-align: center;
+
+  &__note {
+    margin: 0;
+    font-size: rem(16);
+    font-weight: bold;
   }
 
-  &__contact-tel {
+  &__tel {
     color: $color-text;
     font-size: rem(24);
     font-weight: bold;
@@ -1690,44 +1685,32 @@ img {
     &:focus-visible {
       color: $color-accent;
     }
-
-    &:focus-visible {
-      outline: rem(3) solid $color-accent;
-      outline-offset: rem(4);
-    }
-  }
-
-  &__contact-note {
-    margin: 0;
-    font-size: rem(16);
-    font-weight: bold;
   }
 }
 
-.is-animation-paused {
+// --- Utilities & Media ---
+
+.is-paused {
   animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .header,
-  .nav-pc__item a,
-  .nav-pc__item a::after,
-  .nav-hamburger span,
+  .header__inner,
+  .nav-pc__link,
+  .nav-pc__link::after,
+  .nav-hamburger__line,
   .nav-mobile {
     transition: none;
-  }
-
-  .js-scroll-trigger {
-    transition: none !important;
   }
 
   .mainvisual__slider-item {
     animation: none !important;
     opacity: 0;
-  }
 
-  .mainvisual__slider-item:first-child {
-    opacity: 1;
+    &:first-child {
+      opacity: 1;
+    }
   }
 
   .birthday__deco,

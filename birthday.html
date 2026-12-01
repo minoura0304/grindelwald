@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>おたんじょうびケーキ｜グリンデルワルト</title>
+    <title>店舗案内｜グリンデルワルト</title>
     <meta
       name="description"
       content="岐阜県可児市の洋菓子店グリンデルワルト。定番ケーキや季節限定商品、お誕生日ケーキ、喫茶・イートインをご案内します。"
@@ -11,27 +11,36 @@
     <link rel="stylesheet" href="./css/vendor/fontawesome.min.css" />
     <link rel="stylesheet" href="./css/vendor/destyle.min.css" />
     <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/main.js" defer></script>
   </head>
   <body>
     <header class="header">
       <div class="header__inner">
-        <div class="header__brand">
-          <div class="header__logo">
-            <a href="./index.html">
-              <img src="./image/logo_color.svg" alt="グリンデルワルト" />
-            </a>
-          </div>
+        <div class="header__logo">
+          <a class="header__logo-link" href="./index.html">
+            <img
+              class="header__logo-img"
+              src="./image/logo_color.svg"
+              alt="グリンデルワルト"
+            />
+          </a>
         </div>
         <nav class="nav-pc" aria-label="メインナビゲーション">
           <ul class="nav-pc__list">
-            <li class="nav-pc__item"><a href="./index.html">ホーム</a></li>
             <li class="nav-pc__item">
-              <a href="./foods.html">ケーキ・お菓子</a>
+              <a class="nav-pc__link" href="./index.html">ホーム</a>
             </li>
             <li class="nav-pc__item">
-              <a href="./birthday.html">おたんじょうびケーキ</a>
+              <a class="nav-pc__link" href="./foods.html">ケーキ・お菓子</a>
             </li>
-            <li class="nav-pc__item"><a href="./access.html">店舗案内</a></li>
+            <li class="nav-pc__item">
+              <a class="nav-pc__link" href="./birthday.html"
+                >おたんじょうびケーキ</a
+              >
+            </li>
+            <li class="nav-pc__item">
+              <a class="nav-pc__link" href="./access.html">店舗案内</a>
+            </li>
           </ul>
         </nav>
 
@@ -42,9 +51,9 @@
           aria-controls="mobile-navigation"
           aria-expanded="false"
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <span class="nav-hamburger__line"></span>
+          <span class="nav-hamburger__line"></span>
+          <span class="nav-hamburger__line"></span>
         </button>
       </div>
       <nav
@@ -54,9 +63,17 @@
         aria-hidden="true"
       >
         <ul class="nav-mobile__list">
-          <li><a href="./foods.html">ケーキ・お菓子</a></li>
-          <li><a href="./birthday.html">おたんじょうびケーキ</a></li>
-          <li><a href="./access.html">店舗案内</a></li>
+          <li class="nav-mobile__item">
+            <a class="nav-mobile__link" href="./foods.html">ケーキ・お菓子</a>
+          </li>
+          <li class="nav-mobile__item">
+            <a class="nav-mobile__link" href="./birthday.html"
+              >おたんじょうびケーキ</a
+            >
+          </li>
+          <li class="nav-mobile__item">
+            <a class="nav-mobile__link" href="./access.html">店舗案内</a>
+          </li>
         </ul>
         <div class="nav-mobile__info">
           <p class="nav-mobile__hours">営業時間 10:00〜18:00</p>
@@ -77,81 +94,14 @@
     </header>
 
     <main class="main">
-      <section class="birthday-page">
-        <div class="birthday-page__inner">
-          <h1 class="birthday-page__title">おたんじょうびケーキ</h1>
-          <div class="birthday-page__text-group">
-            <p class="birthday-page__text">
-              特別な日のケーキはグリンデルワルトで。<br />一つ一つ、心を込めて手作りいたします。
-            </p>
-            <p class="birthday__text">
-              <span class="birthday__reservation-before"
-                >ご予約は店頭またはお電話にて、</span
-              ><wbr /><span class="birthday__reservation-after"
-                ><span class="birthday__reservation-deadline">前日まで</span
-                >にお願いいたします。</span
-              >
-            </p>
-          </div>
-          <img
-            class="birthday-page__img"
-            src="./image/birthdaycake.svg"
-            alt=""
-          />
-          <dl class="birthday-page__panel">
-            <div class="birthday-page__list">
-              <h3 class="birthday-page__size">生クリーム</h3>
-              <dt class="birthday-page__cm">15cm</dt>
-              <dd class="birthday-page__price">3,672円</dd>
-              <dt class="birthday-page__cm">18cm</dt>
-              <dd class="birthday-page__price">4,212円</dd>
-              <dt class="birthday-page__cm">21cm</dt>
-              <dd class="birthday-page__price">4,860円</dd>
-              <dt class="birthday-page__cm">24cm</dt>
-              <dd class="birthday-page__price">7,236円</dd>
-              <dt class="birthday-page__cm">27cm</dt>
-              <dd class="birthday-page__price">9,396円</dd>
-              <dt class="birthday-page__cm">30cm</dt>
-              <dd class="birthday-page__price">11,556円</dd>
-            </div>
-            <div class="birthday-page__list">
-              <h3 class="birthday-page__size">生チョコ</h3>
-              <dt class="birthday-page__cm">15cm</dt>
-              <dd class="birthday-page__price">3,888円</dd>
-              <dt class="birthday-page__cm">18cm</dt>
-              <dd class="birthday-page__price">4,428円</dd>
-              <dt class="birthday-page__cm">21cm</dt>
-              <dd class="birthday-page__price">5,076円</dd>
-              <dt class="birthday-page__cm">24cm</dt>
-              <dd class="birthday-page__price">7,560円</dd>
-              <dt class="birthday-page__cm">27cm</dt>
-              <dd class="birthday-page__price">9,828円</dd>
-              <dt class="birthday-page__cm">30cm</dt>
-              <dd class="birthday-page__price">11,988円</dd>
-            </div>
-          </dl>
-          <p class="food__text">※表示価格は税込です。</p>
-        </div>
-      </section>
-
-      <section class="birthday-page__contact" aria-label="ご予約・お問い合わせ">
-        <i
-          class="birthday-page__contact-icon fa-solid fa-phone"
-          aria-hidden="true"
-        ></i>
-        <h2 class="birthday-page__contact-note">ご予約・お問い合わせ</h2>
-        <a class="birthday-page__contact-tel" href="tel:0574652413">
-          0574-65-2413
-        </a>
-      </section>
-      <section class="access">
+      <section class="access access--page">
         <div class="access__inner">
+          <h1 class="access__title">店舗案内</h1>
           <img
-            class="access__logo"
-            src="./image/logo.svg"
-            alt="グリンデルワルト"
+            class="access__intro"
+            src="./image/access-intro.svg"
+            alt="グリンデルワルト外観"
           />
-
           <div class="access__panel">
             <dl class="access__list">
               <div class="access__row">
@@ -179,7 +129,7 @@
               <div class="access__row">
                 <dt class="access__name">Tel</dt>
                 <dd class="access__value">
-                  <a href="tel:0574652413">0574-65-2413</a>
+                  <a class="access__tel" href="tel:0574652413">0574-65-2413</a>
                 </dd>
               </div>
 
@@ -215,9 +165,29 @@
           </div>
         </div>
       </section>
-      <button class="top" type="button">
-        <span class="top__icon">↑</span>
-        <p class="top__text">トップへ戻る</p>
+
+      <section class="information information--access">
+        <div class="information__inner">
+          <h2 class="information__title">新着情報</h2>
+          <dl class="information__list">
+            <div class="information__row">
+              <dt class="information__date">2026/10/20</dt>
+              <dd class="information__text">
+                10月のカレンダーを公開しました。
+              </dd>
+            </div>
+            <div class="information__row">
+              <dt class="information__date">2026/11/20</dt>
+              <dd class="information__text">
+                11月のカレンダーを公開しました。
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <button class="c-top-btn" type="button">
+        <span class="c-top-btn__icon">↑</span>
+        <span class="c-top-btn__text">トップへ戻る</span>
       </button>
     </main>
     <footer class="footer">
@@ -227,6 +197,14 @@
             <h2 class="footer__lead">
               いつものおやつに<br />お腹いっぱいのしあわせを。
             </h2>
+            <div class="footer__logo">
+              <a class="footer__logo-link" href="./index.html"
+                ><img
+                  class="footer__logo-img"
+                  src="./image/logo_color.svg"
+                  alt="grindelwald"
+              /></a>
+            </div>
             <div class="footer__contact">
               <h3 class="footer__contact-title">ご予約・お問い合わせ</h3>
               <a class="footer__contact-tel" href="tel:0574652413"
@@ -236,30 +214,30 @@
                 営業時間 10:00〜18:00<br />定休日 火曜日（振替あり）
               </p>
             </div>
-            <div class="footer__logo">
-              <a href="./index.html"
-                ><img src="./image/logo_color.svg" alt="grindelwald"
-              /></a>
-            </div>
             <a
               class="footer__link"
               href="https://www.instagram.com/grindelwald2563?utm_source=ig_web_button_share_sheet&xtok=ZDNlZDc0MzIxNw=="
               target="_blank"
               ><img
+                class="footer__link-img"
                 src="./image/Instagram_Glyph_Black.svg"
                 alt="インスタグラム"
             /></a>
           </div>
           <ul class="footer-nav">
-            <li class="footer-nav__item"><a href="./index.html">ホーム</a></li>
             <li class="footer-nav__item">
-              <a href="./foods.html">ケーキ・お菓子</a>
+              <a class="footer-nav__link" href="./index.html">ホーム</a>
             </li>
             <li class="footer-nav__item">
-              <a href="./birthday.html">おたんじょうびケーキ</a>
+              <a class="footer-nav__link" href="./foods.html">ケーキ・お菓子</a>
             </li>
             <li class="footer-nav__item">
-              <a href="./access.html">店舗案内</a>
+              <a class="footer-nav__link" href="./birthday.html"
+                >おたんじょうびケーキ</a
+              >
+            </li>
+            <li class="footer-nav__item">
+              <a class="footer-nav__link" href="./access.html">店舗案内</a>
             </li>
           </ul>
         </div>
@@ -268,6 +246,5 @@
         </p>
       </div>
     </footer>
-    <script defer src="./js/script.js"></script>
   </body>
 </html>
