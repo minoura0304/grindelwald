@@ -24,20 +24,16 @@ $color-accent: #ba0e27;
 $color-top: #dba351;
 $color-sub: #734622;
 $color-footer: #fcde86;
-$color-white: #fff;
 $color-black: #000;
 $color-border: #ddd;
 $color-bg: #fffdf8;
 $color-access: #feedbb;
 
-$color-white-80: rgba($color-white, 0.8);
-$color-sub-10: rgba($color-sub, 0.1);
+$color-bg-80: rgba($color-bg, 0.8);
 $color-sub-30: rgba($color-sub, 0.3);
 
 // Shadows
-$shadow-card: 0 4px 12px rgba($color-sub, 0.08);
-$shadow-card-hover: 0 8px 20px rgba($color-sub, 0.16);
-$shadow-header: 0 4px 12px $color-sub-10;
+$shadow-base: 0 4px 12px rgba($color-sub, 0.1);
 
 // Typography
 $font-family-main:
@@ -45,15 +41,7 @@ $font-family-main:
 $font-family-title: 'Kiwi Maru', serif;
 
 // Transitions
-$transition-fast: 0.2s ease;
 $transition-base: 0.3s ease;
-$transition-slow: 0.35s ease-in-out;
-
-// Z-index
-$z-top-btn: 90;
-$z-header: 100;
-$z-mobile-nav: 110;
-$z-hamburger: 120;
 
 // Breakpoints
 $breakpoints: (
@@ -114,16 +102,15 @@ $breakpoints: (
   border-bottom: 1px dashed $color-sub-30;
 }
 
-@mixin fruit-deco($image, $z-index: -1, $opacity: 0.25) {
+@mixin fruit-deco($image) {
   content: '';
   position: absolute;
   height: auto;
   aspect-ratio: 1;
   background: url('#{$image}') no-repeat left bottom / contain;
-  opacity: $opacity;
-  z-index: $z-index;
+  opacity: 0.25;
+  z-index: -1;
 }
-
 // --- Base Styles ---
 
 *,
@@ -161,7 +148,7 @@ img {
 .header {
   position: sticky;
   top: 0;
-  z-index: $z-header;
+  z-index: 99;
   width: 100%;
   margin-bottom: rem(-140);
   padding-top: rem(20);
@@ -180,10 +167,10 @@ img {
     width: 80%;
     margin: 0 auto;
     padding: rem(20) rem(28);
-    background-color: $color-white-80;
+    background-color: $color-bg-80;
     border-bottom: 1px solid $color-sub-30;
     border-radius: 16px 16px 0 0;
-    box-shadow: $shadow-header;
+    box-shadow: $shadow-base;
     transition: transform $transition-base;
   }
 
@@ -227,8 +214,8 @@ img {
     color: $color-text;
     text-decoration: none;
     transition:
-      color $transition-fast,
-      transform $transition-fast;
+      color $transition-base,
+      transform $transition-base;
 
     &::after {
       content: '';
@@ -242,8 +229,8 @@ img {
       opacity: 0;
       transform: rotate(-16deg) scale(0.7);
       transition:
-        opacity $transition-fast,
-        transform $transition-fast;
+        opacity $transition-base,
+        transform $transition-base;
     }
 
     &:hover,
@@ -262,7 +249,7 @@ img {
 
 .nav-hamburger {
   position: relative;
-  z-index: $z-hamburger;
+  z-index: 9999;
   flex: 0 0 rem(30);
   width: rem(30);
   padding: 0;
@@ -300,7 +287,7 @@ img {
   position: fixed;
   top: 0;
   right: 0;
-  z-index: $z-mobile-nav;
+  z-index: 999;
   display: flex;
   flex-direction: column;
   width: min(100%, rem(300));
@@ -308,7 +295,7 @@ img {
   height: 100dvh;
   padding: rem(20);
   overflow-y: auto;
-  background-color: $color-white-80;
+  background-color: $color-bg-80;
   transform: translateX(100%);
   visibility: hidden;
   transition:
@@ -503,12 +490,12 @@ img {
   max-width: 100%;
   margin: rem(40) 0 0 auto;
   padding: rem(20) rem(32);
-  color: $color-white;
+  color: $color-bg;
   background-color: $color-text;
   border-radius: 30px;
   transition:
-    background-color $transition-slow,
-    transform $transition-slow;
+    background-color $transition-base,
+    transform $transition-base;
 
   &:hover,
   &:focus-visible {
@@ -529,7 +516,7 @@ img {
   padding: rem(24);
   border: 1px solid $color-border;
   background-color: $color-bg;
-  box-shadow: $shadow-card;
+  box-shadow: $shadow-base;
 
   @include mq(md) {
     padding: rem(48);
@@ -638,7 +625,7 @@ img {
   position: fixed;
   right: rem(20);
   bottom: rem(-160);
-  z-index: $z-top-btn;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -649,12 +636,12 @@ img {
   border: 0;
   border-radius: 100px 100px 0 0;
   background: $color-top;
-  color: $color-white;
+  color: $color-bg;
   font-weight: bold;
   letter-spacing: #{math.div(3, 1000)}em;
   opacity: 0;
   visibility: hidden;
-  transition: $transition-fast;
+  transition: $transition-base;
 
   &__icon {
     font-size: rem(24);
@@ -692,15 +679,15 @@ img {
   padding: rem(20) rem(16);
   border: 1px solid $color-sub-30;
   border-radius: 8px;
-  background-color: $color-white;
-  box-shadow: $shadow-card;
+  background-color: $color-bg;
+  box-shadow: $shadow-base;
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: $shadow-card-hover;
+    box-shadow: 0 8px 20px rgba($color-sub, 0.16);
   }
 
   &__img {
@@ -1167,7 +1154,7 @@ img {
     text-align: center;
     text-decoration: underline;
     text-underline-offset: 0.2em;
-    transition: color $transition-fast;
+    transition: color $transition-base;
 
     &:hover {
       color: $color-accent;
@@ -1480,7 +1467,7 @@ img {
     height: 2em;
     border: 1px solid $color-sub-30;
     border-radius: 25px;
-    background-color: $color-white;
+    background-color: $color-bg;
     color: $color-text;
   }
 
@@ -1539,7 +1526,7 @@ img {
   &__pagination-current {
     border-color: $color-accent;
     background-color: $color-accent;
-    color: $color-white;
+    color: $color-bg;
   }
 }
 
@@ -1602,7 +1589,7 @@ img {
     border: 1px solid $color-sub-30;
     border-top: 4px solid $color-accent;
     border-radius: 8px;
-    background-color: $color-white-80;
+    background-color: $color-bg-80;
 
     &:last-child {
       border-top-color: $color-sub;
@@ -1639,7 +1626,7 @@ img {
   justify-items: center;
   gap: rem(8);
   padding: rem(36);
-  background-color: $color-white;
+  background-color: $color-bg;
   text-align: center;
 
   &__note {

@@ -39,7 +39,7 @@ img {
 .header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 99;
   width: 100%;
   margin-bottom: -8.75rem;
   padding-top: 1.25rem;
@@ -57,7 +57,7 @@ img {
   width: 80%;
   margin: 0 auto;
   padding: 1.25rem 1.75rem;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 253, 248, 0.8);
   border-bottom: 1px solid rgba(115, 70, 34, 0.3);
   border-radius: 16px 16px 0 0;
   box-shadow: 0 4px 12px rgba(115, 70, 34, 0.1);
@@ -98,7 +98,7 @@ img {
   white-space: nowrap;
   color: #044a3b;
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
 .nav-pc__link::after {
   content: "";
@@ -110,7 +110,7 @@ img {
   background: url("../image/fruits/strawberry.webp") center/contain no-repeat;
   opacity: 0;
   transform: rotate(-16deg) scale(0.7);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 .nav-pc__link:hover, .nav-pc__link:focus-visible {
   color: #ba0e27;
@@ -123,7 +123,7 @@ img {
 
 .nav-hamburger {
   position: relative;
-  z-index: 120;
+  z-index: 9999;
   flex: 0 0 1.875rem;
   width: 1.875rem;
   padding: 0;
@@ -158,7 +158,7 @@ img {
   position: fixed;
   top: 0;
   right: 0;
-  z-index: 110;
+  z-index: 999;
   display: flex;
   flex-direction: column;
   width: min(100%, 18.75rem);
@@ -166,7 +166,7 @@ img {
   height: 100dvh;
   padding: 1.25rem;
   overflow-y: auto;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 253, 248, 0.8);
   transform: translateX(100%);
   visibility: hidden;
   transition: transform 0.3s ease, visibility 0s linear 0.3s;
@@ -353,10 +353,10 @@ img {
   max-width: 100%;
   margin: 2.5rem 0 0 auto;
   padding: 1.25rem 2rem;
-  color: #fff;
+  color: #fffdf8;
   background-color: #044a3b;
   border-radius: 30px;
-  transition: background-color 0.35s ease-in-out, transform 0.35s ease-in-out;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 .c-btn:hover, .c-btn:focus-visible {
   background-color: #ba0e27;
@@ -374,7 +374,7 @@ img {
   padding: 1.5rem;
   border: 1px solid #ddd;
   background-color: #fffdf8;
-  box-shadow: 0 4px 12px rgba(115, 70, 34, 0.08);
+  box-shadow: 0 4px 12px rgba(115, 70, 34, 0.1);
 }
 @media (width >= 768px) {
   .c-card {
@@ -463,7 +463,7 @@ img {
   position: fixed;
   right: 1.25rem;
   bottom: -10rem;
-  z-index: 90;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -474,12 +474,12 @@ img {
   border: 0;
   border-radius: 100px 100px 0 0;
   background: #dba351;
-  color: #fff;
+  color: #fffdf8;
   font-weight: bold;
   letter-spacing: 0.003em;
   opacity: 0;
   visibility: hidden;
-  transition: 0.2s ease;
+  transition: 0.3s ease;
 }
 .c-top-btn__icon {
   font-size: 1.5rem;
@@ -515,8 +515,8 @@ img {
   padding: 1.25rem 1rem;
   border: 1px solid rgba(115, 70, 34, 0.3);
   border-radius: 8px;
-  background-color: #fff;
-  box-shadow: 0 4px 12px rgba(115, 70, 34, 0.08);
+  background-color: #fffdf8;
+  box-shadow: 0 4px 12px rgba(115, 70, 34, 0.1);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .c-post:hover {
@@ -1058,7 +1058,7 @@ img {
   text-align: center;
   text-decoration: underline;
   text-underline-offset: 0.2em;
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
 }
 .instagram__link:hover {
   color: #ba0e27;
@@ -1430,7 +1430,7 @@ img {
   height: 2em;
   border: 1px solid rgba(115, 70, 34, 0.3);
   border-radius: 25px;
-  background-color: #fff;
+  background-color: #fffdf8;
   color: #044a3b;
 }
 .food__pagination-link:not(:hover) {
@@ -1474,7 +1474,7 @@ img {
 .food__pagination-current {
   border-color: #ba0e27;
   background-color: #ba0e27;
-  color: #fff;
+  color: #fffdf8;
 }
 
 .birthday-page {
@@ -1548,7 +1548,7 @@ img {
   border: 1px solid rgba(115, 70, 34, 0.3);
   border-top: 4px solid #ba0e27;
   border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 253, 248, 0.8);
 }
 .birthday-page__list:last-child {
   border-top-color: #734622;
@@ -1579,7 +1579,7 @@ img {
   justify-items: center;
   gap: 0.5rem;
   padding: 2.25rem;
-  background-color: #fff;
+  background-color: #fffdf8;
   text-align: center;
 }
 .birthday-contact__note {
