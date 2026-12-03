@@ -9,8 +9,6 @@
   font-display: swap;
 }
 
-// --- Functions & Base Font Size ---
-
 $font-size-base: 16;
 
 @function rem($px-value) {
@@ -32,33 +30,19 @@ $color-border: #ddd;
 $color-bg: #fffdf8;
 $color-access: #feedbb;
 
-$color-white-70: rgba($color-white, 0.7);
 $color-white-80: rgba($color-white, 0.8);
-$color-white-85: rgba($color-white, 0.85);
 $color-sub-10: rgba($color-sub, 0.1);
-$color-sub-25: rgba($color-sub, 0.25);
 $color-sub-30: rgba($color-sub, 0.3);
-$color-sub-40: rgba($color-sub, 0.4);
 
 // Shadows
-$shadow-card: 0 rem(4) rem(12) rgba($color-sub, 0.08);
-$shadow-card-hover: 0 rem(8) rem(20) rgba($color-sub, 0.16);
-$shadow-header: 0 rem(4) rem(12) $color-sub-10;
+$shadow-card: 0 4px 12px rgba($color-sub, 0.08);
+$shadow-card-hover: 0 8px 20px rgba($color-sub, 0.16);
+$shadow-header: 0 4px 12px $color-sub-10;
 
 // Typography
 $font-family-main:
   a-otf-ud-shin-go-pr6n, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
 $font-family-title: 'Kiwi Maru', serif;
-
-// Spacing & Sizes
-$radius-xs: rem(4);
-$radius-sm: rem(8);
-$radius-md: rem(10);
-$radius-lg: rem(12);
-$radius-xl: rem(16);
-$radius-2xl: rem(20);
-$radius-round: rem(25);
-$radius-pill: rem(30);
 
 // Transitions
 $transition-fast: 0.2s ease;
@@ -66,11 +50,7 @@ $transition-base: 0.3s ease;
 $transition-slow: 0.35s ease-in-out;
 
 // Z-index
-$z-bg: -1;
-$z-base: 0;
-$z-content: 1;
 $z-top-btn: 90;
-$z-lead: 99;
 $z-header: 100;
 $z-mobile-nav: 110;
 $z-hamburger: 120;
@@ -124,8 +104,8 @@ $breakpoints: (
   }
 }
 
-@mixin focus-ring($color: $color-accent, $offset: rem(4)) {
-  outline: rem(3) solid $color;
+@mixin focus-ring($color: $color-accent, $offset: 4px) {
+  outline: 3px solid $color;
   outline-offset: $offset;
 }
 
@@ -134,7 +114,7 @@ $breakpoints: (
   border-bottom: 1px dashed $color-sub-30;
 }
 
-@mixin fruit-deco($image, $z-index: $z-bg, $opacity: 0.25) {
+@mixin fruit-deco($image, $z-index: -1, $opacity: 0.25) {
   content: '';
   position: absolute;
   height: auto;
@@ -200,9 +180,9 @@ img {
     width: 80%;
     margin: 0 auto;
     padding: rem(20) rem(28);
-    background-color: $color-white-70;
-    border-bottom: 1px solid $color-sub-40;
-    border-radius: $radius-xl $radius-xl 0 0;
+    background-color: $color-white-80;
+    border-bottom: 1px solid $color-sub-30;
+    border-radius: 16px 16px 0 0;
     box-shadow: $shadow-header;
     transition: transform $transition-base;
   }
@@ -257,7 +237,7 @@ img {
       right: rem(-16);
       width: rem(28);
       aspect-ratio: 1;
-      background: url('../image/fruits/strawberry.PNG') center / contain
+      background: url('../image/fruits/strawberry.webp') center / contain
         no-repeat;
       opacity: 0;
       transform: rotate(-16deg) scale(0.7);
@@ -269,7 +249,7 @@ img {
     &:hover,
     &:focus-visible {
       color: $color-accent;
-      transform: translateY(rem(-2));
+      transform: translateY(-2px);
     }
 
     &:hover::after,
@@ -297,14 +277,14 @@ img {
   &__line {
     display: block;
     width: 100%;
-    height: rem(3);
-    margin: rem(5) 0;
+    height: 3px;
+    margin: 5px 0;
     background-color: $color-text;
     transition: 0.4s;
   }
 
   &.is-active &__line:nth-child(1) {
-    transform: rotate(45deg) translate(rem(5), rem(5));
+    transform: rotate(45deg) translate(5px, 5px);
   }
 
   &.is-active &__line:nth-child(2) {
@@ -312,7 +292,7 @@ img {
   }
 
   &.is-active &__line:nth-child(3) {
-    transform: rotate(-45deg) translate(rem(6), rem(-6));
+    transform: rotate(-45deg) translate(6px, -6px);
   }
 }
 
@@ -369,14 +349,14 @@ img {
     row-gap: rem(12);
     margin-top: auto;
     padding: rem(16);
-    border-radius: $radius-lg;
+    border-radius: 12px;
   }
 
   &__tel {
     margin-bottom: rem(28);
     color: $color-text;
     font-weight: bold;
-    text-underline-offset: rem(4);
+    text-underline-offset: 4px;
   }
 
   &__shop {
@@ -452,14 +432,14 @@ img {
     gap: rem(8);
     margin-bottom: rem(24);
     padding-left: rem(16);
-    border-left: rem(3) solid $color-sub;
+    border-left: 3px solid $color-sub;
   }
 
   &__contact-tel {
     color: $color-text;
     font-size: rem(22);
     font-weight: bold;
-    text-underline-offset: rem(4);
+    text-underline-offset: 4px;
   }
 
   &__link {
@@ -504,7 +484,7 @@ img {
     text-align: left;
 
     @include mq(md) {
-      padding: 0 0 rem(4);
+      padding: 0 0 4px;
     }
   }
 
@@ -525,7 +505,7 @@ img {
   padding: rem(20) rem(32);
   color: $color-white;
   background-color: $color-text;
-  border-radius: $radius-pill;
+  border-radius: 30px;
   transition:
     background-color $transition-slow,
     transform $transition-slow;
@@ -533,7 +513,7 @@ img {
   &:hover,
   &:focus-visible {
     background-color: $color-accent;
-    transform: translateY(rem(-5));
+    transform: translateY(-5px);
   }
 
   &--center {
@@ -568,7 +548,7 @@ img {
     top: rem(-60);
     left: rem(-64);
     border-top-color: $color-base;
-    box-shadow: 0 rem(-8) rem(8) rem(-10) $color-black;
+    box-shadow: 0 -8px 8px -10px $color-black;
     transform: rotate(135deg);
   }
 
@@ -576,7 +556,7 @@ img {
     right: rem(-64);
     bottom: rem(-60);
     border-bottom-color: $color-base;
-    box-shadow: 0 rem(8) rem(8) rem(-10) $color-black;
+    box-shadow: 0 8px 8px -10px $color-black;
     transform: rotate(135deg);
   }
 
@@ -623,7 +603,7 @@ img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: $radius-md;
+    border-radius: 10px;
   }
 
   &__name {
@@ -663,11 +643,11 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  row-gap: rem(4);
+  row-gap: 4px;
   width: rem(160);
   height: rem(80);
   border: 0;
-  border-radius: rem(100) rem(100) 0 0;
+  border-radius: 100px 100px 0 0;
   background: $color-top;
   color: $color-white;
   font-weight: bold;
@@ -689,7 +669,7 @@ img {
   }
 
   &.is-active {
-    bottom: rem(-1);
+    bottom: -1px;
     opacity: 1;
     visibility: visible;
   }
@@ -711,7 +691,7 @@ img {
   grid-template-rows: auto 1fr auto;
   padding: rem(20) rem(16);
   border: 1px solid $color-sub-30;
-  border-radius: $radius-sm;
+  border-radius: 8px;
   background-color: $color-white;
   box-shadow: $shadow-card;
   transition:
@@ -719,19 +699,19 @@ img {
     box-shadow 0.25s ease;
 
   &:hover {
-    transform: translateY(rem(-4));
+    transform: translateY(-4px);
     box-shadow: $shadow-card-hover;
   }
 
   &__img {
-    border-radius: $radius-xs;
+    border-radius: 4px;
   }
 
   &__title {
     position: relative;
     margin: 0;
     padding: rem(16) 0;
-    border-bottom: 1px solid $color-sub-25;
+    border-bottom: 1px solid $color-sub-30;
     font-size: rem(20);
     text-align: center;
   }
@@ -753,7 +733,7 @@ img {
 
 .mainvisual {
   position: relative;
-  z-index: $z-content;
+  z-index: 1;
   padding: rem(220) 0 0;
   background-color: $color-base;
 
@@ -762,7 +742,7 @@ img {
   }
 
   &::after {
-    @include fruit-deco('../image/fruits/peach.PNG');
+    @include fruit-deco('../image/fruits/peach.webp');
     left: rem(-12);
     bottom: rem(20);
     width: percentage(math.div(360, 696));
@@ -780,11 +760,11 @@ img {
     position: absolute;
     top: 0;
     right: 0;
-    z-index: $z-content;
+    z-index: 1;
     width: percentage(math.div(250, 330));
     height: rem(320);
     overflow: hidden;
-    border-radius: $radius-2xl;
+    border-radius: 20px;
 
     @include mq(md) {
       width: percentage(math.div(700, 1366));
@@ -834,7 +814,7 @@ img {
     position: absolute;
     top: 0%;
     left: 0;
-    z-index: $z-lead;
+    z-index: 2;
     width: 90%;
     margin: 0;
 
@@ -886,10 +866,10 @@ img {
     position: absolute;
     top: 0;
     right: 0;
-    z-index: $z-base;
+    z-index: -1;
     width: 80%;
     height: rem(280);
-    border-radius: $radius-2xl 0 0 $radius-2xl;
+    border-radius: 20px 0 0 20px;
     background: url('../image/cake/shortcake.webp') no-repeat center 20% / cover;
     opacity: 0.25;
 
@@ -902,17 +882,10 @@ img {
   &__inner {
     @include responsive-inner;
     position: relative;
-    z-index: $z-base;
-  }
-
-  &__body {
-    position: relative;
-    z-index: $z-content;
+    z-index: 1;
   }
 
   &__lead {
-    position: relative;
-    z-index: $z-content;
     margin-bottom: rem(20);
     font-family: $font-family-title;
     font-size: rem(24);
@@ -934,7 +907,7 @@ img {
   &__inner {
     @include responsive-inner;
     position: relative;
-    z-index: $z-content;
+    z-index: 1;
   }
 
   &__title {
@@ -945,7 +918,7 @@ img {
     position: absolute;
     top: 10%;
     left: -15%;
-    z-index: $z-base;
+    z-index: 0;
     width: min(70vw, rem(400));
     height: auto;
     opacity: 0.3;
@@ -1012,13 +985,13 @@ img {
 
 .menu {
   position: relative;
-  z-index: $z-content;
+  z-index: 1;
   overflow-x: clip;
   padding-bottom: rem(72);
   background-color: $color-base;
 
   &::before {
-    @include fruit-deco('../image/fruits/muscat.PNG');
+    @include fruit-deco('../image/fruits/muscat.webp');
     top: 0;
     right: 0;
     width: min(percentage(math.div(240, 696)), rem(300));
@@ -1031,7 +1004,7 @@ img {
   }
 
   &::after {
-    @include fruit-deco('../image/fruits/strawberry.PNG');
+    @include fruit-deco('../image/fruits/strawberry.webp');
     top: rem(700);
     right: 20%;
     width: percentage(math.div(240, 696));
@@ -1097,7 +1070,7 @@ img {
       top: 0;
       right: 0;
       bottom: 0;
-      z-index: $z-bg;
+      z-index: -1;
       width: 100%;
       background: url('../image/inside_store02.webp') no-repeat right center /
         contain;
@@ -1127,7 +1100,7 @@ img {
 
   &__inside-body {
     position: relative;
-    z-index: $z-content;
+    z-index: 1;
   }
 
   &__inside-img {
@@ -1148,7 +1121,7 @@ img {
   &__inner {
     @include responsive-inner;
     position: relative;
-    z-index: $z-content;
+    z-index: 1;
   }
 
   &__title {
@@ -1164,7 +1137,7 @@ img {
     &::before,
     &::after {
       content: '';
-      width: rem(2);
+      width: 2px;
       height: rem(30);
       background-color: $color-text;
     }
@@ -1218,7 +1191,7 @@ img {
       position: absolute;
       top: 50%;
       left: 0;
-      z-index: $z-base;
+      z-index: 0;
       display: flex;
       width: 100%;
       overflow: hidden;
@@ -1262,13 +1235,13 @@ img {
 
 .information {
   position: relative;
-  z-index: $z-content;
+  z-index: 1;
   isolation: isolate;
   padding-bottom: rem(80);
   background-color: $color-base;
 
   &::after {
-    @include fruit-deco('../image/fruits/pear.PNG');
+    @include fruit-deco('../image/fruits/pear.webp');
     top: rem(-56);
     right: 0;
     width: min(percentage(math.div(360, 696)), rem(360));
@@ -1289,7 +1262,7 @@ img {
   &__inner {
     @include responsive-inner;
     position: relative;
-    z-index: $z-content;
+    z-index: 1;
   }
 
   &__title {
@@ -1434,7 +1407,7 @@ img {
   background-color: $color-base;
 
   &::before {
-    @include fruit-deco('../image/fruits/muscat.PNG', $z-base);
+    @include fruit-deco('../image/fruits/muscat.webp');
     top: rem(72);
     left: rem(-16);
     width: min(percentage(math.div(240, 696)), rem(300));
@@ -1447,7 +1420,7 @@ img {
   }
 
   &::after {
-    @include fruit-deco('../image/fruits/strawberry.PNG', $z-base);
+    @include fruit-deco('../image/fruits/strawberry.webp');
     right: 20%;
     bottom: rem(400);
     width: percentage(math.div(240, 696));
@@ -1470,7 +1443,7 @@ img {
   &__inner {
     @include responsive-inner;
     position: relative;
-    z-index: $z-content;
+    z-index: 1;
   }
 
   &__title {
@@ -1505,8 +1478,8 @@ img {
     align-items: center;
     width: 2em;
     height: 2em;
-    border: 1px solid $color-sub-40;
-    border-radius: $radius-round;
+    border: 1px solid $color-sub-30;
+    border-radius: 25px;
     background-color: $color-white;
     color: $color-text;
   }
@@ -1522,12 +1495,12 @@ img {
     }
 
     &:focus-visible {
-      @include focus-ring($color-text, rem(3));
+      @include focus-ring($color-text, 3px);
     }
 
     &--prev,
     &--next {
-      gap: 0 rem(4);
+      gap: 0 4px;
       width: auto;
       padding: rem(12) rem(16);
       line-height: 1;
@@ -1627,9 +1600,9 @@ img {
     gap: rem(16);
     padding: rem(24);
     border: 1px solid $color-sub-30;
-    border-top: rem(4) solid $color-accent;
-    border-radius: $radius-sm;
-    background-color: $color-white-85;
+    border-top: 4px solid $color-accent;
+    border-radius: 8px;
+    background-color: $color-white-80;
 
     &:last-child {
       border-top-color: $color-sub;
@@ -1679,7 +1652,7 @@ img {
     color: $color-text;
     font-size: rem(24);
     font-weight: bold;
-    text-underline-offset: rem(4);
+    text-underline-offset: 4px;
 
     &:hover,
     &:focus-visible {
