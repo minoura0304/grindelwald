@@ -1317,7 +1317,7 @@ img {
 }
 .access--birthday {
   padding: 0;
-  background-color: none;
+  background-color: #fff8e8;
 }
 
 .food {
@@ -1480,7 +1480,7 @@ img {
 }
 
 .birthday-page {
-  padding: 15rem 0 7.5rem;
+  padding-top: 15rem;
   background-color: #fff8e8;
 }
 .birthday-page__inner {

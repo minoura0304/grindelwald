@@ -1382,7 +1382,7 @@ img {
 
   &--birthday {
     padding: 0;
-    background-color: none;
+    background-color: $color-base;
   }
 }
 
@@ -1535,7 +1535,7 @@ img {
 // --- Sections: Birthday Page ---
 
 .birthday-page {
-  padding: rem(240) 0 rem(120);
+  padding-top: rem(240);
   background-color: $color-base;
 
   &__inner {
