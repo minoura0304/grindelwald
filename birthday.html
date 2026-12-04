@@ -97,14 +97,82 @@
     </header>
 
     <main class="main">
-      <section class="access access--page">
-        <div class="access__inner">
-          <h1 class="access__title">店舗案内</h1>
+      <section class="birthday-page">
+        <div class="birthday-page__inner">
+          <h1 class="birthday-page__title">おたんじょうびケーキ</h1>
+          <div class="birthday-page__text-group">
+            <p class="birthday-page__text">
+              特別な日のケーキはグリンデルワルトで。<br />一つ一つ、心を込めて手作りいたします。
+            </p>
+            <p class="birthday-page__text">
+              <span class="birthday-page__reservation-before"
+                >ご予約は店頭またはお電話にて、</span
+              ><wbr /><span class="birthday-page__reservation-after"
+                ><span class="birthday-page__reservation-deadline"
+                  >前日まで</span
+                >にお願いいたします。</span
+              >
+            </p>
+          </div>
           <img
-            class="access__intro"
-            src="./image/access-intro.svg"
-            alt="グリンデルワルト外観"
+            class="birthday-page__img"
+            src="./image/birthdaycake.svg"
+            alt=""
           />
+          <dl class="birthday-page__panel">
+            <div class="birthday-page__list">
+              <h3 class="birthday-page__size">生クリーム</h3>
+              <dt class="birthday-page__cm">15cm</dt>
+              <dd class="birthday-page__price">3,672円</dd>
+              <dt class="birthday-page__cm">18cm</dt>
+              <dd class="birthday-page__price">4,212円</dd>
+              <dt class="birthday-page__cm">21cm</dt>
+              <dd class="birthday-page__price">4,860円</dd>
+              <dt class="birthday-page__cm">24cm</dt>
+              <dd class="birthday-page__price">7,236円</dd>
+              <dt class="birthday-page__cm">27cm</dt>
+              <dd class="birthday-page__price">9,396円</dd>
+              <dt class="birthday-page__cm">30cm</dt>
+              <dd class="birthday-page__price">11,556円</dd>
+            </div>
+            <div class="birthday-page__list">
+              <h3 class="birthday-page__size">生チョコ</h3>
+              <dt class="birthday-page__cm">15cm</dt>
+              <dd class="birthday-page__price">3,888円</dd>
+              <dt class="birthday-page__cm">18cm</dt>
+              <dd class="birthday-page__price">4,428円</dd>
+              <dt class="birthday-page__cm">21cm</dt>
+              <dd class="birthday-page__price">5,076円</dd>
+              <dt class="birthday-page__cm">24cm</dt>
+              <dd class="birthday-page__price">7,560円</dd>
+              <dt class="birthday-page__cm">27cm</dt>
+              <dd class="birthday-page__price">9,828円</dd>
+              <dt class="birthday-page__cm">30cm</dt>
+              <dd class="birthday-page__price">11,988円</dd>
+            </div>
+          </dl>
+          <p class="food__text">※表示価格は税込です。</p>
+        </div>
+      </section>
+
+      <section class="birthday-contact" aria-label="ご予約・お問い合わせ">
+        <i
+          class="birthday-contact-icon fa-solid fa-phone"
+          aria-hidden="true"
+        ></i>
+        <h2 class="birthday-contact__note">ご予約・お問い合わせ</h2>
+        <a class="birthday-contact__tel" href="tel:0574652413">
+          0574-65-2413
+        </a>
+      </section>
+      <section class="access">
+        <div class="access__inner">
+          <img
+            class="access__logo"
+            src="./image/logo.svg"
+            alt="グリンデルワルト"
+          />
+
           <div class="access__panel">
             <dl class="access__list">
               <div class="access__row">
@@ -132,7 +200,7 @@
               <div class="access__row">
                 <dt class="access__name">Tel</dt>
                 <dd class="access__value">
-                  <a class="access__tel" href="tel:0574652413">0574-65-2413</a>
+                  <a href="tel:0574652413">0574-65-2413</a>
                 </dd>
               </div>
 
@@ -168,29 +236,9 @@
           </div>
         </div>
       </section>
-
-      <section class="information information--access">
-        <div class="information__inner">
-          <h2 class="information__title">新着情報</h2>
-          <dl class="information__list">
-            <div class="information__row">
-              <dt class="information__date">2026/10/20</dt>
-              <dd class="information__text">
-                10月のカレンダーを公開しました。
-              </dd>
-            </div>
-            <div class="information__row">
-              <dt class="information__date">2026/11/20</dt>
-              <dd class="information__text">
-                11月のカレンダーを公開しました。
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-      <button class="c-top-btn" type="button">
-        <span class="c-top-btn__icon">↑</span>
-        <span class="c-top-btn__text">トップへ戻る</span>
+      <button class="top" type="button">
+        <span class="top__icon">↑</span>
+        <p class="top__text">トップへ戻る</p>
       </button>
     </main>
     <footer class="footer">

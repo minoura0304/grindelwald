@@ -57,7 +57,7 @@ img {
   width: 80%;
   margin: 0 auto;
   padding: 1.25rem 1.75rem;
-  background-color: rgba(255, 253, 248, 0.8);
+  background-color: rgba(255, 253, 248, 0.9);
   border-bottom: 1px solid rgba(115, 70, 34, 0.3);
   border-radius: 16px 16px 0 0;
   box-shadow: 0 4px 12px rgba(115, 70, 34, 0.1);
@@ -128,8 +128,6 @@ img {
   width: 1.875rem;
   padding: 0;
   border: 0;
-  background: transparent;
-  cursor: pointer;
 }
 @media (width >= 1024px) {
   .nav-hamburger {
@@ -420,14 +418,14 @@ img {
 }
 .c-card__slide {
   display: flex;
-  width: 400%;
+  width: calc(100% * var(--total, 4));
   margin: 0;
   padding: 0;
   list-style: none;
   animation: card-slide 19.5s infinite;
 }
 .c-card__item {
-  flex: 0 0 25%;
+  flex: 0 0 calc(100% / var(--total, 4));
   min-width: 0;
 }
 .c-card__link {
@@ -1317,6 +1315,10 @@ img {
     margin: 0;
   }
 }
+.access--birthday {
+  padding: 0;
+  background-color: none;
+}
 
 .food {
   position: relative;
@@ -1574,27 +1576,65 @@ img {
   white-space: nowrap;
 }
 
-.birthday-contact {
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  padding: 2.25rem;
+.food-single {
+  padding: 15rem 0 7.5rem;
+  background-color: #fff8e8;
+}
+.food-single__inner {
+  max-width: 390px;
+  width: 84.6153846154%;
+  margin-inline: auto;
+}
+@media (width >= 768px) {
+  .food-single__inner {
+    max-width: 1366px;
+    width: 63.616398243%;
+    margin-inline: auto;
+  }
+}
+.food-single__card {
+  padding: 40px 24px;
   background-color: #fffdf8;
+  border-radius: 12px;
+}
+.food-single__category {
+  font-size: 14px;
+  margin-bottom: 8px;
+  opacity: 0.8;
   text-align: center;
 }
-.birthday-contact__note {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: bold;
-}
-.birthday-contact__tel {
-  color: #044a3b;
-  font-size: 1.5rem;
-  font-weight: bold;
-  text-underline-offset: 4px;
-}
-.birthday-contact__tel:hover, .birthday-contact__tel:focus-visible {
+.food-single__title {
   color: #ba0e27;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.food-single__img-wrap {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.food-single__img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.food-single__price {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.food-single__tax {
+  font-size: 14px;
+  font-weight: normal;
+}
+.food-single__desc {
+  margin-bottom: 60px;
+  line-height: 1.8;
+  letter-spacing: 0.1em;
+}
+.food-single__btn {
+  text-align: center;
 }
 
 .is-paused {

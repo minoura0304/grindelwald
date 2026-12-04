@@ -167,7 +167,7 @@ img {
     width: 80%;
     margin: 0 auto;
     padding: rem(20) rem(28);
-    background-color: $color-bg-80;
+    background-color: rgba($color-bg, 0.9);
     border-bottom: 1px solid $color-sub-30;
     border-radius: 16px 16px 0 0;
     box-shadow: $shadow-base;
@@ -254,8 +254,6 @@ img {
   width: rem(30);
   padding: 0;
   border: 0;
-  background: transparent;
-  cursor: pointer;
 
   @include mq(lg) {
     display: none;
@@ -570,7 +568,7 @@ img {
 
   &__slide {
     display: flex;
-    width: 400%;
+    width: calc(100% * var(--total, 4));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -578,10 +576,9 @@ img {
   }
 
   &__item {
-    flex: 0 0 25%;
+    flex: 0 0 calc(100% / var(--total, 4));
     min-width: 0;
   }
-
   &__link {
     display: block;
   }
@@ -1382,6 +1379,11 @@ img {
       margin: 0;
     }
   }
+
+  &--birthday {
+    padding: 0;
+    background-color: none;
+  }
 }
 
 // --- Sections: Food Page ---
@@ -1621,30 +1623,66 @@ img {
   }
 }
 
-.birthday-contact {
-  display: grid;
-  justify-items: center;
-  gap: rem(8);
-  padding: rem(36);
-  background-color: $color-bg;
-  text-align: center;
+// ---single-food---
+.food-single {
+  padding: rem(240) 0 rem(120);
+  background-color: $color-base;
 
-  &__note {
-    margin: 0;
-    font-size: rem(16);
-    font-weight: bold;
+  &__inner {
+    @include responsive-inner;
   }
 
-  &__tel {
-    color: $color-text;
-    font-size: rem(24);
-    font-weight: bold;
-    text-underline-offset: 4px;
+  &__card {
+    padding: 40px 24px;
+    background-color: $color-bg;
+    border-radius: 12px;
+  }
 
-    &:hover,
-    &:focus-visible {
-      color: $color-accent;
-    }
+  &__category {
+    font-size: 14px;
+    margin-bottom: 8px;
+    opacity: 0.8;
+    text-align: center;
+  }
+
+  &__title {
+    color: $color-accent;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  &__img-wrap {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  &__img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  &__price {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  &__tax {
+    font-size: 14px;
+    font-weight: normal;
+  }
+
+  &__desc {
+    margin-bottom: 60px;
+    line-height: 1.8;
+    letter-spacing: #{math.div(100, 1000)}em;
+  }
+
+  &__btn {
+    text-align: center;
   }
 }
 
