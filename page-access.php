@@ -7,8 +7,7 @@
           <img
             class="access__intro"
             src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/access-intro.svg"
-            alt="グリンデルワルト外観"
-          />
+            alt="赤いテント屋根と木製看板が目印の洋菓子店グリンデルワルトの外観"          />
           <div class="access__panel">
             <dl class="access__list">
               <div class="access__row">
@@ -73,29 +72,6 @@
         </div>
       </section>
 
-      <section class="information information--access">
-        <div class="information__inner">
-          <h2 class="information__title">新着情報</h2>
-          <dl class="information__list">
-            <div class="information__row">
-              <dt class="information__date">2026/10/20</dt>
-              <dd class="information__text">
-                10月のカレンダーを公開しました。
-              </dd>
-            </div>
-            <div class="information__row">
-              <dt class="information__date">2026/11/20</dt>
-              <dd class="information__text">
-                11月のカレンダーを公開しました。
-              </dd>
-            </div>
-          </dl>
-<a class="c-btn c-btn--center" href="<?php echo esc_url( home_url( '/' ) ); ?>" onclick="if (document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }">← 前のページへ戻る</a>
-</div>
-      </section>
-      <button class="c-top-btn" type="button">
-        <span class="c-top-btn__icon">↑</span>
-        <span class="c-top-btn__text">トップへ戻る</span>
-      </button>
-    </main>
+<?php get_template_part( 'template-parts/section-information' ); ?>
+<?php get_template_part('template-parts/btn-top'); ?>    </main>
 <?php get_footer(); ?>

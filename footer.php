@@ -6,7 +6,7 @@
               いつものおやつに<br />お腹いっぱいのしあわせを。
             </h2>
             <div class="footer__logo">
-              <a class="footer__logo-link" href="./index.html"
+              <a class="footer__logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>"
                 ><img
                   class="footer__logo-img"
                   src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/logo_color.svg"

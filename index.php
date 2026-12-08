@@ -17,7 +17,7 @@
                 <img
                   class="mainvisual__slider-img"
                   src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/outside_store.webp"
-                  alt="グリンデルワルト外観"
+                  alt="赤いテント屋根と木製看板が目印の洋菓子店グリンデルワルトの外観"
                   width="919"
                   height="614"
                 />
@@ -26,7 +26,7 @@
                 <img
                   class="mainvisual__slider-img"
                   src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/cakes.webp"
-                  alt="ケーキ一覧"
+                  alt="ショートケーキやモンブラン、ロールケーキなどが並ぶ店内のショーケース"
                   width="919"
                   height="614"
                 />
@@ -35,7 +35,7 @@
                 <img
                   class="mainvisual__slider-img"
                   src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/inside_store.webp"
-                  alt="喫茶イートイン"
+                  alt="木の温もりを感じる落ち着いた雰囲気の喫茶・イートインスペース"
                   width="919"
                   height="614"
                 />
@@ -141,7 +141,12 @@
           </div>
         <?php endif; wp_reset_postdata(); ?>
 
-        <a class="c-btn c-btn--center" href="<?php echo esc_url( home_url( '/food_cat/limited/' ) ); ?>">期間限定商品を見る→</a>
+        <?php
+        $limited_link = get_term_link( 'limited', 'food_cat' );
+        if ( ! is_wp_error( $limited_link ) ) :
+        ?>
+          <a class="c-btn c-btn--center" href="<?php echo esc_url( $limited_link ); ?>">期間限定商品を見る→</a>
+        <?php endif; ?>
       </article>
       <article class="c-card">
         <h3 class="c-card__title">定番の味</h3>
@@ -218,7 +223,12 @@
           </div>
         <?php endif; wp_reset_postdata(); ?>
 
-        <a class="c-btn c-btn--center" href="<?php echo esc_url( home_url( '/food_cat/regular/' ) ); ?>">定番商品を見る→</a>
+        <?php
+        $regular_link = get_term_link( 'regular', 'food_cat' );
+        if ( ! is_wp_error( $regular_link ) ) :
+        ?>
+          <a class="c-btn c-btn--center" href="<?php echo esc_url( $regular_link ); ?>">定番商品を見る→</a>
+        <?php endif; ?>
       </article>
     </div>
     <div class="menu__inside">
@@ -261,7 +271,7 @@
                 ご予約は店頭またはお電話にて､ <wbr /><span
                   class="birthday__highlight"
                   >前日まで</span
-                >にお願いいたします。
+                >にお願い<br class="u-pc-only"/>いたします。
               </p>
             </div>
             <a class="c-btn" href="<?php echo esc_url( home_url( '/birthday/' ) ); ?>">ご予約について→</a>
@@ -416,27 +426,7 @@
           </div>
         </div>
       </section>
-
-      <section class="information">
-        <div class="information__inner">
-          <h2 class="information__title">新着情報</h2>
-          <dl class="information__list">
-            <div class="information__row">
-              <dt class="information__date">2026/10/20</dt>
-              <dd class="information__text">
-                10月のカレンダーを公開しました。
-              </dd>
-            </div>
-            <div class="information__row">
-              <dt class="information__date">2026/11/20</dt>
-              <dd class="information__text">
-                11月のカレンダーを公開しました。
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
+<?php get_template_part( 'template-parts/section-information' ); ?>
       <section class="access">
         <div class="access__inner">
           <img
@@ -513,9 +503,6 @@
           </div>
         </div>
       </section>
-      <button class="c-top-btn" type="button">
-        <span class="c-top-btn__icon">↑</span>
-        <span class="c-top-btn__text">トップへ戻る</span>
-      </button>
+<?php get_template_part('template-parts/btn-top'); ?>    </main>
     </main>
 <?php get_footer(); ?>

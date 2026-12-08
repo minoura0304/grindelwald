@@ -57,9 +57,10 @@ function updateScrollUI() {
 
     const footerTop = footer?.getBoundingClientRect().top ?? Infinity;
     const viewportHeight = window.innerHeight;
+    const isSinglePost = document.body.classList.contains('single-post');
 
     if (header && footer) {
-      const shouldHideHeader = footerTop < viewportHeight;
+      const shouldHideHeader = !isSinglePost && footerTop < viewportHeight;
       header.classList.toggle('is-hidden', shouldHideHeader);
 
       if (shouldHideHeader && mobileNav?.classList.contains('is-open')) {

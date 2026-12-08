@@ -20,7 +20,10 @@
             class="birthday-page__img"
             src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/birthdaycake.svg"
             alt=""
+            width="600"
+            height="600"
           />
+          <p class=" birthday-page__caption">※写真は15cmのケーキです。</p>
           <dl class="birthday-page__panel">
             <div class="birthday-page__list">
               <h3 class="birthday-page__size">生クリーム</h3>
@@ -54,6 +57,7 @@
             </div>
           </dl>
           <p class="food__text">※表示価格は税込です。</p>
+          <p class="birthday-page__text">※サイズはすべて直径です。</p>
         </div>
       </section>
 
@@ -121,11 +125,9 @@
               alt="グリンデルワルト周辺の地図"
             />
           </div>
+<?php get_template_part( 'template-parts/btn-back' ); ?>
         </div>
       </section>
-      <button class="c-top-btn" type="button">
-        <span class="c-top-btn__icon">↑</span>
-        <span class="c-top-btn__text">トップへ戻る</span>
-      </button>
+<?php get_template_part('template-parts/btn-top'); ?>    </main>
     </main>
 <?php get_footer(); ?>

@@ -1,8 +1,9 @@
+@charset "UTF-8";
 @font-face {
   font-family: "Kiwi Maru";
-  src: url("../font/KiwiMaru-Medium.ttf") format("truetype");
-  font-style: normal;
+  src: url("../font/KiwiMaru-Medium.woff2") format("woff2");
   font-weight: 500;
+  font-style: normal;
   font-display: swap;
 }
 *,
@@ -350,19 +351,74 @@ img {
   width: fit-content;
   max-width: 100%;
   margin: 2.5rem 0 0 auto;
-  padding: 1.25rem 2rem;
-  color: #fffdf8;
-  background-color: #044a3b;
-  border-radius: 30px;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  padding: 1.125rem 2.125rem;
+  color: #044a3b;
+  background-color: #feedbb;
+  border: 2px solid #734622;
+  border-radius: 100vh;
+  box-shadow: 0 3px 0 #fcde86;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.1s ease;
 }
-.c-btn:hover, .c-btn:focus-visible {
-  background-color: #ba0e27;
-  transform: translateY(-5px);
+.c-btn:hover {
+  background-color: #fffdf8;
+}
+.c-btn:focus-visible {
+  outline: 2px solid #ba0e27;
+  outline-offset: 4px;
+}
+.c-btn:active {
+  transform: translateY(3px);
+  box-shadow: none;
 }
 .c-btn--center {
   margin: 2.5rem auto;
   white-space: nowrap;
+}
+.c-btn--sub {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  color: #734622;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px dotted #dba351;
+  border-radius: 0;
+  box-shadow: none;
+  font-weight: 700;
+}
+.c-btn--sub::before {
+  content: "←";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  font-size: 0.85em;
+  color: #734622;
+  background-color: #feedbb;
+  border: 1.5px solid #dba351;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+@media (hover: hover) {
+  .c-btn--sub:hover {
+    color: #ba0e27;
+    background-color: transparent;
+    border-bottom-color: #ba0e27;
+  }
+  .c-btn--sub:hover::before {
+    background-color: #fcde86;
+    transform: translateX(-3px);
+  }
+}
+.c-btn--sub:active {
+  opacity: 0.7;
+  transform: translateY(1px);
 }
 
 .c-card {
@@ -539,11 +595,15 @@ img {
   text-align: right;
 }
 
-.c-note {
-  margin: 2.5rem 0;
-  text-align: right;
+.u-pc-only {
+  display: none;
 }
 
+@media (min-width: 768px) {
+  .u-pc-only {
+    display: inline;
+  }
+}
 .mainvisual {
   position: relative;
   z-index: 1;
@@ -1071,18 +1131,14 @@ img {
 }
 .instagram__gallery {
   display: none;
-}
-@media (width >= 1024px) {
-  .instagram__gallery {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    z-index: 0;
-    display: flex;
-    width: 100%;
-    overflow: hidden;
-    transform: translateY(-50%);
-  }
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 0;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  transform: translateY(-50%);
 }
 .instagram__gallery-slide {
   display: flex;
@@ -1206,6 +1262,15 @@ img {
   padding-bottom: 0.5rem;
   font-weight: normal;
 }
+.information__link {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  transition: opacity 0.3s;
+}
+.information__link:hover {
+  opacity: 0.7;
+}
 
 .access {
   padding: 3rem 0;
@@ -1316,7 +1381,7 @@ img {
   }
 }
 .access--birthday {
-  padding: 0;
+  padding: 0 0 5rem;
   background-color: #fff8e8;
 }
 
@@ -1478,6 +1543,9 @@ img {
   background-color: #ba0e27;
   color: #fffdf8;
 }
+.food__text {
+  margin: 1.25rem 0;
+}
 
 .birthday-page {
   padding-top: 15rem;
@@ -1530,7 +1598,11 @@ img {
   font-weight: bold;
 }
 .birthday-page__img {
-  padding-bottom: 5rem;
+  margin: 0 auto;
+  display: block;
+}
+.birthday-page__caption {
+  padding-bottom: 3.75rem;
 }
 .birthday-page__panel {
   display: grid;
@@ -1639,6 +1711,119 @@ img {
 
 .is-paused {
   animation-play-state: paused !important;
+}
+
+.info-single {
+  padding: 12.5rem 0 5rem;
+  background-color: #fff8e8;
+}
+.info-single__inner {
+  max-width: 390px;
+  width: 84.6153846154%;
+  margin-inline: auto;
+}
+@media (width >= 768px) {
+  .info-single__inner {
+    max-width: 1366px;
+    width: 63.616398243%;
+    margin-inline: auto;
+  }
+}
+.info-single__date {
+  display: block;
+  padding-bottom: 0.5rem;
+}
+.info-single__title {
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(115, 70, 34, 0.3);
+}
+@media (width >= 768px) {
+  .info-single__title {
+    font-size: 1.5rem;
+  }
+}
+.info-single__thumb {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.info-single__thumb img {
+  max-width: 100%;
+  height: auto;
+}
+.info-single__content {
+  line-height: 1.9;
+}
+.info-single__content p {
+  margin-bottom: 1.25rem;
+}
+.info-single__content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+}
+.info-single__gallery {
+  margin-bottom: 2rem;
+}
+.info-single__gallery.is-single {
+  max-width: 35rem;
+  margin-inline: auto;
+}
+.info-single__gallery.is-single img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+.info-single__gallery.is-multi {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+@media (width >= 768px) {
+  .info-single__gallery.is-multi {
+    gap: 1.25rem;
+  }
+}
+.info-single__gallery.is-multi img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.error {
+  padding: 15rem 0 7.5rem;
+  background-color: #fff8e8;
+}
+.error__inner {
+  max-width: 390px;
+  width: 84.6153846154%;
+  margin-inline: auto;
+}
+@media (width >= 768px) {
+  .error__inner {
+    max-width: 1366px;
+    width: 63.616398243%;
+    margin-inline: auto;
+  }
+}
+.error__title {
+  padding-bottom: 2.5rem;
+  color: #ba0e27;
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+}
+.error__text {
+  padding-bottom: 2.5rem;
+  text-align: center;
+  line-height: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {

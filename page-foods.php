@@ -100,13 +100,9 @@
               </div>
 <a class="c-btn c-btn--center" href="<?php echo esc_url( home_url( '/food_cat/regular/' ) ); ?>">定番商品を見る→</a>            </article>
           </div>
-          <a class="c-btn c-btn--center" href="<?php echo esc_url( home_url( '/' ) ); ?>" onclick="if (document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }">← 前のページへ戻る</a>
-
+<?php get_template_part( 'template-parts/btn-back' ); ?>
         </div>
       </section>
-            <button class="c-top-btn" type="button">
-        <span class="c-top-btn__icon">↑</span>
-        <span class="c-top-btn__text">トップへ戻る</span>
-      </button>
+<?php get_template_part('template-parts/btn-top'); ?>    </main>
     </main>
 <?php get_footer(); ?>

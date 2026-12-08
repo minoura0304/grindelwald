@@ -8,14 +8,14 @@
       name="description"
       content="岐阜県可児市の洋菓子店グリンデルワルト。定番ケーキや季節限定商品、お誕生日ケーキ、喫茶・イートインをご案内します。"
     />
-    <script src="./js/main.js" defer></script>
+  <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() . '/font/KiwiMaru-Medium.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
           <?php wp_head(); ?>
   </head>
-  <body>
-    <header class="header">
+<body <?php body_class(); ?>>
+      <header class="header">
       <div class="header__inner">
         <div class="header__logo">
-          <a class="header__logo-link" href="./index.html">
+          <a class="header__logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>">
             <img
               class="header__logo-img"
               src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/logo_color.svg"
@@ -80,7 +80,7 @@
           <a class="nav-mobile__tel" href="tel:0574652413">Tel.0574-65-2413</a>
           <a
             class="nav-mobile__shop-link"
-            href="./index.html"
+            href="<?php echo esc_url( home_url( '/' ) ); ?>"
             aria-label="トップページへ"
           >
             <img

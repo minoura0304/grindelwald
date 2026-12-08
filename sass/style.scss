@@ -3,9 +3,9 @@
 
 @font-face {
   font-family: 'Kiwi Maru';
-  src: url('../font/KiwiMaru-Medium.ttf') format('truetype');
-  font-style: normal;
+  src: url('../font/KiwiMaru-Medium.woff2') format('woff2');
   font-weight: 500;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -487,26 +487,90 @@ img {
   width: fit-content;
   max-width: 100%;
   margin: rem(40) 0 0 auto;
-  padding: rem(20) rem(32);
-  color: $color-bg;
-  background-color: $color-text;
-  border-radius: 30px;
+  padding: rem(18) rem(34);
+  color: $color-text;
+  background-color: $color-access;
+  border: 2px solid $color-sub;
+  border-radius: 100vh;
+  box-shadow: 0 3px 0 $color-footer;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    background-color $transition-base,
-    transform $transition-base;
+    background-color 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
 
-  &:hover,
+  &:hover {
+    background-color: $color-bg;
+  }
+
   &:focus-visible {
-    background-color: $color-accent;
-    transform: translateY(-5px);
+    outline: 2px solid $color-accent;
+    outline-offset: 4px;
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: none;
   }
 
   &--center {
     margin: rem(40) auto;
     white-space: nowrap;
   }
-}
 
+  //  ホームへ戻るボタン
+  &--sub {
+    display: flex;
+    align-items: center;
+    gap: rem(8);
+    padding: rem(10) rem(16);
+    color: $color-sub;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px dotted $color-top;
+    border-radius: 0;
+    box-shadow: none;
+    font-weight: 700;
+
+    &::before {
+      content: '←';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(26);
+      height: rem(26);
+      font-size: 0.85em;
+      color: $color-sub;
+      background-color: $color-access;
+      border: 1.5px solid $color-top;
+      border-radius: 50%;
+      transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: $color-accent;
+        background-color: transparent;
+        border-bottom-color: $color-accent;
+
+        &::before {
+          background-color: $color-footer;
+          transform: translateX(-3px);
+        }
+      }
+    }
+
+    &:active {
+      opacity: 0.7;
+      transform: translateY(1px);
+    }
+  }
+}
 .c-card {
   position: relative;
   min-width: 0;
@@ -708,9 +772,14 @@ img {
   }
 }
 
-.c-note {
-  margin: rem(40) 0;
-  text-align: right;
+.u-pc-only {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .u-pc-only {
+    display: inline;
+  }
 }
 
 // --- Sections: Top Page ---
@@ -1171,16 +1240,14 @@ img {
   &__gallery {
     display: none;
 
-    @include mq(lg) {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      z-index: 0;
-      display: flex;
-      width: 100%;
-      overflow: hidden;
-      transform: translateY(-50%);
-    }
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 0;
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    transform: translateY(-50%);
   }
 
   &__gallery-slide {
@@ -1283,6 +1350,18 @@ img {
     padding-bottom: rem(8);
     font-weight: normal;
   }
+
+  // ▼ ここだけ追加（リンクであることが分かるようにホバー時の動きを付ける）
+  &__link {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: rem(4);
+    transition: opacity 0.3s;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
 }
 
 .access {
@@ -1381,7 +1460,7 @@ img {
   }
 
   &--birthday {
-    padding: 0;
+    padding: 0 0 rem(80);
     background-color: $color-base;
   }
 }
@@ -1530,6 +1609,10 @@ img {
     background-color: $color-accent;
     color: $color-bg;
   }
+
+  &__text {
+    margin: rem(20) 0;
+  }
 }
 
 // --- Sections: Birthday Page ---
@@ -1570,7 +1653,12 @@ img {
   }
 
   &__img {
-    padding-bottom: rem(80);
+    margin: 0 auto;
+    display: block;
+  }
+
+  &__caption {
+    padding-bottom: rem(60);
   }
 
   &__panel {
@@ -1690,6 +1778,115 @@ img {
 
 .is-paused {
   animation-play-state: paused !important;
+}
+
+// ---single.php---
+.info-single {
+  padding: rem(200) 0 rem(80);
+  background-color: $color-base;
+
+  &__inner {
+    @include responsive-inner;
+  }
+
+  &__date {
+    display: block;
+    padding-bottom: rem(8);
+  }
+
+  &__title {
+    padding-bottom: rem(20);
+    margin-bottom: rem(32);
+    font-size: rem(20);
+    font-weight: 700;
+    line-height: 1.5;
+    border-bottom: 1px solid $color-sub-30;
+
+    @include mq(md) {
+      font-size: rem(24);
+    }
+  }
+
+  &__thumb {
+    margin-bottom: rem(32);
+    text-align: center;
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  &__content {
+    line-height: 1.9;
+
+    p {
+      margin-bottom: rem(20);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: rem(24) auto;
+    }
+  }
+
+  &__gallery {
+    margin-bottom: rem(32);
+
+    &.is-single {
+      max-width: rem(560);
+      margin-inline: auto;
+
+      img {
+        width: 100%;
+        height: auto;
+        border-radius: rem(8);
+      }
+    }
+
+    &.is-multi {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: rem(12);
+
+      @include mq(md) {
+        gap: rem(20);
+      }
+
+      img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: rem(8);
+      }
+    }
+  }
+}
+
+.error {
+  padding: rem(240) 0 rem(120);
+  background-color: $color-base;
+
+  &__inner {
+    @include responsive-inner;
+  }
+
+  &__title {
+    padding-bottom: rem(40);
+    color: $color-accent;
+    font-family: $font-family-title;
+    font-size: rem(20);
+    font-weight: bold;
+    text-align: center;
+  }
+
+  &__text {
+    padding-bottom: rem(40);
+    text-align: center;
+    line-height: 2;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
