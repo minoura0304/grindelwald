@@ -8,7 +8,7 @@
       name="description"
       content="岐阜県可児市の洋菓子店グリンデルワルト。定番ケーキや季節限定商品、お誕生日ケーキ、喫茶・イートインをご案内します。"
     />
-  <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() . '/font/KiwiMaru-Medium.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() ); ?>/font/KiwiMaru-Medium.woff2" as="font" type="font/woff2" crossorigin>
           <?php wp_head(); ?>
   </head>
 <body <?php body_class(); ?>>
@@ -64,15 +64,15 @@
       >
         <ul class="nav-mobile__list">
           <li class="nav-mobile__item">
-              <a class="nav-pc__link" href="<?php echo esc_url( home_url( '/foods/' ) ); ?>">ケーキ・お菓子</a>
+              <a class="nav-mobile__link" href="<?php echo esc_url( home_url( '/foods/' ) ); ?>">ケーキ・お菓子</a>
           </li>
           <li class="nav-mobile__item">
-              <a class="nav-pc__link" href="<?php echo esc_url( home_url( '/birthday/' ) ); ?>"
+              <a class="nav-mobile__link" href="<?php echo esc_url( home_url( '/birthday/' ) ); ?>"
                 >おたんじょうびケーキ</a
             >
           </li>
           <li class="nav-mobile__item">
-              <a class="nav-pc__link" href="<?php echo esc_url( home_url( '/access/' ) ); ?>">店舗案内</a>
+              <a class="nav-mobile__link" href="<?php echo esc_url( home_url( '/access/' ) ); ?>">店舗案内</a>
           </li>
         </ul>
         <div class="nav-mobile__info">

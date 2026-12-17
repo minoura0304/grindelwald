@@ -124,7 +124,6 @@ html {
 }
 
 body {
-  margin: 0;
   color: $color-text;
   font-family: $font-family-main;
   font-size: rem($font-size-base);
@@ -367,7 +366,6 @@ img {
 
   &__menu {
     width: 100%;
-    min-width: 0;
 
     @include mq(md) {
       display: flex;
@@ -389,11 +387,9 @@ img {
   }
 
   &__lead {
-    max-width: 100%;
     padding-bottom: rem(32);
     font-family: $font-family-title;
     font-size: rem(24);
-    overflow-wrap: anywhere;
   }
 
   &__logo {
@@ -421,10 +417,8 @@ img {
   }
 
   &__contact-tel {
-    color: $color-text;
     font-size: rem(22);
     font-weight: bold;
-    text-underline-offset: 4px;
   }
 
   &__link {
@@ -447,12 +441,7 @@ img {
 }
 
 .footer-nav {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
   padding-bottom: rem(40);
-  list-style-type: none;
 
   @include mq(md) {
     display: flex;
@@ -465,18 +454,16 @@ img {
 
   &__item {
     padding: rem(16) 0;
-    border-bottom: 1px solid $color-text;
+    border-bottom: rem(1) solid $color-text;
     text-align: left;
 
     @include mq(md) {
-      padding: 0 0 4px;
+      padding-bottom: rem(4);
     }
   }
 
   &__link {
     display: block;
-    color: $color-text;
-    text-decoration: none;
   }
 }
 
@@ -486,16 +473,13 @@ img {
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: rem(40) 0 0 auto;
+  margin-top: rem(40);
   padding: rem(18) rem(34);
-  color: $color-text;
   background-color: $color-access;
-  border: 2px solid $color-sub;
+  border: rem(2) solid $color-sub;
   border-radius: 100vh;
-  box-shadow: 0 3px 0 $color-footer;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
+  box-shadow: 0 rem(3) 0 $color-footer;
+  font-weight: bold;
   -webkit-tap-highlight-color: transparent;
   transition:
     background-color 0.2s ease,
@@ -530,10 +514,9 @@ img {
     color: $color-sub;
     background-color: transparent;
     border: none;
-    border-bottom: 2px dotted $color-top;
+    border-bottom: rem(2) dotted $color-top;
     border-radius: 0;
     box-shadow: none;
-    font-weight: 700;
 
     &::before {
       content: '←';
@@ -545,7 +528,7 @@ img {
       font-size: 0.85em;
       color: $color-sub;
       background-color: $color-access;
-      border: 1.5px solid $color-top;
+      border: rem(2) solid $color-top;
       border-radius: 50%;
       transition:
         transform 0.2s ease,
@@ -570,18 +553,21 @@ img {
       transform: translateY(1px);
     }
   }
+
+  &--birthday {
+    margin-left: auto;
+    align-self: flex-end;
+  }
 }
 .c-card {
   position: relative;
-  min-width: 0;
-  width: 100%;
-  padding: rem(24);
-  border: 1px solid $color-border;
+  padding: rem(24) rem(24) rem(8);
+  border: rem(2) solid $color-border;
   background-color: $color-bg;
   box-shadow: $shadow-base;
 
   @include mq(md) {
-    padding: rem(48);
+    padding: rem(36);
   }
 
   &::before,
@@ -597,7 +583,7 @@ img {
     top: rem(-60);
     left: rem(-64);
     border-top-color: $color-base;
-    box-shadow: 0 -8px 8px -10px $color-black;
+    box-shadow: 0 rem(-8) rem(8) rem(-10) $color-black;
     transform: rotate(135deg);
   }
 
@@ -605,12 +591,12 @@ img {
     right: rem(-64);
     bottom: rem(-60);
     border-bottom-color: $color-base;
-    box-shadow: 0 8px 8px -10px $color-black;
+    box-shadow: 0 rem(8) rem(8) rem(-10) $color-black;
     transform: rotate(135deg);
   }
 
   &__title {
-    padding: rem(36) 0;
+    padding: rem(8) 0 rem(36);
     text-align: center;
     font-family: $font-family-title;
     font-size: clamp(rem(24), 2vw, rem(28));
@@ -622,8 +608,9 @@ img {
     padding: rem(24) 0;
     overflow: hidden;
     background:
-      linear-gradient($color-sub, $color-sub) top center / 100% 3px no-repeat,
-      linear-gradient($color-sub, $color-sub) bottom center / 100% 3px no-repeat;
+      linear-gradient($color-sub, $color-sub) top center / 100% rem(3) no-repeat,
+      linear-gradient($color-sub, $color-sub) bottom center / 100% rem(3)
+        no-repeat;
   }
 
   &__slider:hover &__slide {
@@ -633,15 +620,11 @@ img {
   &__slide {
     display: flex;
     width: calc(100% * var(--total, 4));
-    margin: 0;
-    padding: 0;
-    list-style: none;
     animation: card-slide 19.5s infinite;
   }
 
   &__item {
     flex: 0 0 calc(100% / var(--total, 4));
-    min-width: 0;
   }
   &__link {
     display: block;
@@ -651,7 +634,7 @@ img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 10px;
+    border-radius: rem(10);
   }
 
   &__name {
@@ -691,11 +674,10 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  row-gap: 4px;
+  row-gap: rem(4);
   width: rem(160);
   height: rem(80);
-  border: 0;
-  border-radius: 100px 100px 0 0;
+  border-radius: rem(100) rem(100) 0 0;
   background: $color-top;
   color: $color-bg;
   font-weight: bold;
@@ -707,11 +689,10 @@ img {
   &__icon {
     font-size: rem(24);
     line-height: 1;
-    font-weight: 300;
+    font-weight: bold;
   }
 
   &__text {
-    margin: 0;
     font-size: rem(12);
     line-height: 1;
   }
@@ -737,9 +718,9 @@ img {
 .c-post {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: rem(20) rem(16);
-  border: 1px solid $color-sub-30;
-  border-radius: 8px;
+  padding: rem(20);
+  border: rem(1) solid $color-sub-30;
+  border-radius: rem(8);
   background-color: $color-bg;
   box-shadow: $shadow-base;
   transition:
@@ -748,18 +729,17 @@ img {
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba($color-sub, 0.16);
+    box-shadow: 0 rem(8) rem(20) rgba($color-sub, 0.16);
   }
 
   &__img {
-    border-radius: 4px;
+    border-radius: rem(4);
   }
 
   &__title {
     position: relative;
-    margin: 0;
     padding: rem(16) 0;
-    border-bottom: 1px solid $color-sub-30;
+    border-bottom: rem(1) solid $color-sub-30;
     font-size: rem(20);
     text-align: center;
   }
@@ -817,7 +797,7 @@ img {
     width: percentage(math.div(250, 330));
     height: rem(320);
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: rem(20);
 
     @include mq(md) {
       width: percentage(math.div(700, 1366));
@@ -829,8 +809,6 @@ img {
     position: relative;
     width: 100%;
     height: 100%;
-    margin: 0;
-    padding: 0;
     list-style: none;
   }
 
@@ -844,15 +822,21 @@ img {
     animation: fadeSlider 15s infinite;
 
     &:nth-child(1) {
-      animation-delay: 0s;
+      z-index: 1;
+      opacity: 1;
+      animation: fadeSliderFirst 15s infinite;
     }
 
     &:nth-child(2) {
-      animation-delay: 5s;
+      z-index: 2;
+      opacity: 0;
+      animation: fadeSliderSecond 15s infinite;
     }
 
     &:nth-child(3) {
-      animation-delay: 10s;
+      z-index: 3;
+      opacity: 0;
+      animation: fadeSliderThird 15s infinite;
     }
   }
 
@@ -869,7 +853,6 @@ img {
     left: 0;
     z-index: 2;
     width: 90%;
-    margin: 0;
 
     @include mq(md) {
       top: 10%;
@@ -884,24 +867,48 @@ img {
   }
 }
 
-@keyframes fadeSlider {
-  0% {
+@keyframes fadeSliderFirst {
+  0%,
+  33.3% {
+    opacity: 1;
+  }
+  33.4%,
+  91.9% {
+    opacity: 0;
+  }
+  92%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSliderSecond {
+  0%,
+  25.3% {
     opacity: 0;
     animation-timing-function: ease-in;
   }
-
-  8% {
+  33.3%,
+  66.6% {
     opacity: 1;
   }
-
-  33% {
-    opacity: 1;
-  }
-
-  41% {
+  66.7%,
+  100% {
     opacity: 0;
   }
+}
 
+@keyframes fadeSliderThird {
+  0%,
+  58.6% {
+    opacity: 0;
+    animation-timing-function: ease-in;
+  }
+  66.6%,
+  92% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
   100% {
     opacity: 0;
   }
@@ -922,7 +929,7 @@ img {
     z-index: -1;
     width: 80%;
     height: rem(280);
-    border-radius: 20px 0 0 20px;
+    border-radius: rem(20) 0 0 rem(20);
     background: url('../image/cake/shortcake.webp') no-repeat center 20% / cover;
     opacity: 0.25;
 
@@ -948,91 +955,6 @@ img {
       margin-bottom: rem(32);
       font-size: rem(36);
     }
-  }
-}
-
-.birthday {
-  position: relative;
-  overflow: hidden;
-  padding-bottom: rem(80);
-  background-color: $color-base;
-
-  &__inner {
-    @include responsive-inner;
-    position: relative;
-    z-index: 1;
-  }
-
-  &__title {
-    @include title-main;
-  }
-
-  &__deco {
-    position: absolute;
-    top: 10%;
-    left: -15%;
-    z-index: 0;
-    width: min(70vw, rem(400));
-    height: auto;
-    opacity: 0.3;
-    animation: rotateCake 60s linear infinite;
-
-    @include mq(md) {
-      width: min(48vw, rem(800));
-    }
-  }
-
-  &__lead {
-    width: min(100%, rem(280));
-    margin: 0 0 rem(20) auto;
-    font-family: $font-family-title;
-    font-size: clamp(rem(20), 6.2vw, rem(24));
-    line-height: 1.5;
-    letter-spacing: #{math.div(5, 1000)}em;
-
-    @include mq(md) {
-      width: rem(400);
-      margin-bottom: rem(32);
-      font-size: rem(36);
-    }
-  }
-
-  &__text-group {
-    display: flex;
-    flex-direction: column;
-    row-gap: rem(24);
-  }
-
-  &__text {
-    width: min(100%, rem(255));
-    margin-left: auto;
-    line-height: 1.7;
-
-    @include mq(md) {
-      width: rem(400);
-    }
-  }
-
-  &__highlight {
-    color: $color-accent;
-    font-size: rem(20);
-    font-weight: bold;
-  }
-
-  &__human-img {
-    @include mq(md) {
-      margin: 0 auto 0;
-    }
-  }
-}
-
-@keyframes rotateCake {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
   }
 }
 
@@ -1149,6 +1071,7 @@ img {
     margin-bottom: rem(20);
     font-family: $font-family-title;
     font-size: rem(24);
+    font-weight: bold;
   }
 
   &__inside-body {
@@ -1161,6 +1084,91 @@ img {
     top: 30%;
     left: 20%;
     margin: 0 auto;
+  }
+}
+
+.birthday {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: rem(80);
+  background-color: $color-base;
+
+  &__inner {
+    @include responsive-inner;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    @include title-main;
+  }
+
+  &__deco {
+    position: absolute;
+    top: 10%;
+    left: -15%;
+    z-index: 0;
+    width: min(70vw, rem(400));
+    height: auto;
+    opacity: 0.3;
+    animation: rotateCake 60s linear infinite;
+
+    @include mq(md) {
+      width: min(48vw, rem(800));
+    }
+  }
+
+  &__lead {
+    width: min(100%, rem(280));
+    margin: 0 0 rem(20) auto;
+    font-family: $font-family-title;
+    font-size: clamp(rem(20), 6.2vw, rem(24));
+    line-height: 1.5;
+    letter-spacing: #{math.div(5, 1000)}em;
+
+    @include mq(md) {
+      width: rem(400);
+      margin-bottom: rem(32);
+      font-size: rem(36);
+    }
+  }
+
+  &__text-group {
+    display: flex;
+    flex-direction: column;
+    row-gap: rem(24);
+  }
+
+  &__text {
+    width: min(100%, rem(255));
+    margin-left: auto;
+    line-height: 1.7;
+
+    @include mq(md) {
+      width: rem(400);
+    }
+  }
+
+  &__highlight {
+    color: $color-accent;
+    font-size: rem(20);
+    font-weight: bold;
+  }
+
+  &__human-img {
+    @include mq(md) {
+      margin: 0 auto 0;
+    }
+  }
+}
+
+@keyframes rotateCake {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
   }
 }
 
@@ -1190,7 +1198,7 @@ img {
     &::before,
     &::after {
       content: '';
-      width: 2px;
+      width: rem(2);
       height: rem(30);
       background-color: $color-text;
     }
@@ -1269,7 +1277,7 @@ img {
     width: rem(200);
     height: rem(200);
     object-fit: cover;
-    border: 1px solid $color-border;
+    border: rem(1) solid $color-border;
     opacity: 0.3;
   }
 }
@@ -1322,7 +1330,6 @@ img {
 
   &__list {
     display: grid;
-    row-gap: 0;
   }
 
   &__row {
@@ -1351,7 +1358,6 @@ img {
     font-weight: normal;
   }
 
-  // ▼ ここだけ追加（リンクであることが分かるようにホバー時の動きを付ける）
   &__link {
     display: inline-block;
     text-decoration: underline;
@@ -1406,12 +1412,10 @@ img {
     display: grid;
     row-gap: rem(24);
     width: 100%;
-    margin: 0;
     padding: rem(80) 0;
 
     @include mq(lg) {
       flex: 1 1 0;
-      min-width: 0;
       padding-block: rem(72);
     }
   }
@@ -1433,16 +1437,10 @@ img {
     white-space: nowrap;
   }
 
-  &__value {
-    width: 100%;
-    text-align: left;
-    overflow-wrap: anywhere;
-  }
-
   &__link {
     display: inline-block;
     margin-top: rem(24);
-    border-bottom: 1px solid $color-accent;
+    border-bottom: rem(1) solid $color-accent;
     color: $color-accent;
   }
 
@@ -1455,7 +1453,6 @@ img {
     @include mq(lg) {
       flex: 0 0 percentage(math.div(350, 868));
       width: auto;
-      margin: 0;
     }
   }
 
@@ -1534,8 +1531,6 @@ img {
     justify-content: center;
     align-items: center;
     column-gap: rem(16);
-    margin: 0;
-    padding: 0;
     list-style: none;
   }
 
@@ -1568,7 +1563,7 @@ img {
 
     &--prev,
     &--next {
-      gap: 0 4px;
+      column-gap: rem(4);
       width: auto;
       padding: rem(12) rem(16);
       line-height: 1;
@@ -1584,8 +1579,8 @@ img {
     }
 
     &--prev::before {
-      border-bottom: 1px solid $color-text;
-      border-left: 1px solid $color-text;
+      border-bottom: rem(1) solid $color-text;
+      border-left: rem(1) solid $color-text;
     }
 
     &--prev:hover::before,
@@ -1594,8 +1589,8 @@ img {
     }
 
     &--next::after {
-      border-top: 1px solid $color-text;
-      border-right: 1px solid $color-text;
+      border-top: rem(1) solid $color-text;
+      border-right: rem(1) solid $color-text;
     }
 
     &--next:hover::after,
@@ -1637,7 +1632,6 @@ img {
   &__reservation {
     width: auto;
     max-width: 100%;
-    margin: 0;
     line-height: 2;
   }
 
@@ -1676,9 +1670,9 @@ img {
     grid-template-columns: rem(64) minmax(0, 1fr);
     gap: rem(16);
     padding: rem(24);
-    border: 1px solid $color-sub-30;
-    border-top: 4px solid $color-accent;
-    border-radius: 8px;
+    border: rem(1) solid $color-sub-30;
+    border-top: rem(4) solid $color-accent;
+    border-radius: rem(8);
     background-color: $color-bg-80;
 
     &:last-child {
@@ -1721,50 +1715,50 @@ img {
   }
 
   &__card {
-    padding: 40px 24px;
+    padding: rem(40) rem(24);
     background-color: $color-bg;
-    border-radius: 12px;
+    border-radius: rem(12);
   }
 
   &__category {
-    font-size: 14px;
-    margin-bottom: 8px;
+    font-size: rem(14);
+    margin-bottom: rem(8);
     opacity: 0.8;
     text-align: center;
   }
 
   &__title {
     color: $color-accent;
-    font-size: 24px;
+    font-size: rem(24);
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: rem(24);
   }
 
   &__img-wrap {
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: rem(24);
   }
 
   &__img {
     max-width: 100%;
     height: auto;
-    border-radius: 8px;
+    border-radius: rem(8);
   }
 
   &__price {
-    font-size: 20px;
+    font-size: rem(20);
     font-weight: bold;
     text-align: center;
-    margin-bottom: 24px;
+    margin-bottom: rem(24);
   }
 
   &__tax {
-    font-size: 14px;
+    font-size: rem(14);
     font-weight: normal;
   }
 
   &__desc {
-    margin-bottom: 60px;
+    margin-bottom: rem(60);
     line-height: 1.8;
     letter-spacing: #{math.div(100, 1000)}em;
   }
@@ -1798,9 +1792,9 @@ img {
     padding-bottom: rem(20);
     margin-bottom: rem(32);
     font-size: rem(20);
-    font-weight: 700;
+    font-weight: bold;
     line-height: 1.5;
-    border-bottom: 1px solid $color-sub-30;
+    border-bottom: rem(1) solid $color-sub-30;
 
     @include mq(md) {
       font-size: rem(24);
@@ -1877,15 +1871,22 @@ img {
     padding-bottom: rem(40);
     color: $color-accent;
     font-family: $font-family-title;
-    font-size: rem(20);
+    font-size: clamp(rem(24), 2vw, rem(28));
     font-weight: bold;
     text-align: center;
+  }
+
+  &__img {
+    margin: 0 auto;
+    display: block;
   }
 
   &__text {
     padding-bottom: rem(40);
     text-align: center;
     line-height: 2;
+
+    @include mq;
   }
 }
 

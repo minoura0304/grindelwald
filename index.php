@@ -6,7 +6,7 @@
             <img
               class="mainvisual__lead-img"
               src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/copy.svg"
-              alt="いつものおやつにお腹いっぱいのしあわせを"
+              alt="いつものおやつに、お腹いっぱいのしあわせを"
               width="212"
               height="150"
             />
@@ -20,6 +20,8 @@
                   alt="赤いテント屋根と木製看板が目印の洋菓子店グリンデルワルトの外観"
                   width="919"
                   height="614"
+                  fetchpriority="high"
+                  decoding="async"
                 />
               </li>
               <li class="mainvisual__slider-item">
@@ -29,6 +31,8 @@
                   alt="ショートケーキやモンブラン、ロールケーキなどが並ぶ店内のショーケース"
                   width="919"
                   height="614"
+                  fetchpriority="low"
+                  decoding="async"
                 />
               </li>
               <li class="mainvisual__slider-item">
@@ -38,6 +42,8 @@
                   alt="木の温もりを感じる落ち着いた雰囲気の喫茶・イートインスペース"
                   width="919"
                   height="614"
+                  fetchpriority="low"
+                  decoding="async"
                 />
               </li>
             </ul>
@@ -58,6 +64,8 @@
             alt=""
             width="800"
             height="600"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </section>
@@ -72,6 +80,7 @@
           $limited_query = new WP_Query( array(
             'post_type'      => 'food',
             'posts_per_page' => 6,
+            'no_found_rows'  => true,
             'tax_query'      => array(
               array(
                 'taxonomy' => 'food_cat',
@@ -94,7 +103,7 @@
                 <li class="c-card__item">
                   <a class="c-card__link" href="<?php the_permalink(); ?>">
                     <?php if ( has_post_thumbnail() ) : ?>
-                      <?php the_post_thumbnail( 'medium_large', array( 'class' => 'c-card__img' ) ); ?>
+                      <?php the_post_thumbnail( 'food-card', array( 'class' => 'c-card__img', 'sizes' => '(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 593px' ) ); ?>
                     <?php else : ?>
                       <img class="c-card__img" src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/logo_color.svg" alt="<?php the_title_attribute(); ?>" />
                     <?php endif; ?>
@@ -107,7 +116,7 @@
                 <li class="c-card__item">
                   <a class="c-card__link" href="<?php the_permalink(); ?>">
                     <?php if ( has_post_thumbnail() ) : ?>
-                      <?php the_post_thumbnail( 'medium_large', array( 'class' => 'c-card__img' ) ); ?>
+                      <?php the_post_thumbnail( 'food-card', array( 'class' => 'c-card__img', 'sizes' => '(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 593px' ) ); ?>
                     <?php else : ?>
                       <img class="c-card__img" src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/logo_color.svg" alt="<?php the_title_attribute(); ?>" />
                     <?php endif; ?>
@@ -154,6 +163,7 @@
           $regular_query = new WP_Query( array(
             'post_type'      => 'food',
             'posts_per_page' => 6,
+            'no_found_rows'  => true,
             'tax_query'      => array(
               array(
                 'taxonomy' => 'food_cat',
@@ -176,7 +186,7 @@
                 <li class="c-card__item">
                   <a class="c-card__link" href="<?php the_permalink(); ?>">
                     <?php if ( has_post_thumbnail() ) : ?>
-                      <?php the_post_thumbnail( 'medium_large', array( 'class' => 'c-card__img' ) ); ?>
+                      <?php the_post_thumbnail( 'food-card', array( 'class' => 'c-card__img', 'sizes' => '(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 593px' ) ); ?>
                     <?php else : ?>
                       <img class="c-card__img" src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/logo_color.svg" alt="<?php the_title_attribute(); ?>" />
                     <?php endif; ?>
@@ -189,7 +199,7 @@
                 <li class="c-card__item">
                   <a class="c-card__link" href="<?php the_permalink(); ?>">
                     <?php if ( has_post_thumbnail() ) : ?>
-                      <?php the_post_thumbnail( 'medium_large', array( 'class' => 'c-card__img' ) ); ?>
+                      <?php the_post_thumbnail( 'food-card', array( 'class' => 'c-card__img', 'sizes' => '(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 593px' ) ); ?>
                     <?php else : ?>
                       <img class="c-card__img" src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/logo_color.svg" alt="<?php the_title_attribute(); ?>" />
                     <?php endif; ?>
@@ -245,6 +255,8 @@
         alt=""
         width="800"
         height="600"
+        loading="lazy"
+        decoding="async"
       />
     </div>
   </div>
@@ -274,7 +286,7 @@
                 >にお願い<br class="u-pc-only"/>いたします。
               </p>
             </div>
-            <a class="c-btn" href="<?php echo esc_url( home_url( '/birthday/' ) ); ?>">ご予約について→</a>
+            <a class="c-btn c-btn--birthday" href="<?php echo esc_url( home_url( '/birthday/' ) ); ?>">ご予約について→</a>
           </div>
           <img
             class="c-human-img birthday__human-img"
@@ -282,6 +294,8 @@
             alt=""
             width="800"
             height="600"
+            loading="lazy"
+            decoding="async"
           />
         </div>
       </section>
@@ -296,10 +310,12 @@
           >
             <img
               class="instagram__icon"
-              src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/Instagram_Glyph_Gradient.svg"
+              src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/Instagram_Glyph_Gradient_480.svg"
               alt=""
               width="150"
               height="150"
+              loading="lazy"
+              decoding="async"
             />
             <p class="instagram__id">＠grindelwald2563</p>
           </a>
@@ -313,6 +329,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -320,6 +338,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -327,6 +347,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -334,6 +356,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -341,6 +365,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -348,6 +374,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -355,6 +383,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -362,6 +392,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -372,6 +404,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -379,6 +413,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -386,6 +422,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -393,6 +431,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -400,6 +440,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -407,6 +449,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -414,6 +458,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
               <img
                 class="instagram__gallery-img"
@@ -421,6 +467,8 @@
                 alt="インスタグラム画像"
                 width="200"
                 height="200"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -504,5 +552,5 @@
         </div>
       </section>
 <?php get_template_part('template-parts/btn-top'); ?>    </main>
-    </main>
+
 <?php get_footer(); ?>

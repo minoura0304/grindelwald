@@ -32,7 +32,6 @@
                 class="footer__link-img"
                 src="<?php echo esc_url( get_template_directory_uri() ); ?>/image/Instagram_Glyph_Black.svg"
                 alt="インスタグラム"
-                target="_blank"
                 width="150"
                 height="150"
             /></a>

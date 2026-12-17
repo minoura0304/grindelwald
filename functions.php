@@ -1,33 +1,39 @@
 <?php
-function grindelwald_enqueue_scripts() {
-  wp_enqueue_style(
-    'destyle',
-    get_template_directory_uri() . '/css/destyle.min.css',
-    array(),
-    filemtime( get_template_directory() . '/css/destyle.min.css' )
-  );
+function grindelwald_add_image_sizes() {
+  add_image_size( 'food-card', 640, 0, false );
+}
+add_action( 'after_setup_theme', 'grindelwald_add_image_sizes' );
 
-  wp_enqueue_style(
-    'fontawesome',
-    get_template_directory_uri() . '/css/vendor/fontawesome.min.css',
-    array(),
-    filemtime( get_template_directory() . '/css/vendor/fontawesome.min.css' )
-  );
+function grindelwald_enqueue_scripts() {
+  $theme_dir = get_template_directory();
+  $theme_uri = get_template_directory_uri();
+
+  $destyle_path = $theme_dir . '/css/destyle.min.css';
+  $style_path   = $theme_dir . '/css/style.min.css';
+  $script_path  = $theme_dir . '/js/main.js';
+
+  wp_register_style( 'destyle', false, array(), filemtime( $destyle_path ) );
+  wp_enqueue_style( 'destyle' );
+
+  $destyle_css = file_get_contents( $destyle_path );
+  if ( false !== $destyle_css ) {
+    wp_add_inline_style( 'destyle', $destyle_css );
+  }
 
   wp_enqueue_style(
     'grindelwald-style',
-    get_template_directory_uri() . '/css/style.css',
+    $theme_uri . '/css/style.min.css',
     array( 'destyle' ),
-    filemtime( get_template_directory() . '/css/style.css' )
+    filemtime( $style_path )
   );
 
   wp_enqueue_script(
     'grindelwald-script',
-    get_template_directory_uri() . '/js/main.js',
+    $theme_uri . '/js/main.js',
     array(),
-    filemtime( get_template_directory() . '/js/main.js' ),
+    filemtime( $script_path ),
     array(
-      'in_footer' => false,
+      'in_footer' => true,
       'strategy'  => 'defer',
     )
   );
@@ -315,11 +321,3 @@ add_action( 'wp_footer', function() {
   </script>
   <?php
 });
-
-// FontAwesomeのCSSを非同期読み込みにしてレンダリングブロックを解除
-add_filter( 'style_loader_tag', function( $html, $handle ) {
-    if ( $handle === 'fontawesome' ) {
-        return str_replace( "media='all'", "media='print' onload=\"this.media='all'\"", $html );
-    }
-    return $html;
-}, 10, 2 );

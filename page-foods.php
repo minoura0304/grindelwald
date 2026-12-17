@@ -104,5 +104,5 @@
         </div>
       </section>
 <?php get_template_part('template-parts/btn-top'); ?>    </main>
-    </main>
+
 <?php get_footer(); ?>
