@@ -5,9 +5,9 @@
     <div class="food-single__inner">
       <?php while ( have_posts() ) : the_post(); ?>
         <?php
-          $price = get_post_meta( get_the_ID(), '_food_price', true );
-          $desc  = get_post_meta( get_the_ID(), '_food_desc', true );
-          $terms = get_the_terms( get_the_ID(), 'food_cat' );
+          $price_terms = get_the_terms( get_the_ID(), 'food_price' );
+          $desc        = get_post_meta( get_the_ID(), '_food_desc', true );
+          $terms       = get_the_terms( get_the_ID(), 'food_cat' );
         ?>
 
         <article class="food-single__card">
@@ -25,9 +25,9 @@
             </div>
           <?php endif; ?>
 
-          <?php if ( $price !== '' ) : ?>
+          <?php if ( ! empty( $price_terms ) && ! is_wp_error( $price_terms ) ) : ?>
             <p class="food-single__price">
-              <?php echo esc_html( number_format( (int)$price ) ); ?>円<span class="food-single__tax">（税込）</span>
+              <?php echo esc_html( number_format( (int) $price_terms[0]->name ) ); ?>円<span class="food-single__tax">（税込）</span>
             </p>
           <?php endif; ?>
 
