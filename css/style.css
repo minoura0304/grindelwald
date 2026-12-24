@@ -1469,6 +1469,7 @@ img {
 }
 .food__pagination {
   margin-top: 2.5rem;
+  margin-bottom: 3rem;
 }
 .food__pagination-list {
   display: flex;
@@ -1504,7 +1505,11 @@ img {
   -moz-column-gap: 0.25rem;
        column-gap: 0.25rem;
   width: auto;
-  padding: 0.75rem 1rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background-color: transparent;
   line-height: 1;
 }
 .food__pagination-link--prev::before, .food__pagination-link--next::after {

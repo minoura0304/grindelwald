@@ -1,0 +1,113 @@
+@use 'sass:math';
+@use 'sass:map';
+
+@font-face {
+  font-family: 'Kiwi Maru';
+  src: url('../font/KiwiMaru-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+$font-size-base: 16;
+
+@function rem($px-value) {
+  @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+// --- Variables ---
+
+// Colors
+$color-text: #044a3b;
+$color-base: #fff8e8;
+$color-accent: #ba0e27;
+$color-top: #dba351;
+$color-sub: #734622;
+$color-footer: #fcde86;
+$color-black: #000;
+$color-border: #ddd;
+$color-bg: #fffdf8;
+$color-access: #feedbb;
+
+$color-bg-80: rgba($color-bg, 0.8);
+$color-sub-30: rgba($color-sub, 0.3);
+
+// Shadows
+$shadow-base: 0 4px 12px rgba($color-sub, 0.1);
+
+/* 管理画面全体の背景 */
+body.wp-admin {
+  background: $color-bg !important;
+}
+
+/*左メニュー・上部バー */
+#adminmenu,
+#adminmenu .wp-submenu,
+#adminmenuback,
+#adminmenuwrap,
+#wpadminbar {
+  background: $color-text !important;
+}
+
+#adminmenu a,
+#adminmenu div.wp-menu-image::before,
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label {
+  color: $color-bg !important;
+}
+
+/* ホバー時・選択中 */
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li a:hover,
+#adminmenu .wp-submenu a:hover {
+  background: $color-footer !important;
+  color: $color-accent !important;
+}
+
+// 選択中・ホバー時の左のアイコン（マーク）の色
+#adminmenu li.current a.menu-top div.wp-menu-image::before,
+#adminmenu
+  li.wp-has-current-submenu
+  a.wp-has-current-submenu
+  div.wp-menu-image::before,
+#adminmenu li a:hover div.wp-menu-image::before,
+#adminmenu li.opensub > a.menu-top div.wp-menu-image::before {
+  color: $color-accent !important;
+}
+
+/*メインのボタン */
+.wp-core-ui .button-primary {
+  background: $color-accent !important;
+  border-color: darken($color-accent, 10%) !important;
+  color: #fff !important;
+  border-radius: 20px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+/*入力ボックス・一覧テーブル */
+.postbox,
+.wp-list-table {
+  border: rem(1) solid $color-sub-30 !important;
+  border-radius: rem(12) !important;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
+}
+
+.postbox .hndle,
+.postbox .postbox-header {
+  background: $color-bg !important;
+  border-bottom: 1px solid $color-sub-30 !important;
+  color: $color-text !important;
+}
+
+// 管理画面のサムネイルの角丸
+.wp-list-table .column-thumbnail img,
+.postbox img {
+  border-radius: rem(12) !important;
+}

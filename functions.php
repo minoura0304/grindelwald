@@ -623,7 +623,7 @@ add_filter( 'manage_food_posts_columns', 'add_food_admin_columns' );
 function show_food_admin_column_content( $column_name, $post_id ) {
   if ( $column_name === 'food_thumb' ) {
     if ( has_post_thumbnail( $post_id ) ) {
-      echo get_the_post_thumbnail( $post_id, array( 60, 60 ), array( 'style' => 'width:60px; height:60px; object-fit:cover; border-radius:4px;' ) );
+      echo get_the_post_thumbnail( $post_id, array( 60, 60 ), array( 'style' => 'width:60px; height:60px; object-fit:cover; border-radius:12px;' ) );
     } else {
       echo '<span style="color:#aaa;">なし</span>';
     }
@@ -657,3 +657,16 @@ function show_food_admin_column_content( $column_name, $post_id ) {
   }
 }
 add_action( 'manage_food_posts_custom_column', 'show_food_admin_column_content', 10, 2 );
+
+// 管理画面用のCSSを読み込む
+add_action( 'admin_enqueue_scripts', function() {
+  $admin_css_path = get_template_directory() . '/css/admin.min.css';
+  if ( file_exists( $admin_css_path ) ) {
+    wp_enqueue_style(
+      'grindelwald-admin-style',
+      get_template_directory_uri() . '/css/admin.min.css',
+      array(),
+      filemtime( $admin_css_path )
+    );
+  }
+} );

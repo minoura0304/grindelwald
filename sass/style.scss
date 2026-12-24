@@ -1524,6 +1524,7 @@ img {
 
   &__pagination {
     margin-top: rem(40);
+    margin-bottom: rem(48); // 追加：下の「一覧へ」ボタンとの余白を広げる
   }
 
   &__pagination-list {
@@ -1565,7 +1566,11 @@ img {
     &--next {
       column-gap: rem(4);
       width: auto;
-      padding: rem(12) rem(16);
+      padding: rem(8) rem(12); // 少しコンパクトに
+      border: none; // 変更：枠線を消す
+      border-bottom: 1px solid currentColor; // 追加：テキストと同じ色の下線を引く
+      border-radius: 0;
+      background-color: transparent; // 変更：背景色を透明にする
       line-height: 1;
     }
 
