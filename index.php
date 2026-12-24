@@ -11,6 +11,7 @@
               height="150"
             />
           </h1>
+                  </div>
           <div class="mainvisual__slider">
             <ul class="mainvisual__slider-list">
               <li class="mainvisual__slider-item">
@@ -48,7 +49,6 @@
               </li>
             </ul>
           </div>
-        </div>
       </section>
       <section class="about">
         <div class="about__inner">

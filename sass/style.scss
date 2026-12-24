@@ -764,6 +764,7 @@ img {
 
 .mainvisual {
   position: relative;
+  overflow-x: clip;
   z-index: 1;
   padding: rem(220) 0 0;
   background-color: $color-base;
@@ -774,13 +775,16 @@ img {
 
   &::after {
     @include fruit-deco('../image/fruits/peach.webp');
-    left: rem(-12);
+    left: rem(-60);
     bottom: rem(20);
     width: percentage(math.div(360, 696));
     height: percentage(math.div(360, 696));
     aspect-ratio: auto;
-  }
 
+    @include mq(md) {
+      left: rem(-120);
+    }
+  }
   &__inner {
     @include responsive-inner;
     position: relative;
@@ -789,20 +793,35 @@ img {
 
   &__slider {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: rem(120);
+    right: rem(-40);
     z-index: 1;
-    width: percentage(math.div(250, 330));
-    height: rem(320);
+    width: percentage(math.div(280, 330));
+    height: rem(340);
     overflow: hidden;
-    border-radius: rem(20);
+    border-radius: 60% 40% 45% 55% / 55% 45% 55% 45%;
+    box-sizing: border-box;
 
     @include mq(md) {
-      width: percentage(math.div(700, 1366));
-      height: rem(560);
+      right: rem(-80);
+      width: percentage(math.div(820, 1366));
+      height: rem(640);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      z-index: 10;
+      pointer-events: none;
+      border-radius: inherit;
+      border: 4px solid $color-base;
+      box-shadow:
+        0 0 0 4px #fff8e8,
+        inset 0 0 rem(16) rem(10) #fff8e8,
+        inset 0 0 rem(40) rem(22) #fff8e8;
     }
   }
-
   &__slider-list {
     position: relative;
     width: 100%;
