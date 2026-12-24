@@ -40,7 +40,7 @@ body.wp-admin {
   background: $color-bg !important;
 }
 
-/*左メニュー・上部バー */
+/* 左メニュー・上部バー（通常時） */
 #adminmenu,
 #adminmenu .wp-submenu,
 #adminmenuback,
@@ -50,30 +50,33 @@ body.wp-admin {
 }
 
 #adminmenu a,
-#adminmenu div.wp-menu-image::before,
 #wpadminbar a.ab-item,
 #wpadminbar > #wp-toolbar span.ab-label {
   color: $color-bg !important;
 }
 
-/* ホバー時・選択中 */
-#adminmenu li.current a.menu-top,
-#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
-#adminmenu li a:hover,
-#adminmenu .wp-submenu a:hover {
-  background: $color-footer !important;
-  color: $color-accent !important;
+#adminmenu
+  li:not(.current):not(.wp-has-current-submenu):not(.opensub):not(:hover)
+  div.wp-menu-image::before {
+  color: $color-bg !important;
 }
 
-// 選択中・ホバー時の左のアイコン（マーク）の色
-#adminmenu li.current a.menu-top div.wp-menu-image::before,
-#adminmenu
-  li.wp-has-current-submenu
-  a.wp-has-current-submenu
-  div.wp-menu-image::before,
-#adminmenu li a:hover div.wp-menu-image::before,
-#adminmenu li.opensub > a.menu-top div.wp-menu-image::before {
-  color: $color-accent !important;
+/* ホバー時・選択中（背景・文字・左アイコン） */
+#adminmenu {
+  li:is(.current, .wp-has-current-submenu, .opensub, :hover) > a.menu-top,
+  .wp-submenu a:hover {
+    background: $color-footer !important;
+    color: $color-accent !important;
+  }
+
+  li:is(.current, .wp-has-current-submenu, .opensub, :hover)
+    a.menu-top
+    div.wp-menu-image::before,
+  li:is(.current, .wp-has-current-submenu, .opensub, :hover)
+    a.menu-top
+    div.wp-menu-image {
+    color: $color-accent !important;
+  }
 }
 
 /*メインのボタン */
@@ -104,10 +107,4 @@ body.wp-admin {
   background: $color-bg !important;
   border-bottom: 1px solid $color-sub-30 !important;
   color: $color-text !important;
-}
-
-// 管理画面のサムネイルの角丸
-.wp-list-table .column-thumbnail img,
-.postbox img {
-  border-radius: rem(12) !important;
 }

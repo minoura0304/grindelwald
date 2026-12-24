@@ -11,7 +11,7 @@ body.wp-admin {
   background: #fffdf8 !important;
 }
 
-/*左メニュー・上部バー */
+/* 左メニュー・上部バー（通常時） */
 #adminmenu,
 #adminmenu .wp-submenu,
 #adminmenuback,
@@ -21,25 +21,23 @@ body.wp-admin {
 }
 
 #adminmenu a,
-#adminmenu div.wp-menu-image::before,
 #wpadminbar a.ab-item,
 #wpadminbar > #wp-toolbar span.ab-label {
   color: #fffdf8 !important;
 }
 
-/* ホバー時・選択中 */
-#adminmenu li.current a.menu-top,
-#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
-#adminmenu li a:hover,
+#adminmenu li:not(.current):not(.wp-has-current-submenu):not(.opensub):not(:hover) div.wp-menu-image::before {
+  color: #fffdf8 !important;
+}
+
+/* ホバー時・選択中（背景・文字・左アイコン） */
+#adminmenu li:is(.current, .wp-has-current-submenu, .opensub, :hover) > a.menu-top,
 #adminmenu .wp-submenu a:hover {
   background: #fcde86 !important;
   color: #ba0e27 !important;
 }
-
-#adminmenu li.current a.menu-top div.wp-menu-image::before,
-#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu div.wp-menu-image::before,
-#adminmenu li a:hover div.wp-menu-image::before,
-#adminmenu li.opensub > a.menu-top div.wp-menu-image::before {
+#adminmenu li:is(.current, .wp-has-current-submenu, .opensub, :hover) a.menu-top div.wp-menu-image::before,
+#adminmenu li:is(.current, .wp-has-current-submenu, .opensub, :hover) a.menu-top div.wp-menu-image {
   color: #ba0e27 !important;
 }
 
@@ -70,9 +68,4 @@ body.wp-admin {
   background: #fffdf8 !important;
   border-bottom: 1px solid rgba(115, 70, 34, 0.3) !important;
   color: #044a3b !important;
-}
-
-.wp-list-table .column-thumbnail img,
-.postbox img {
-  border-radius: 0.75rem !important;
 }/*# sourceMappingURL=admin.css.map */
