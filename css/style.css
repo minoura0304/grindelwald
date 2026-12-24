@@ -58,9 +58,9 @@ img {
   margin: 0 auto;
   padding: 1.25rem 1.75rem;
   background-color: rgba(255, 253, 248, 0.9);
-  border-bottom: 1px solid rgba(115, 70, 34, 0.3);
+  border-bottom: 1px solid rgba(162, 110, 32, 0.3);
   border-radius: 16px 16px 0 0;
-  box-shadow: 0 4px 12px rgba(115, 70, 34, 0.1);
+  box-shadow: 0 4px 12px rgba(162, 110, 32, 0.1);
   transition: transform 0.3s ease;
 }
 .header__logo {
@@ -281,7 +281,7 @@ img {
   gap: 0.5rem;
   margin-bottom: 1.5rem;
   padding-left: 1rem;
-  border-left: 3px solid #734622;
+  border-left: 3px solid #a26e20;
 }
 .footer__contact-tel {
   font-size: 1.375rem;
@@ -340,7 +340,7 @@ img {
   margin-top: 2.5rem;
   padding: 1.125rem 2.125rem;
   background-color: #feedbb;
-  border: 0.125rem solid #734622;
+  border: 0.125rem solid #a26e20;
   border-radius: 100vh;
   box-shadow: 0 0.1875rem 0 #fcde86;
   font-weight: bold;
@@ -367,10 +367,9 @@ img {
   align-items: center;
   gap: 0.5rem;
   padding: 0.625rem 1rem;
-  color: #734622;
   background-color: transparent;
   border: none;
-  border-bottom: 0.125rem dotted #dba351;
+  border-bottom: 0.125rem dotted #a26e20;
   border-radius: 0;
   box-shadow: none;
 }
@@ -382,9 +381,8 @@ img {
   width: 1.625rem;
   height: 1.625rem;
   font-size: 0.85em;
-  color: #734622;
   background-color: #feedbb;
-  border: 0.125rem solid #dba351;
+  border: 0.0625rem solid #a26e20;
   border-radius: 50%;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
@@ -413,7 +411,7 @@ img {
   padding: 1.5rem 1.5rem 0.5rem;
   border: 0.125rem solid #ddd;
   background-color: #fffdf8;
-  box-shadow: 0 4px 12px rgba(115, 70, 34, 0.1);
+  box-shadow: 0 4px 12px rgba(162, 110, 32, 0.1);
 }
 @media (width >= 768px) {
   .c-card {
@@ -452,7 +450,7 @@ img {
   margin: 0 auto;
   padding: 1.5rem 0;
   overflow: hidden;
-  background: linear-gradient(#734622, #734622) top center/100% 0.1875rem no-repeat, linear-gradient(#734622, #734622) bottom center/100% 0.1875rem no-repeat;
+  background: linear-gradient(#a26e20, #a26e20) top center/100% 0.1875rem no-repeat, linear-gradient(#a26e20, #a26e20) bottom center/100% 0.1875rem no-repeat;
 }
 .c-card__slider:hover .c-card__slide {
   animation-play-state: paused;
@@ -472,6 +470,7 @@ img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 3/2;
   border-radius: 0.625rem;
 }
 .c-card__name {
@@ -507,7 +506,7 @@ img {
   width: 10rem;
   height: 5rem;
   border-radius: 6.25rem 6.25rem 0 0;
-  background: #dba351;
+  background: #a26e20;
   color: #fffdf8;
   font-weight: bold;
   letter-spacing: 0.003em;
@@ -546,15 +545,15 @@ img {
   display: grid;
   grid-template-rows: auto 1fr auto;
   padding: 1.25rem;
-  border: 0.0625rem solid rgba(115, 70, 34, 0.3);
+  border: 0.0625rem solid rgba(162, 110, 32, 0.3);
   border-radius: 0.5rem;
   background-color: #fffdf8;
-  box-shadow: 0 4px 12px rgba(115, 70, 34, 0.1);
+  box-shadow: 0 4px 12px rgba(162, 110, 32, 0.1);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .c-post:hover {
   transform: translateY(-4px);
-  box-shadow: 0 0.5rem 1.25rem rgba(115, 70, 34, 0.16);
+  box-shadow: 0 0.5rem 1.25rem rgba(162, 110, 32, 0.16);
 }
 .c-post__img {
   border-radius: 0.25rem;
@@ -562,7 +561,7 @@ img {
 .c-post__title {
   position: relative;
   padding: 1rem 0;
-  border-bottom: 0.0625rem solid rgba(115, 70, 34, 0.3);
+  border-bottom: 0.0625rem solid rgba(162, 110, 32, 0.3);
   font-size: 1.25rem;
   text-align: center;
 }
@@ -1247,7 +1246,7 @@ img {
   top: 0;
   right: 1.5rem;
   left: 1.5rem;
-  border-top: 1px solid rgba(115, 70, 34, 0.3);
+  border-top: 1px solid rgba(162, 110, 32, 0.3);
 }
 @media (width >= 768px) {
   .information__row {
@@ -1346,7 +1345,7 @@ img {
 }
 .access__name, .access__value {
   padding-top: 0.5rem;
-  border-bottom: 1px dashed rgba(115, 70, 34, 0.3);
+  border-bottom: 1px dashed rgba(162, 110, 32, 0.3);
   min-width: 0;
   margin: 0;
 }
@@ -1485,7 +1484,7 @@ img {
   align-items: center;
   width: 2em;
   height: 2em;
-  border: 1px solid rgba(115, 70, 34, 0.3);
+  border: 1px solid rgba(162, 110, 32, 0.3);
   border-radius: 25px;
   background-color: #fffdf8;
   color: #044a3b;
@@ -1613,13 +1612,13 @@ img {
   grid-template-columns: 4rem minmax(0, 1fr);
   gap: 1rem;
   padding: 1.5rem;
-  border: 0.0625rem solid rgba(115, 70, 34, 0.3);
+  border: 0.0625rem solid rgba(162, 110, 32, 0.3);
   border-top: 0.25rem solid #ba0e27;
   border-radius: 0.5rem;
   background-color: rgba(255, 253, 248, 0.8);
 }
 .birthday-page__list:last-child {
-  border-top-color: #734622;
+  border-top-color: #a26e20;
 }
 .birthday-page__size {
   grid-column: 1/-1;
@@ -1629,7 +1628,7 @@ img {
 }
 .birthday-page__cm, .birthday-page__price {
   padding-top: 0.5rem;
-  border-bottom: 1px dashed rgba(115, 70, 34, 0.3);
+  border-bottom: 1px dashed rgba(162, 110, 32, 0.3);
 }
 .birthday-page__cm {
   font-weight: normal;
@@ -1733,7 +1732,7 @@ img {
   font-size: 1.25rem;
   font-weight: bold;
   line-height: 1.5;
-  border-bottom: 0.0625rem solid rgba(115, 70, 34, 0.3);
+  border-bottom: 0.0625rem solid rgba(162, 110, 32, 0.3);
 }
 @media (width >= 768px) {
   .info-single__title {

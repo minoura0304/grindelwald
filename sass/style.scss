@@ -21,8 +21,7 @@ $font-size-base: 16;
 $color-text: #044a3b;
 $color-base: #fff8e8;
 $color-accent: #ba0e27;
-$color-top: #dba351;
-$color-sub: #734622;
+$color-sub: #a26e20;
 $color-footer: #fcde86;
 $color-black: #000;
 $color-border: #ddd;
@@ -511,10 +510,9 @@ img {
     align-items: center;
     gap: rem(8);
     padding: rem(10) rem(16);
-    color: $color-sub;
     background-color: transparent;
     border: none;
-    border-bottom: rem(2) dotted $color-top;
+    border-bottom: rem(2) dotted $color-sub;
     border-radius: 0;
     box-shadow: none;
 
@@ -526,9 +524,8 @@ img {
       width: rem(26);
       height: rem(26);
       font-size: 0.85em;
-      color: $color-sub;
       background-color: $color-access;
-      border: rem(2) solid $color-top;
+      border: rem(1) solid $color-sub;
       border-radius: 50%;
       transition:
         transform 0.2s ease,
@@ -634,6 +631,7 @@ img {
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 3 / 2;
     border-radius: rem(10);
   }
 
@@ -678,7 +676,7 @@ img {
   width: rem(160);
   height: rem(80);
   border-radius: rem(100) rem(100) 0 0;
-  background: $color-top;
+  background: $color-sub;
   color: $color-bg;
   font-weight: bold;
   letter-spacing: #{math.div(3, 1000)}em;

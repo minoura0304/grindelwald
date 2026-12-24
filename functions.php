@@ -158,7 +158,7 @@ function render_food_custom_fields( $post ) {
       <p style="font-weight: bold; margin: 0 0 8px;">画像</p>
       <div id="food-img-preview" style="margin-bottom: 8px;">
         <?php if ( $thumb_url ) : ?>
-          <img src="<?php echo esc_url( $thumb_url ); ?>" style="max-width: 240px; height: auto; border: 1px solid #ddd; border-radius: 4px;">
+          <img src="<?php echo esc_url( $thumb_url ); ?>" style="max-width: 240px; height: auto; border: 1px solid #ddd; border-radius: 12px;">
         <?php else : ?>
           <span style="color: #888; font-size: 13px;">画像が設定されていません</span>
         <?php endif; ?>
@@ -168,26 +168,42 @@ function render_food_custom_fields( $post ) {
       <button type="button" class="button" id="food-img-remove-btn" style="margin-left: 6px; <?php echo $thumb_url ? '' : 'display:none;'; ?>">削除</button>
     </div>
 
-    <!-- 2. 値段（ラジオボタン・安い順） -->
+    <!-- 2. 値段（ラジオボタン・安い順 ＋ その場で新規追加） -->
     <div>
       <p style="font-weight: bold; margin: 0 0 8px;">値段</p>
-      <?php if ( ! is_wp_error( $price_terms ) && ! empty( $price_terms ) ) : ?>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px 16px;">
+      <div id="food-price-list" style="display: flex; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 12px;">
+        <?php if ( ! is_wp_error( $price_terms ) && ! empty( $price_terms ) ) : ?>
           <?php foreach ( $price_terms as $term ) : ?>
             <label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
               <input
                 type="radio"
-                name="tax_input[food_price][]"
+                name="food_price_id"
                 value="<?php echo esc_attr( $term->term_id ); ?>"
                 <?php checked( $selected_price, $term->term_id ); ?>
               />
               <span><?php echo esc_html( number_format( (int) $term->name ) ); ?>円</span>
             </label>
           <?php endforeach; ?>
-        </div>
-      <?php else : ?>
-        <p style="color: #888; margin: 0;">価格が登録されていません。「価格一覧」から追加してください。</p>
-      <?php endif; ?>
+        <?php else : ?>
+          <p id="food-price-empty" style="color: #888; margin: 0;">価格が登録されていません。下から追加してください。</p>
+        <?php endif; ?>
+      </div>
+
+      <!-- その場でラジオボタンを追加する入力欄 -->
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed #ddd;">
+        <span style="font-size: 13px; color: #555;">新しい値段：</span>
+        <input
+          type="text"
+          id="new_food_price_input"
+          name="new_food_price"
+          inputmode="numeric"
+          placeholder="例：650"
+          style="width: 100px;"
+        />
+        <span style="font-size: 13px;">円</span>
+        <button type="button" class="button" id="food-price-add-btn">追加</button>
+        <span id="food-price-msg" style="font-size: 12px; color: #ba0e27;"></span>
+      </div>
     </div>
 
     <!-- 3. 説明 -->
@@ -230,11 +246,11 @@ function render_food_custom_fields( $post ) {
     <!-- 6. 下書きに保存 / 公開・更新ボタン -->
     <div style="padding-top: 12px; border-top: 1px solid #eee; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
       <?php if ( $is_published ) : ?>
-        <button type="submit" name="save" id="food-custom-submit-btn" class="button button-primary button-large">更新する</button>
+        <input type="submit" name="save" id="food-custom-submit-btn" class="button button-primary button-large" value="更新する" />
       <?php else : ?>
-        <button type="submit" name="publish" id="food-custom-submit-btn" class="button button-primary button-large">公開する</button>
+        <input type="submit" name="publish" id="food-custom-submit-btn" class="button button-primary button-large" value="公開する" />
       <?php endif; ?>
-      <button type="submit" name="save_as_draft" value="1" class="button button-large">下書きに保存</button>
+      <input type="submit" name="save_as_draft" id="food-custom-draft-btn" class="button button-large" value="下書きに保存" />
     </div>
 
   </div>
@@ -247,7 +263,7 @@ function render_food_custom_fields( $post ) {
       frame.on('select', function(){
         var attachment = frame.state().get('selection').first().toJSON();
         $('#food_thumbnail_id').val(attachment.id);
-        $('#food-img-preview').html('<img src="' + attachment.url + '" style="max-width: 240px; height: auto; border: 1px solid #ddd; border-radius: 4px;">');
+        $('#food-img-preview').html('<img src="' + attachment.url + '" style="max-width: 240px; height: auto; border: 1px solid #ddd; border-radius: 12px;">');
         $('#food-img-remove-btn').show();
       });
       frame.open();
@@ -258,20 +274,67 @@ function render_food_custom_fields( $post ) {
       $('#food-img-preview').html('<span style="color: #888; font-size: 13px;">画像が設定されていません</span>');
       $(this).hide();
     });
+
+    // 新しい値段を半角数字のみに制限
+    $('#new_food_price_input').on('input', function(){
+      this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+    // 「追加」ボタンでその場にラジオボタンを追加＆選択
+    $('#food-price-add-btn').on('click', function(){
+      var price = $('#new_food_price_input').val().trim();
+      var $msg  = $('#food-price-msg');
+      if (!price) {
+        $msg.css('color', '#ba0e27').text('数字を入力してください');
+        return;
+      }
+      $msg.css('color', '#555').text('追加中...');
+
+      $.post(ajaxurl, {
+        action: 'add_food_price_ajax',
+        price: price,
+        nonce: '<?php echo wp_create_nonce( "add_food_price_nonce" ); ?>'
+      }, function(res){
+        if (res.success) {
+          $('#food-price-empty').remove();
+          var termId = res.data.term_id;
+          var label  = res.data.label;
+
+          var $existing = $('#food-price-list input[value="' + termId + '"]');
+          if ($existing.length) {
+            $existing.prop('checked', true);
+          } else {
+            var html = '<label style="cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">'
+                     + '<input type="radio" name="food_price_id" value="' + termId + '" checked />'
+                     + '<span>' + label + '</span>'
+                     + '</label>';
+            $('#food-price-list').append(html);
+          }
+          $('#new_food_price_input').val('');
+          $msg.css('color', '#044a3b').text('追加しました！');
+        } else {
+          $msg.css('color', '#ba0e27').text(res.data || '追加に失敗しました');
+        }
+      });
+    });
   });
   </script>
   <?php
 }
 
-// 「下書きに保存」ボタンが押されたときにステータスを draft に変更する
+// 「下書きに保存」か「公開する」かでステータスを確実に切り替える
 add_filter( 'wp_insert_post_data', function( $data, $postarr ) {
-  if ( isset( $data['post_type'] ) && $data['post_type'] === 'food' && isset( $_POST['save_as_draft'] ) ) {
-    $data['post_status'] = 'draft';
+  if ( isset( $data['post_type'] ) && $data['post_type'] === 'food' ) {
+    if ( isset( $_POST['save_as_draft'] ) ) {
+      $data['post_status'] = 'draft';
+    } elseif ( isset( $_POST['publish'] ) ) {
+      $data['post_status'] = 'publish';
+    }
   }
   return $data;
 }, 10, 2 );
 
-// 保存処理（説明文・売り切れフラグ）
+// 保存処理（説明文・売り切れフラグ・価格を確実に保存）
 function save_food_custom_data( $post_id ) {
   if ( ! isset( $_POST['food_custom_nonce'] ) || ! wp_verify_nonce( $_POST['food_custom_nonce'], 'save_food_custom_data' ) ) {
     return;
@@ -284,6 +347,26 @@ function save_food_custom_data( $post_id ) {
   }
   $sold_out = isset( $_POST['food_sold_out'] ) ? '1' : '0';
   update_post_meta( $post_id, '_food_sold_out', $sold_out );
+
+  // 新しい値段の入力欄に数字が入ったまま保存された場合は、それを追加してセット
+  if ( ! empty( $_POST['new_food_price'] ) ) {
+    $new_price = preg_replace( '/[^0-9]/', '', $_POST['new_food_price'] );
+    if ( $new_price !== '' ) {
+      $term = term_exists( $new_price, 'food_price' );
+      if ( ! $term ) {
+        $term = wp_insert_term( $new_price, 'food_price' );
+      }
+      if ( ! is_wp_error( $term ) && isset( $term['term_id'] ) ) {
+        wp_set_object_terms( $post_id, (int) $term['term_id'], 'food_price', false );
+        return;
+      }
+    }
+  }
+
+  // ラジオボタンで選ばれている値段を確実に保存
+  if ( isset( $_POST['food_price_id'] ) && $_POST['food_price_id'] !== '' ) {
+    wp_set_object_terms( $post_id, (int) $_POST['food_price_id'], 'food_price', false );
+  }
 }
 add_action( 'save_post_food', 'save_food_custom_data' );
 
@@ -669,4 +752,34 @@ add_action( 'admin_enqueue_scripts', function() {
       filemtime( $admin_css_path )
     );
   }
+} );
+
+// 投稿画面からその場で新しい値段（food_price）を登録するAjax処理
+add_action( 'wp_ajax_add_food_price_ajax', function() {
+  check_ajax_referer( 'add_food_price_nonce', 'nonce' );
+
+  if ( ! current_user_can( 'edit_posts' ) ) {
+    wp_send_json_error( '権限がありません' );
+  }
+
+  $raw_price = isset( $_POST['price'] ) ? $_POST['price'] : '';
+  $price     = preg_replace( '/[^0-9]/', '', $raw_price );
+
+  if ( $price === '' ) {
+    wp_send_json_error( '半角数字で入力してください' );
+  }
+
+  $term = term_exists( $price, 'food_price' );
+  if ( ! $term ) {
+    $term = wp_insert_term( $price, 'food_price' );
+  }
+
+  if ( is_wp_error( $term ) ) {
+    wp_send_json_error( $term->get_error_message() );
+  }
+
+  wp_send_json_success( array(
+    'term_id' => (int) $term['term_id'],
+    'label'   => number_format( (int) $price ) . '円',
+  ) );
 } );
